@@ -19,6 +19,7 @@ class SparkoApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: AppConstants.appName,
         theme: AppTheme.lightTheme,
+        
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
         initialRoute: AppRoutes.initial,

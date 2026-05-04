@@ -1,11 +1,12 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/utils/size_config.dart';
 
 abstract class AppTextStyles {
   static TextStyle semiBold16(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 16),
+      fontSize: getResponsiveFontSize(context, fontSize: 16.sp),
       fontWeight: FontWeight.w600,
       color: Colors.black,
     );
@@ -20,7 +21,7 @@ abstract class AppTextStyles {
 
   static TextStyle medium13(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 13),
+      fontSize: getResponsiveFontSize(context, fontSize: 13.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -28,7 +29,7 @@ abstract class AppTextStyles {
 
   static TextStyle medium14(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 14),
+      fontSize: getResponsiveFontSize(context, fontSize: 14.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -36,7 +37,7 @@ abstract class AppTextStyles {
 
   static TextStyle medium16(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 16),
+      fontSize: getResponsiveFontSize(context, fontSize: 16.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -44,7 +45,7 @@ abstract class AppTextStyles {
 
   static TextStyle medium15(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 15),
+      fontSize: getResponsiveFontSize(context, fontSize: 15.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -52,7 +53,7 @@ abstract class AppTextStyles {
 
   static TextStyle medium18(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 18),
+      fontSize: getResponsiveFontSize(context, fontSize: 18.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -60,7 +61,7 @@ abstract class AppTextStyles {
 
   static TextStyle medium20(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 20),
+      fontSize: getResponsiveFontSize(context, fontSize: 20.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -68,28 +69,28 @@ abstract class AppTextStyles {
 
   static TextStyle medium22(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 22),
+      fontSize: getResponsiveFontSize(context, fontSize: 22.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
   }
   static TextStyle medium24(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 24),
+      fontSize: getResponsiveFontSize(context, fontSize: 24.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
   }
    static TextStyle medium26(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 26),
+      fontSize: getResponsiveFontSize(context, fontSize: 26.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );}
 
   static TextStyle medium30(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 30),
+      fontSize: getResponsiveFontSize(context, fontSize: 30.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -97,7 +98,7 @@ abstract class AppTextStyles {
 
   static TextStyle medium11(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 11),
+      fontSize: getResponsiveFontSize(context, fontSize: 11.sp),
       fontWeight: FontWeight.w500,
       color: Colors.black,
     );
@@ -106,7 +107,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular11(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 11),
+      fontSize: getResponsiveFontSize(context, fontSize: 11.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -114,7 +115,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular13(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 13),
+      fontSize: getResponsiveFontSize(context, fontSize: 13.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -122,7 +123,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular16(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 16),
+      fontSize: getResponsiveFontSize(context, fontSize: 16.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -130,7 +131,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular20(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 20),
+      fontSize: getResponsiveFontSize(context, fontSize: 20.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -138,7 +139,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular14(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 14),
+      fontSize: getResponsiveFontSize(context, fontSize: 14.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -146,14 +147,14 @@ abstract class AppTextStyles {
 
   static TextStyle regular15(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 15),
+      fontSize: getResponsiveFontSize(context, fontSize: 15.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
   }
   static TextStyle regular10(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 10),
+      fontSize: getResponsiveFontSize(context, fontSize: 10.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -161,7 +162,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular12(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 12),
+      fontSize: getResponsiveFontSize(context, fontSize: 12.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -170,7 +171,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular18(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 18),
+      fontSize: getResponsiveFontSize(context, fontSize: 18.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -178,7 +179,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular24(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 24),
+      fontSize: getResponsiveFontSize(context, fontSize: 24.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -186,28 +187,28 @@ abstract class AppTextStyles {
 
   static TextStyle regular22(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 22),
+      fontSize: getResponsiveFontSize(context, fontSize: 22.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
   }
   static TextStyle regular36(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 36),
+      fontSize: getResponsiveFontSize(context, fontSize: 36.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
   }
   static TextStyle regular40(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 40),
+      fontSize: getResponsiveFontSize(context, fontSize: 40.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
   }
   static TextStyle regular48(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 48),
+      fontSize: getResponsiveFontSize(context, fontSize: 48.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -215,7 +216,7 @@ abstract class AppTextStyles {
 
   static TextStyle regular50(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 50),
+      fontSize: getResponsiveFontSize(context, fontSize: 50.sp),
       fontWeight: FontWeight.w400,
       color: Colors.black,
     );
@@ -224,14 +225,14 @@ abstract class AppTextStyles {
 
   static TextStyle semiBold22(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 22),
+      fontSize: getResponsiveFontSize(context, fontSize: 22.sp),
       fontWeight: FontWeight.w600,
       color: Colors.black,
     );
   }
   static TextStyle semiBold18(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 18),
+      fontSize: getResponsiveFontSize(context, fontSize: 18.sp),
       fontWeight: FontWeight.w600,
       color: Colors.black,
     );
@@ -239,7 +240,7 @@ abstract class AppTextStyles {
 
   static TextStyle semiBold20(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 20),
+      fontSize: getResponsiveFontSize(context, fontSize: 20.sp),
       fontWeight: FontWeight.w600,
       color: Colors.black,
     );
@@ -247,28 +248,28 @@ abstract class AppTextStyles {
 
   static TextStyle semiBold24(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 24),
+      fontSize: getResponsiveFontSize(context, fontSize: 24.sp),
       fontWeight: FontWeight.w600,
       color: Colors.black,
     );
   }
   static TextStyle semiBold10(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 10),
+      fontSize: getResponsiveFontSize(context, fontSize: 10.sp),
       fontWeight: FontWeight.w600,
       color: Colors.black,
     );
   }
   static TextStyle black40(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 40),
+      fontSize: getResponsiveFontSize(context, fontSize: 40.sp),
       fontWeight: FontWeight.w900,
       color: Colors.black,
     );
   }
   static TextStyle semiBold13(BuildContext context) {
     return  TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 13),
+      fontSize: getResponsiveFontSize(context, fontSize: 13.sp),
       fontWeight: FontWeight.w600,
       color: Colors.black,
     );

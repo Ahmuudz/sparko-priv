@@ -25,7 +25,7 @@ class OnboardingLastPage extends StatelessWidget {
       backgroundColor: AppColors.white,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.sp, vertical: 16.sp),
+          padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 16.sp),
           child: Column(
             children: [
               Row(
@@ -90,11 +90,13 @@ class OnboardingLastPage extends StatelessWidget {
               ),
               SizedBox(height: 14.sp),
               Text(
-                'أنت اﻵن على بُعد خطوة من الدخول إﱃ منظومة مصممة وفق معايير إحترافية عالمية لدعم مسارك المهني والتدريبي ضمن بيئة موثوقة ومنظمة.',
+                'أنت اﻵن على بُعد خطوة من الدخول إﱃ منظومة مصممة وفق معايير إحترافية عالمية \nلدعم مسارك المهني والتدريبي ضمن بيئة موثوقة ومنظمة.',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.regular13(context).copyWith(
+                textDirection: TextDirection.rtl,
+                style: AppTextStyles.regular12(context).copyWith(
                   color: AppColors.darkBlack.withOpacity(0.5),
-                  height: 1.7.sp,
+                  fontSize: 12.sp
+                 
                 ),
               ),
               const Spacer(),
