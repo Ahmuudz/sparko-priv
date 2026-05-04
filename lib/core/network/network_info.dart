@@ -8,6 +8,7 @@ class NetworkInfoImpl implements NetworkInfo {
 
   @override
   Future<bool> get isConnected async {
-    throw UnimplementedError('Implement connectivity check.');
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    return true;
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
+import 'package:sparko/core/theme/app_text_style.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
@@ -12,6 +13,10 @@ class CustomButton extends StatelessWidget {
     this.textStyle,
     this.borderRadius,
     this.height,
+    this.leadingIcon,
+    this.iconSize,
+    this.iconColor,
+    this.iconGap,
   });
 
   final VoidCallback onPressed;
@@ -21,6 +26,10 @@ class CustomButton extends StatelessWidget {
   final TextStyle? textStyle;
   final double? borderRadius;
   final double? height;
+  final IconData? leadingIcon;
+  final double? iconSize;
+  final Color? iconColor;
+  final double? iconGap;
 
   @override
   Widget build(BuildContext context) {
@@ -36,21 +45,34 @@ class CustomButton extends StatelessWidget {
               ),
               elevation: 0,
               padding: EdgeInsets.zero,
-              shadowColor: Colors.transparent
+              shadowColor: AppColors.white.withOpacity(0),
             ).copyWith(
               overlayColor: MaterialStateProperty.resolveWith<Color?>(
-                (states) => Colors.transparent,
+                (states) => AppColors.white.withOpacity(0),
               ),
             ),
         onPressed: onPressed,
-        child: Text(
-          text,
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 16.sp,
-            height: 1.5,
-            color: textColor ?? AppColors.white,
-          ).merge(textStyle),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (leadingIcon != null) ...[
+              Icon(
+                leadingIcon,
+                size: iconSize ?? 20,
+                color: iconColor ?? textColor ?? AppColors.white,
+              ),
+              SizedBox(width: iconGap ?? 12),
+            ],
+            Text(
+              text,
+              style: AppTextStyles.medium14(context).copyWith(
+                fontSize: 16.sp,
+                height: 1.5,
+                color: textColor ?? AppColors.white,
+              ).merge(textStyle),
+            ),
+          ],
         ),
       ),
     );

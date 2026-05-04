@@ -1,23 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 
-class OnboardingLastPage extends StatelessWidget {
-  const OnboardingLastPage({
-    super.key,
-    required this.onBack,
-    required this.onSkip,
-    required this.onStartNow,
-    required this.onLogin,
-  });
-
-  final VoidCallback onBack;
-  final VoidCallback onSkip;
-  final VoidCallback onStartNow;
-  final VoidCallback onLogin;
+class EntryPage extends StatelessWidget {
+  const EntryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +23,7 @@ class OnboardingLastPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   GestureDetector(
-                    onTap: onBack,
+                    onTap: () => Navigator.popAndPushNamed(context, AppRoutes.onboarding),
                     child: Row(
                       children: [
                         Container(
@@ -60,16 +51,6 @@ class OnboardingLastPage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  GestureDetector(
-                    onTap: onSkip,
-                    child: Text(
-                      'تخطي',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: const Color.fromARGB(255, 0, 0, 0),
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
                 ],
               ),
               const Spacer(),
@@ -95,8 +76,7 @@ class OnboardingLastPage extends StatelessWidget {
                 textDirection: TextDirection.rtl,
                 style: AppTextStyles.regular12(context).copyWith(
                   color: AppColors.darkBlack.withOpacity(0.5),
-                  fontSize: 12.sp
-                 
+                  fontSize: 12.sp,
                 ),
               ),
               const Spacer(),
@@ -124,7 +104,11 @@ class OnboardingLastPage extends StatelessWidget {
                     child: CustomButton(
                       height: 58.sp,
                       borderRadius: 18,
-                      onPressed: onStartNow,
+                      onPressed: () {
+                        Navigator.of(
+                          context,
+                        ).pushReplacementNamed(AppRoutes.termsAndConditions);
+                      },
                       text: 'إبدأ الآن',
                       textStyle: AppTextStyles.medium14(
                         context,
@@ -138,7 +122,11 @@ class OnboardingLastPage extends StatelessWidget {
                       borderRadius: 18,
                       backgroundColor: AppColors.gray2,
                       textColor: AppColors.gray4,
-                      onPressed: onLogin,
+                      onPressed: () {
+                        Navigator.of(
+                          context,
+                        ).pushReplacementNamed(AppRoutes.login);
+                      },
                       text: 'تسجيل الدخول',
                       textStyle: AppTextStyles.medium14(
                         context,
@@ -158,10 +146,13 @@ class OnboardingLastPage extends StatelessWidget {
                       ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                     ),
                     TextSpan(
-                      onEnter: (event) {
-                        // Handle hover if needed
-                      },
                       text: 'شروط الاستخدام',
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.termsAndConditions);
+                        },
                       style: AppTextStyles.medium12(
                         context,
                       ).copyWith(color: AppColors.secondary),
@@ -173,9 +164,6 @@ class OnboardingLastPage extends StatelessWidget {
                       ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                     ),
                     TextSpan(
-                      onEnter: (event) {
-                        // Handle hover if needed
-                      },
                       text: 'سياسة الخصوصية',
                       style: AppTextStyles.medium12(
                         context,

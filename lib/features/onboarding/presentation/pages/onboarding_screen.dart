@@ -4,8 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sparko/core/constants/onboarding_data.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
-import 'package:sparko/features/onboarding/presentation/widgets/onboarding_last_page.dart';
+import 'package:sparko/features/onboarding/presentation/pages/entry_page.dart';
 
 /// Onboarding screen showcasing app features and journey.
 class OnboardingScreen extends StatefulWidget {
@@ -39,18 +40,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final isLastPage = _currentPage == onboardingPages.length;
 
     if (isLastPage) {
-      return OnboardingLastPage(
-        onBack: _goToPreviousPage,
-        onSkip: () {
-          // TODO(dev): Navigate to main app
-        },
-        onStartNow: () {
-          // TODO(dev): Navigate to signup
-        },
-        onLogin: () {
-          // TODO(dev): Navigate to login
-        },
-      );
+      return const EntryPage();
     }
 
     final currentPageData = onboardingPages[_currentPage];
@@ -118,7 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                         GestureDetector(
                           onTap: () {
-                            Navigator.pushNamed(context, 'login');
+                            Navigator.popAndPushNamed(context, AppRoutes.entry);
                           },
                           child: Text(
                             'تخطي',
