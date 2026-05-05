@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/core/widgets/svg_icon.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -69,7 +70,8 @@ class _SplashScreenState extends State<SplashScreen>
           opacity: _fadeAnimation,
           child: ScaleTransition(
             scale: _scaleAnimation,
-            child: SvgPicture.asset('assets/images/Group.svg'),
+            child: SvgIcon(asset: 'assets/images/Group.svg', 
+           ),
           ),
         ),
       ),

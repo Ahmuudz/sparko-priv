@@ -70,7 +70,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         if(currentPageData != onboardingPages.first)...[
-                           ArrowBackButton(
+                          ArrowBackButton(
+                            iconOnRight: false,
                             onTap: _goToPreviousPage,
                           ),
                         ] else...[

@@ -20,7 +20,9 @@ class EntryPage extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 16.sp),
           child: Column(
             children: [
-              ArrowBackButton(),
+              ArrowBackButton(
+                iconOnRight: false,
+              ),
 
               const Spacer(),
 

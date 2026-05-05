@@ -33,7 +33,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
           padding: EdgeInsets.symmetric(horizontal: 30.sp, vertical: 16.sp),
           child: Column(
             children: [
-           CustomAppBar(showBackButton: true),
+           CustomAppBar(showBackButton: true, rightArrow: true),
               SizedBox(height: 24.sp),
               Expanded(
                 child: Directionality(
