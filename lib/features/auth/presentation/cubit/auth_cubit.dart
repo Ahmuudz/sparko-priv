@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:sparko/core/error/exceptions.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
 import '../../domain/usecases/verify_otp_usecase.dart';
@@ -24,22 +24,69 @@ class AuthCubit extends Cubit<AuthState> {
     required String identifier,
     required String password,
   }) async {
-    // TODO(dev): Implement login flow.
+    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    try {
+      final user = await _loginUseCase(
+        identifier: identifier,
+        password: password,
+      );
+      emit(
+        state.copyWith(status: AuthStatus.success, user: user, message: null),
+      );
+    } on AppException catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+    } catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    }
   }
 
   Future<void> register({
     required String email,
     required String phone,
     required String password,
+    required String nationalId,
   }) async {
-    // TODO(dev): Implement register flow.
+    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    try {
+      final user = await _registerUseCase(
+        email: email,
+        phone: phone,
+        password: password,
+        nationalId: nationalId,
+      );
+      emit(
+        state.copyWith(status: AuthStatus.success, user: user, message: null),
+      );
+    } on AppException catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+    } catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    }
   }
 
   Future<void> verifyOtp({required String code}) async {
-    // TODO(dev): Implement OTP verification flow.
+    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    try {
+      await _verifyOtpUseCase(code: code);
+      emit(
+        state.copyWith(
+          status: AuthStatus.success,
+          message: 'OTP verification completed',
+        ),
+      );
+    } on AppException catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+    } catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    }
   }
 
   Future<void> logout() async {
-    // TODO(dev): Implement logout flow.
+    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    try {
+      emit(const AuthState(status: AuthStatus.initial));
+    } catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    }
   }
 }

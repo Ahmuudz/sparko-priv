@@ -13,7 +13,17 @@ class AuthRepositoryImpl implements AuthRepository {
     required String identifier,
     required String password,
   }) async {
-    return _remoteDataSource.login(identifier: identifier, password: password);
+    final userModel = await _remoteDataSource.login(
+      identifier: identifier,
+      password: password,
+    );
+    return User(
+      id: userModel.id,
+      email: userModel.email,
+      phone: userModel.phone,
+      nationalId: userModel.nationalId,
+      password: userModel.password,
+    );
   }
 
   @override
@@ -21,11 +31,20 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String phone,
     required String password,
+    required String nationalId,
+
   }) async {
-    return _remoteDataSource.register(
+    final userModel = await _remoteDataSource.register(
       email: email,
       phone: phone,
       password: password,
+    );
+    return User(
+      id: userModel.id,
+      email: userModel.email,
+      phone: userModel.phone,
+      nationalId: userModel.nationalId,
+      password: userModel.password,
     );
   }
 
