@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sparko/core/error/exceptions.dart';
-
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
 import '../../domain/usecases/verify_otp_usecase.dart';
@@ -45,6 +44,7 @@ class AuthCubit extends Cubit<AuthState> {
     required String email,
     required String phone,
     required String password,
+    required String nationalId,
   }) async {
     emit(state.copyWith(status: AuthStatus.loading, message: null));
     try {
@@ -52,6 +52,7 @@ class AuthCubit extends Cubit<AuthState> {
         email: email,
         phone: phone,
         password: password,
+        nationalId: nationalId,
       );
       emit(
         state.copyWith(status: AuthStatus.success, user: user, message: null),

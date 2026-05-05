@@ -8,6 +8,8 @@ abstract class AuthRepository {
     required String email,
     required String phone,
     required String password,
+    required String nationalId, 
+    
   });
 
   Future<void> verifyOtp({required String code});

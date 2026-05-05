@@ -5,6 +5,7 @@ import 'package:sparko/core/constants/onboarding_data.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/core/widgets/arrow_back_button.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/onboarding/presentation/pages/entry_page.dart';
 
@@ -68,35 +69,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        GestureDetector(
-                          onTap: _goToPreviousPage,
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 52.sp,
-                                height: 52.sp,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(color: AppColors.gray3),
-                                ),
-                                child: Icon(
-                                  Icons.arrow_back,
-                                  size: 22.sp,
-                                  color: AppColors.neutralBlack,
-                                ),
-                              ),
-                              SizedBox(width: 10.sp),
-                              Text(
-                                'رجوع',
-                                style: Theme.of(context).textTheme.titleMedium
-                                    ?.copyWith(
-                                      color: const Color.fromARGB(255, 0, 0, 0),
-                                      fontSize: 12,
-                                    ),
-                              ),
-                            ],
+                        if(currentPageData != onboardingPages.first)...[
+                           ArrowBackButton(
+                            onTap: _goToPreviousPage,
                           ),
-                        ),
+                        ] else...[
+                          SizedBox(width: 52.sp), // Placeholder for spacing
+                        ],
+                     
                         Center(
                           child: SvgPicture.asset(
                             'assets/images/Group.svg',

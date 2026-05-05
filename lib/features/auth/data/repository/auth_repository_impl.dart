@@ -21,6 +21,8 @@ class AuthRepositoryImpl implements AuthRepository {
       id: userModel.id,
       email: userModel.email,
       phone: userModel.phone,
+      nationalId: userModel.nationalId,
+      password: userModel.password,
     );
   }
 
@@ -29,6 +31,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String phone,
     required String password,
+    required String nationalId,
+
   }) async {
     final userModel = await _remoteDataSource.register(
       email: email,
@@ -39,6 +43,8 @@ class AuthRepositoryImpl implements AuthRepository {
       id: userModel.id,
       email: userModel.email,
       phone: userModel.phone,
+      nationalId: userModel.nationalId,
+      password: userModel.password,
     );
   }
 

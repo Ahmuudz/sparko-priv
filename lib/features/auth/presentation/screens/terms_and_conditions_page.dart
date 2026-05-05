@@ -4,6 +4,7 @@ import 'package:sparko/core/constants/terms_and_conditions_texts.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/auth/presentation/widgets/terms_screen_widgets.dart';
 
@@ -32,7 +33,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
           padding: EdgeInsets.symmetric(horizontal: 30.sp, vertical: 16.sp),
           child: Column(
             children: [
-              TermsAndConditionsHeader(),
+           CustomAppBar(showBackButton: true),
               SizedBox(height: 24.sp),
               Expanded(
                 child: Directionality(
@@ -161,7 +162,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                       onPressed: () {
                         Navigator.of(
                           context,
-                        ).pushReplacementNamed(AppRoutes.basicData);
+                        ).pushReplacementNamed(AppRoutes.register);
                       },
                       text: 'الموافقة على الشروط',
                       textStyle: AppTextStyles.medium14(

@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/arrow_back_button.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 
 class EntryPage extends StatelessWidget {
@@ -19,40 +20,8 @@ class EntryPage extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 16.sp),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.popAndPushNamed(context, AppRoutes.onboarding),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 52.sp,
-                          height: 52.sp,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.gray3),
-                          ),
-                          child: Icon(
-                            Icons.arrow_back,
-                            size: 22.sp,
-                            color: AppColors.neutralBlack,
-                          ),
-                        ),
-                        SizedBox(width: 10.sp),
-                        Text(
-                          'رجوع',
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                color: const Color.fromARGB(255, 0, 0, 0),
-                                fontSize: 12,
-                              ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+              ArrowBackButton(),
+
               const Spacer(),
 
               SvgPicture.asset(
@@ -107,7 +76,7 @@ class EntryPage extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(
                           context,
-                        ).pushReplacementNamed(AppRoutes.termsAndConditions);
+                        ).pushNamed(AppRoutes.termsAndConditions);
                       },
                       text: 'إبدأ الآن',
                       textStyle: AppTextStyles.medium14(
@@ -151,7 +120,7 @@ class EntryPage extends StatelessWidget {
                         ..onTap = () {
                           Navigator.of(
                             context,
-                          ).pushReplacementNamed(AppRoutes.termsAndConditions);
+                          ).pushNamed(AppRoutes.termsAndConditions);
                         },
                       style: AppTextStyles.medium12(
                         context,
