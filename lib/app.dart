@@ -12,14 +12,13 @@ class SparkoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-         designSize: const Size(430, 932),
+      designSize: const Size(430, 932),
       minTextAdapt: true,
       splitScreenMode: true,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: AppConstants.appName,
         theme: AppTheme.lightTheme,
-        
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
         initialRoute: AppRoutes.initial,

@@ -8,10 +8,11 @@ import 'package:sparko/core/widgets/arrow_back_button.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({super.key, this.showBackButton = true, this.rightArrow = false});
+  const CustomAppBar({super.key, this.showBackButton = true, this.rightArrow = false, this.showLogo = true});
 
   final bool showBackButton;
   final bool rightArrow ;
+  final bool showLogo;
 
   @override
   Widget build(BuildContext context) {
@@ -27,12 +28,14 @@ class CustomAppBar extends StatelessWidget {
         ],
           if(rightArrow)
         SizedBox(width: 52.sp), // Placeholder for spacing
+        if(showLogo) ...[ 
         SvgIcon(
          asset:  'assets/images/Group.svg',
           height: 40.sp,
           width: 84.56.sp,
           color: AppColors.primary,
         ),
+        ],
     if(rightArrow == false)
         SizedBox(width: 52.sp), // Placeholder for spacing
       
@@ -45,6 +48,7 @@ class CustomAppBar extends StatelessWidget {
           )
         ],
 
+      
       
       ],
     );
