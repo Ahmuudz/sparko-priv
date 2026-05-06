@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/core/theme/app_assets.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -72,7 +73,7 @@ class _SplashScreenState extends State<SplashScreen>
           child: ScaleTransition(
             scale: _scaleAnimation,
             child: SvgIcon(
-              asset: 'assets/images/Group.svg',
+              asset: AppAssets.logo,
               width: 220.sp,
               height: 114.1.sp,
               color: Colors.white,

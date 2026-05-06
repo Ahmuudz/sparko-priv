@@ -10,7 +10,9 @@ import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 
 class EntryPage extends StatelessWidget {
-  const EntryPage({super.key});
+  const EntryPage({super.key, this.onBack});
+
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,12 @@ class EntryPage extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 16.sp),
           child: Column(
             children: [
-                        CustomAppBar(showBackButton: true, rightArrow: true, showLogo: false,),
+             CustomAppBar(
+               showBackButton: true,
+               rightArrow: true,
+               showLogo: false,
+               onBack: onBack,
+             ),
 
 
               const Spacer(),

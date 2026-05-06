@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sparko/core/constants/onboarding_data.dart';
+import 'package:sparko/core/theme/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/routes/app_routes.dart';
@@ -41,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final isLastPage = _currentPage == onboardingPages.length;
 
     if (isLastPage) {
-      return const EntryPage();
+      return EntryPage(onBack: _goToPreviousPage);
     }
 
     final currentPageData = onboardingPages[_currentPage];
@@ -54,7 +55,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Padding(
             padding: EdgeInsets.only(top: 60.sp),
             child: Image.asset(
-              'assets/images/onboardingimage.png',
+              AppAssets.onboarding,
               fit: BoxFit.cover,
             ),
           ),
@@ -69,25 +70,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        if(currentPageData != onboardingPages.first)...[
-                          ArrowBackButton(
-                            iconOnRight: false,
-                            onTap: _goToPreviousPage,
-                          ),
-                        ] else...[
-                          SizedBox(width: 52.sp), // Placeholder for spacing
-                        ],
-                     
-                        Center(
-                          child: SvgPicture.asset(
-                            'assets/images/Group.svg',
-                            height: 43.3.sp,
-                            width: 100.sp,
-                            color: AppColors.primary,
-                          ),
-                        ),
 
-                        GestureDetector(
+                          GestureDetector(
                           onTap: () {
                             Navigator.popAndPushNamed(context, AppRoutes.entry);
                           },
@@ -100,6 +84,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 ),
                           ),
                         ),
+
+                    
+                     
+                        Center(
+                          child: SvgPicture.asset(
+                            AppAssets.logo,
+                            height: 43.3.sp,
+                            width: 100.sp,
+                            color: AppColors.primary,
+                          ),
+                        ),
+
+                            if(currentPageData != onboardingPages.first)...[
+                          ArrowBackButton(
+                            iconOnRight: true,
+                            onTap: _goToPreviousPage,
+                          ),
+                        ] else...[
+                          SizedBox(width: 52.sp), // Placeholder for spacing
+                        ],
+
+                      
                       ],
                     ),
                   ),
@@ -108,6 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // Progress Indicator
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
+                    textDirection: TextDirection.rtl,
                     children: List.generate(
                       onboardingPages.length + 1,
                       (index) => Container(

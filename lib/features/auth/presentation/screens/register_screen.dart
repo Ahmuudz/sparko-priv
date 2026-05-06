@@ -239,9 +239,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                         const SizedBox(height: AppSpacing.xxxl),
                         CustomButton(
-                          onPressed: state.status == AuthStatus.loading
-                              ? () {}
-                              : _onNextPressed,
+                          onPressed: _onNextPressed,
                           text: state.status == AuthStatus.loading
                               ? AppStrings.createAccountLoading
                               : AppStrings.next,

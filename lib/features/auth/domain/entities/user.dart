@@ -6,8 +6,8 @@ class User extends Equatable {
 
   final String id;
   final String email;
-  final int phone;
-  final int nationalId;
+  final String phone;
+  final String nationalId;
   final String password;
 
   @override
