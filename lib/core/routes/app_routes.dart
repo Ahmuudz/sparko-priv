@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:sparko/features/auth/presentation/screens/Registration_step_two_screen.dart';
+import 'package:sparko/features/auth/presentation/screens/registration_step_three_screen.dart';
 import 'package:sparko/features/onboarding/presentation/pages/entry_page.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
@@ -19,6 +21,8 @@ class AppRoutes {
   static const String register = '/register';
   static const String otp = '/otp';
   static const String termsAndConditions = '/termsAndConditions';
+  static const String registrationsteptwo = '/registrationsteptwo';
+  static const String registrationstepthree = '/registrationstepthree';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -40,6 +44,10 @@ class AppRoutes {
         );
       case register:
         return MaterialPageRoute<void>(builder: (_) => const RegisterScreen());
+        case registrationsteptwo:
+        return MaterialPageRoute<void>(builder: (_) => const RegistrationStepTwoScreen());
+      case registrationstepthree:
+        return MaterialPageRoute<void>(builder: (_) => const RegistrationStepThreeScreen());
       default:
         return MaterialPageRoute(
           builder: (_) =>

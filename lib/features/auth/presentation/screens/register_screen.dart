@@ -11,10 +11,13 @@ import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/utils/app_validator.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_country_picker_field.dart';
+import 'package:sparko/core/widgets/custom_progress_bar.dart';
+import 'package:sparko/core/widgets/custom_section_header.dart';
 import 'package:sparko/core/widgets/custom_text_form_field.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/features/auth/presentation/screens/registration_step_two_screen.dart';
 import 'package:sparko/features/auth/presentation/widgets/register_screen_widgets.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -99,12 +102,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             }
 
             if (state.status == AuthStatus.success) {
-              Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) => const RegistrationSuccessScreen(),
-                ),
-              );
+             Navigator.pushNamed(context, AppRoutes.registrationsteptwo);
             }
           },
           builder: (context, state) {
@@ -120,9 +118,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       children: [
                         CustomAppBar(showBackButton: true),
                         const SizedBox(height: AppSizes.titleTopGap),
-                        const BasicDataIntro(),
+                        SectionHeaderWidget(
+                          title: 'مرحبا بك في سباركو',
+                          subtitle: 'أنشئ حسابك للبدء في رحلتك المهنية',
+                        ),
                         const SizedBox(height: AppSizes.sectionGap),
-                        const BasicDataProgressIndicator(activeSegments: 1),
+                        const CustomProgressBar(
+                          completedSteps: 1,
+                          totalSteps: 3,
+                        ),
                         const SizedBox(height: AppSizes.sectionGap),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -181,7 +185,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   FilteringTextInputFormatter.digitsOnly,
                                 ],
                                 validator: AppValidator.validatePhoneNumber,
-                              
                               ),
                             ),
                           ],
@@ -193,10 +196,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) {
-                            return AppValidator.validateEmail(
-                              
-                              value ?? '',
-                            );
+                            return AppValidator.validateEmail(value ?? '');
                           },
                         ),
                         const SizedBox(height: AppSizes.fieldGap),
@@ -206,9 +206,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _passwordController,
                           obscureText: true,
                           validator: (value) {
-                            return AppValidator.validatePassword(
-                              value ?? '',
-                            );
+                            return AppValidator.validatePassword(value ?? '');
                           },
                         ),
                         const SizedBox(height: AppSizes.fieldGap),
@@ -270,14 +268,3 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 }
 
-class RegistrationSuccessScreen extends StatelessWidget {
-  const RegistrationSuccessScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.registrationSuccessTitle)),
-      body: const Center(child: Text(AppStrings.registrationSuccessMessage)),
-    );
-  }
-}

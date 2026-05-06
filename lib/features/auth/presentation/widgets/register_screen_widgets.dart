@@ -5,7 +5,6 @@ import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
-import 'package:sparko/core/widgets/svg_icon.dart';
 
 class CountryOption {
   const CountryOption({
@@ -71,74 +70,6 @@ const List<CountryOption> kBasicDataCountries = [
     code: AppStrings.codeMorocco,
   ),
 ];
-
-
-
-
-class BasicDataIntro extends StatelessWidget {
-  const BasicDataIntro({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          AppStrings.basicDataTitle,
-          style: AppTextStyles.semiBold24(
-            context,
-          ).copyWith(color: AppColors.darkBlack, height: 1.7),
-        ),
-        const SizedBox(height: AppSpacing.xxs),
-        Text(
-          AppStrings.basicDataSubtitle,
-          style: AppTextStyles.medium12(
-            context,
-          ).copyWith(color: AppColors.darkBlack.withOpacity(0.5), height: 1.7),
-        ),
-      ],
-    );
-  }
-}
-
-class BasicDataProgressIndicator extends StatelessWidget {
-  const BasicDataProgressIndicator({
-    super.key,
-    this.activeSegments = 1,
-    this.totalSegments = 3,
-  });
-
-  final int activeSegments;
-  final int totalSegments;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: List.generate(totalSegments, (index) {
-        return Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: index == 0 ? 0 : AppSizes.progressGap / 2,
-              right: index == totalSegments - 1 ? 0 : AppSizes.progressGap / 2,
-            ),
-            child: Container(
-              height: AppSizes.segmentHeight,
-              decoration: BoxDecoration(
-                color: index < activeSegments
-                    ? AppColors.primary
-                    : AppColors.primary.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(AppSizes.segmentRadius),
-              ),
-            ),
-          ),
-        );
-      }),
-    );
-  }
-}
-
-
-
 
 class BasicDataTermsRow extends StatelessWidget {
   const BasicDataTermsRow({
