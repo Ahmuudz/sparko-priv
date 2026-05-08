@@ -17,7 +17,6 @@ import 'package:sparko/core/widgets/custom_text_form_field.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
-import 'package:sparko/features/auth/presentation/screens/registration_step_two_screen.dart';
 import 'package:sparko/features/auth/presentation/widgets/register_screen_widgets.dart';
 
 class RegisterScreen extends StatefulWidget {

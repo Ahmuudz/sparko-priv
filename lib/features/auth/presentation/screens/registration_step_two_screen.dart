@@ -104,7 +104,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
                   onPressed: () {
                     Navigator.pushNamed(
                       context,
-                      AppRoutes.registrationstepthree,
+                      AppRoutes.registrationsuccess,
                     );
                   },
                 ),
