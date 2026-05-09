@@ -1,8 +1,6 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_assets.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';

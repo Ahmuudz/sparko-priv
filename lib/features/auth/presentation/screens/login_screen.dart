@@ -87,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       const SizedBox(height: AppSpacing.md),
                       const CustomAppBar(showLogo: true),
-                       SizedBox(height: 64.sp),
+                      SizedBox(height: 64.sp),
                       Expanded(
                         child: SingleChildScrollView(
                           child: Column(
@@ -165,7 +165,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                       password: _passwordController.text,
                                     );
                                   }
-                                : () {}, // Provide empty callback to enable button click but we'll control appearance below
+                                : () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      AppRoutes.loginSuccess,
+                                    );
+                                  },
                             text: state.status == AuthStatus.loading
                                 ? AppStrings.loading
                                 : 'تسجيل دخول',
@@ -180,9 +185,19 @@ class _LoginScreenState extends State<LoginScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
+                              const SizedBox(width: AppSpacing.xs),
+                              Text(
+                                'ليس لديك حساب؟  ',
+                                style: AppTextStyles.semiBold16(
+                                  context,
+                                ).copyWith(color: AppColors.darkBlack),
+                              ),
                               GestureDetector(
                                 onTap: () {
-                                  // Navigate to sign up
+                                  Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.register,
+                                  );
                                 },
                                 child: Text(
                                   'سجل الآن',
@@ -190,13 +205,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                     context,
                                   ).copyWith(color: AppColors.secondary),
                                 ),
-                              ),
-                              const SizedBox(width: AppSpacing.xs),
-                              Text(
-                                'ليس لديك حساب؟',
-                                style: AppTextStyles.semiBold16(
-                                  context,
-                                ).copyWith(color: AppColors.darkBlack),
                               ),
                             ],
                           ),

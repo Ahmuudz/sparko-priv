@@ -75,7 +75,19 @@ class _OtpScreenState extends State<OtpScreen> {
 
   void _onVerify() {
     if (_otpCode.length < 5) return;
-    _authCubit.verifyOtp(code: _otpCode);
+    
+    // Static OTP check
+    if (_otpCode == '11223') {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.registrationsuccess);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('رمز التفعيل غير صحيح'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+    // _authCubit.verifyOtp(code: _otpCode);
   }
 
   @override
@@ -115,11 +127,12 @@ class _OtpScreenState extends State<OtpScreen> {
             return Scaffold(
               backgroundColor: AppColors.white,
               body: SafeArea(
-                child: Padding(
-                  padding: AppSpacing.pageHorizontal,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: AppSpacing.pageHorizontal,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                       CustomAppBar(
                         showBackButton: true,
                         rightArrow: false,
@@ -209,6 +222,7 @@ class _OtpScreenState extends State<OtpScreen> {
                     ],
                   ),
                 ),
+              ),
               ),
             );
           },
