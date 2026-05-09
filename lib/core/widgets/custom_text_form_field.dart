@@ -21,6 +21,8 @@ class CustomTextFormField extends StatelessWidget {
     this.borderRadius = AppSizes.inputBorderRadius,
     this.textInputAction,
     this.onFieldSubmitted,
+    this.prefixIcon,
+    this.suffixIcon,
   });
 
   final String label;
@@ -33,6 +35,8 @@ class CustomTextFormField extends StatelessWidget {
   final double borderRadius;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onFieldSubmitted;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +62,8 @@ class CustomTextFormField extends StatelessWidget {
           onFieldSubmitted: onFieldSubmitted,
           decoration: InputDecoration(
             hintText: hint,
+            prefixIcon: prefixIcon,
+            suffixIcon: suffixIcon,
             hintStyle: AppTextStyles.regular16(
               context,
             ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),

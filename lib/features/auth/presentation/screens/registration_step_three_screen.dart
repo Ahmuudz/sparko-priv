@@ -3,11 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/constants/app_sizes.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/constants/registration_step_three_data.dart';
+import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/core/widgets/custom_dropdown_field.dart';
+import 'package:sparko/core/widgets/custom_note_container.dart';
 import 'package:sparko/core/widgets/custom_progress_bar.dart';
 import 'package:sparko/core/widgets/custom_section_header.dart';
 import 'package:sparko/core/widgets/custom_selection_card.dart';
@@ -67,14 +69,21 @@ class _RegistrationStepThreeScreenState
                 ),
                 const SizedBox(height: AppSpacing.md),
                 _buildTrainingFocusOptions(),
-                SizedBox(height: 300.sp),
+                SizedBox(height: 16.sp),
+                CustomNoteContainer(text: "اختياراتك ستُستخدم لتخصيص عرض الفرص التدريبية المناسبة لك عبر سباركو كونكت"),
+                SizedBox(height: 250.sp),
                 CustomButton(
-                  text: 'إنشاء الحساب',
+                  text: 'إنشاء الحساب', 
                   height: AppSizes.primaryButtonHeight,
                   borderRadius: AppSizes.primaryButtonRadius,
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushNamed(
+                      context,
+                      AppRoutes.otp,
+                    );
+                  },
                 ),
-                const SizedBox(height: AppSpacing.huge),
+                const SizedBox(height: AppSpacing.md),
               ],
             ),
           ),

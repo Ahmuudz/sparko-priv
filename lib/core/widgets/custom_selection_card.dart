@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sparko/core/constants/app_sizes.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';

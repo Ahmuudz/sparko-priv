@@ -87,7 +87,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
                 const SizedBox(height: AppSpacing.xxl),
                 CustomDropdownField(
                   label: 'الجهة التي تنتسب إليها',
-                  value: '',
+                  value: _data.selectedEntity ?? 'أخرى', 
                   items:
                       _data.countryEntities[_data.selectedCountry] ?? ['أخرى'],
                   onSelected: (value) {

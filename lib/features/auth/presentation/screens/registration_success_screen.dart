@@ -1,14 +1,41 @@
-import 'package:flutter/material.dart';
-import 'package:sparko/core/constants/app_strings.dart';
+import 'dart:async';
 
-class RegistrationSuccessScreen extends StatelessWidget {
+import 'package:flutter/material.dart';
+import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/core/widgets/success_view.dart';
+
+class RegistrationSuccessScreen extends StatefulWidget {
   const RegistrationSuccessScreen({super.key});
 
   @override
+  State<RegistrationSuccessScreen> createState() =>
+      _RegistrationSuccessScreenState();
+}
+
+class _RegistrationSuccessScreenState extends State<RegistrationSuccessScreen> {
+  late final Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 7), () {
+      if (mounted) {
+        Navigator.pushNamed(context, AppRoutes.login);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.registrationSuccessTitle)),
-      body: const Center(child: Text(AppStrings.registrationSuccessMessage)),
+    return SuccessView(
+      title: "تم إنشاء حسابك، بنجاح",
+      subtitle: "نرحب بك في  Sparko، يمكنك الان البدء بإستخدام المنظومة.",
     );
   }
 }

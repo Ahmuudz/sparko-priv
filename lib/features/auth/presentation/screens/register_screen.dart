@@ -11,13 +11,13 @@ import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/utils/app_validator.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_country_picker_field.dart';
+import 'package:sparko/core/widgets/custom_note_container.dart';
 import 'package:sparko/core/widgets/custom_progress_bar.dart';
 import 'package:sparko/core/widgets/custom_section_header.dart';
 import 'package:sparko/core/widgets/custom_text_form_field.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
-import 'package:sparko/features/auth/presentation/screens/registration_step_two_screen.dart';
 import 'package:sparko/features/auth/presentation/widgets/register_screen_widgets.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -221,6 +221,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               _passwordController.text,
                             );
                           },
+                          
                         ),
                         const SizedBox(height: AppSpacing.xxl),
                         BasicDataTermsRow(
@@ -237,6 +238,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             );
                           },
                         ),
+                        const SizedBox(height: AppSpacing.xxl),
+                        CustomNoteContainer(text: " تأكد من مطابقة اسمك لدينا في البطاقة الرقمية للوثائق الرسمية والهوية الوطنية."),
+
                         const SizedBox(height: AppSpacing.xxxl),
                         CustomButton(
                           onPressed: _onNextPressed,

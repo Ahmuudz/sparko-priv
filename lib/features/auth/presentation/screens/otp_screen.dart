@@ -1,11 +1,20 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/constants/app_sizes.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/core/theme/app_colors.dart';
+import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/custom_app_bar.dart';
+import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
+import 'package:sparko/features/auth/presentation/widgets/otp_input_field.dart';
 
 class OtpScreen extends StatefulWidget {
   const OtpScreen({super.key});
@@ -16,79 +25,208 @@ class OtpScreen extends StatefulWidget {
 
 class _OtpScreenState extends State<OtpScreen> {
   late final AuthCubit _authCubit;
-  final TextEditingController _otpController = TextEditingController();
+  String _otpCode = '';
+
+  static const int _resendDurationSeconds = 62;
+  late Timer _resendTimer;
+  int _remainingSeconds = _resendDurationSeconds;
+  bool _canResend = false;
 
   @override
   void initState() {
     super.initState();
     _authCubit = sl<AuthCubit>();
+    _startResendTimer();
+  }
+
+  void _startResendTimer() {
+    _remainingSeconds = _resendDurationSeconds;
+    _canResend = false;
+    _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_remainingSeconds <= 0) {
+        timer.cancel();
+        if (mounted) {
+          setState(() {
+            _canResend = true;
+          });
+        }
+      } else {
+        if (mounted) {
+          setState(() {
+            _remainingSeconds--;
+          });
+        }
+      }
+    });
+  }
+
+  String get _formattedTime {
+    final minutes = _remainingSeconds ~/ 60;
+    final seconds = _remainingSeconds % 60;
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  void _onResend() {
+    if (!_canResend) return;
+    // TODO: call resend OTP API
+    _startResendTimer();
+    setState(() {});
+  }
+
+  void _onVerify() {
+    if (_otpCode.length < 5) return;
+    
+    // Static OTP check
+    if (_otpCode == '11223') {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.registrationsuccess);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('رمز التفعيل غير صحيح'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+    // _authCubit.verifyOtp(code: _otpCode);
   }
 
   @override
   void dispose() {
+    _resendTimer.cancel();
     _authCubit.close();
-    _otpController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthCubit>.value(
-      value: _authCubit,
-      child: BlocConsumer<AuthCubit, AuthState>(
-        listener: (context, state) {
-          if (state.status == AuthStatus.error) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message ?? AppStrings.genericError),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ),
-            );
-          }
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: BlocProvider<AuthCubit>.value(
+        value: _authCubit,
+        child: BlocConsumer<AuthCubit, AuthState>(
+          listener: (context, state) {
+            if (state.status == AuthStatus.error) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.message ?? AppStrings.genericError),
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                ),
+              );
+            }
 
-          if (state.status == AuthStatus.success) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text(AppStrings.otpSuccessMessage)),
-            );
-            Navigator.of(context).pushReplacementNamed(AppRoutes.entry);
-          }
-        },
-        builder: (context, state) {
-          return Scaffold(
-            appBar: AppBar(title: const Text(AppStrings.verifyOtp)),
-            body: Padding(
-              padding: AppSpacing.pageHorizontal,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  TextField(
-                    controller: _otpController,
-                    textAlign: TextAlign.center,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      hintText: AppStrings.otpCodeHint,
-                    ),
+            if (state.status == AuthStatus.success) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text(AppStrings.otpSuccessMessage)),
+              );
+              Navigator.of(
+                context,
+              ).pushReplacementNamed(AppRoutes.registrationsuccess);
+            }
+          },
+          builder: (context, state) {
+            return Scaffold(
+              backgroundColor: AppColors.white,
+              body: SafeArea(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: AppSpacing.pageHorizontal,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                      CustomAppBar(
+                        showBackButton: true,
+                        rightArrow: false,
+                        showLogo: true,
+                      ),
+
+                      SizedBox(height: AppSizes.titleTopGap.sp),
+
+                      Text(
+                        'تفعيل الحساب',
+                        style: AppTextStyles.semiBold24(
+                          context,
+                        ).copyWith(color: AppColors.darkBlack),
+                      ),
+
+                      SizedBox(height: AppSpacing.xs.sp),
+
+                      Text(
+                        'تم إرسال رمز التفعيل إلى رقم التواصل المسجل لدينا، فضلاً ادخال الرمز لإكمال التسجيل.',
+                        style: AppTextStyles.regular14(
+                          context,
+                        ).copyWith(color: AppColors.gray4),
+                      ),
+
+                      SizedBox(height: 32.sp),
+
+                      OtpInputField(
+                        digitCount: 5,
+                        onChanged: (code) {
+                          setState(() {
+                            _otpCode = code;
+                          });
+                        },
+                        onCompleted: (code) {
+                          _otpCode = code;
+                        },
+                      ),
+
+                      SizedBox(height: 16.sp),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'لم يصلك الرمز ؟',
+                            style: AppTextStyles.regular13(
+                              context,
+                            ).copyWith(color: AppColors.darkBlack),
+                          ),
+
+                          GestureDetector(
+                            onTap: _canResend ? _onResend : null,
+                            child: Text(
+                              _canResend
+                                  ? 'إعادة الإرسال'
+                                  : 'إعادة الأرسال خلال $_formattedTime',
+                              style: AppTextStyles.regular13(context).copyWith(
+                                color: _canResend
+                                    ? AppColors.secondary
+                                    : AppColors.secondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      SizedBox(height: 32.sp),
+
+                      CustomButton(
+                        onPressed: state.status == AuthStatus.loading
+                            ? () {
+                                Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.registrationsuccess,
+                                );
+                              }
+                            : _onVerify,
+                        text: state.status == AuthStatus.loading
+                            ? AppStrings.loading
+                            : 'تأكيد التفعيل',
+                        height: AppSizes.primaryButtonHeight,
+                        borderRadius: AppSizes.primaryButtonRadius,
+                        textStyle: AppTextStyles.semiBold16(
+                          context,
+                        ).copyWith(color: AppColors.white),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: AppSpacing.xxl),
-                  FilledButton(
-                    onPressed: state.status == AuthStatus.loading
-                        ? null
-                        : () {
-                            _authCubit.verifyOtp(
-                              code: _otpController.text.trim(),
-                            );
-                          },
-                    child: Text(
-                      state.status == AuthStatus.loading
-                          ? AppStrings.loading
-                          : AppStrings.verifyOtp,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
-          );
-        },
+              ),
+            );
+          },
+        ),
       ),
     );
   }
