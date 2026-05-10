@@ -3,13 +3,13 @@ import 'package:sparko/features/auth/presentation/screens/Registration_step_two_
 import 'package:sparko/features/auth/presentation/screens/login_success_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_step_three_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_success_screen.dart';
-import 'package:sparko/features/onboarding/presentation/pages/entry_page.dart';
+import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/terms_and_conditions_page.dart';
-import '../../features/onboarding/presentation/pages/onboarding_screen.dart';
-import '../../features/onboarding/presentation/pages/splash_screen.dart';
+import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
+import '../../features/onboarding/presentation/screens/splash_screen.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {

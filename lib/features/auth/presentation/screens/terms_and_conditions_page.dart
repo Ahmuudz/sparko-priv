@@ -147,7 +147,11 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                       borderRadius: 12,
                       backgroundColor: AppColors.gray2,
                       textColor: AppColors.gray4,
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.of(
+                          context,
+                        ).pop();
+                      },
                       text: 'عدم الموافقة والعودة',
                       textStyle: AppTextStyles.medium14(
                         context,

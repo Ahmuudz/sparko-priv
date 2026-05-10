@@ -8,7 +8,7 @@ import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/widgets/arrow_back_button.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
-import 'package:sparko/features/onboarding/presentation/pages/entry_page.dart';
+import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
 
 /// Onboarding screen showcasing app features and journey.
 class OnboardingScreen extends StatefulWidget {
@@ -20,6 +20,14 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   int _currentPage = 0;
+
+  void _goToFirstPage() {
+    if (_currentPage != 0) {
+      setState(() {
+        _currentPage = 0;
+      });
+    }
+  }
 
   void _goToNextPage() {
     if (_currentPage < onboardingPages.length) {
@@ -54,10 +62,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           Padding(
             padding: EdgeInsets.only(top: 60.sp),
-            child: Image.asset(
-              AppAssets.onboarding,
-              fit: BoxFit.cover,
-            ),
+            child: Image.asset(AppAssets.onboarding, fit: BoxFit.cover),
           ),
           SafeArea(
             child: Padding(
@@ -70,10 +75,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-
-                          GestureDetector(
+                        GestureDetector(
                           onTap: () {
-                            Navigator.popAndPushNamed(context, AppRoutes.entry);
+                            _goToFirstPage();
+                            Navigator.pushNamed(context, AppRoutes.entry);
                           },
                           child: Text(
                             'تخطي',
@@ -85,8 +90,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                         ),
 
-                    
-                     
                         Center(
                           child: SvgPicture.asset(
                             AppAssets.logo,
@@ -96,16 +99,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                         ),
 
-                            if(currentPageData != onboardingPages.first)...[
+                        if (currentPageData != onboardingPages.first) ...[
                           ArrowBackButton(
                             iconOnRight: true,
                             onTap: _goToPreviousPage,
                           ),
-                        ] else...[
+                        ] else ...[
                           SizedBox(width: 52.sp), // Placeholder for spacing
                         ],
-
-                      
                       ],
                     ),
                   ),
