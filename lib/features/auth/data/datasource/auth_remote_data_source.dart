@@ -1,23 +1,37 @@
+import 'package:dio/dio.dart';
+import 'package:sparko/core/error/exceptions.dart';
 import 'package:sparko/core/network/api_client.dart';
 
+import '../../domain/entities/trainee_registration_params.dart';
+import '../models/api_response_model.dart';
+import '../models/auth_session_model.dart';
 import '../models/user_model.dart';
 
-/// Remote data source contract for auth endpoints.
+/// Remote data source contract for auth endpoints (OpenAPI `/api/auth/*`).
 abstract class AuthRemoteDataSource {
   Future<UserModel> login({
-    required String identifier,
+    required String nationalId,
     required String password,
+    required bool acceptTermsAndConditions,
   });
 
-  Future<UserModel> register({
-    required String email,
-    required String phone,
-    required String password,
+  Future<UserModel> register(TraineeRegistrationParams params);
+
+  Future<void> sendOtp({required String nationalId});
+
+  Future<void> verifyOtp({required String nationalId, required String otp});
+
+  Future<UserModel> refreshToken({required String refreshToken});
+
+  Future<void> forgetPassword({required String nationalId});
+
+  Future<void> resetPassword({
+    required String nationalId,
+    required String newPassword,
+    required String otp,
   });
 
-  Future<void> verifyOtp({required String code});
-
-  Future<void> logout();
+  Future<void> logout({String? accessToken});
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -25,47 +39,164 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   final ApiClient _apiClient;
 
+  static const String _prefix = '/api/auth';
+
+  int _status(Response<dynamic> response) => response.statusCode ?? 0;
+
+  UserModel _mapSession(
+    Map<String, dynamic> data,
+    String nationalId, {
+    String phone = '',
+  }) {
+    final session = AuthSessionModel.fromJson(
+      data,
+      nationalIdHint: nationalId,
+    );
+    return UserModel.fromAuthSession(
+      session.toUser(nationalId: nationalId, phone: phone),
+    );
+  }
+
   @override
   Future<UserModel> login({
-    required String identifier,
+    required String nationalId,
     required String password,
+    required bool acceptTermsAndConditions,
   }) async {
     final response = await _apiClient.post(
-      '/auth/login',
-      data: <String, dynamic>{'identifier': identifier, 'password': password},
-    );
-
-    return UserModel.fromJson(response.data as Map<String, dynamic>);
-  }
-
-  @override
-  Future<UserModel> register({
-    required String email,
-    required String phone,
-    required String password,
-  }) async {
-    final response = await _apiClient.post(
-      '/auth/register',
+      '$_prefix/login',
       data: <String, dynamic>{
-        'email': email,
-        'phone': phone,
+        'nationalId': nationalId,
         'password': password,
+        'acceptTermsAndConditions': acceptTermsAndConditions,
       },
     );
-
-    return UserModel.fromJson(response.data as Map<String, dynamic>);
+    final wrap = ApiResponseModel.fromJsonMap(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+    if (wrap.data == null) {
+      throw const ServerException('Empty login payload');
+    }
+    return _mapSession(wrap.data!, nationalId);
   }
 
   @override
-  Future<void> verifyOtp({required String code}) async {
-    await _apiClient.post(
-      '/auth/verify-otp',
-      data: <String, dynamic>{'code': code},
+  Future<UserModel> register(TraineeRegistrationParams params) async {
+    final response = await _apiClient.post(
+      '$_prefix/trainee-registration',
+      data: params.toJson(),
+    );
+    final wrap = ApiResponseModel.fromJsonMap(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+    if (wrap.data == null) {
+      throw const ServerException('Empty registration payload');
+    }
+    return _mapSession(
+      wrap.data!,
+      params.nationalId,
+      phone: params.phoneNumber,
     );
   }
 
   @override
-  Future<void> logout() async {
-    await _apiClient.post('/auth/logout');
+  Future<void> sendOtp({required String nationalId}) async {
+    final response = await _apiClient.post(
+      '$_prefix/send-otp',
+      data: <String, dynamic>{'nationalId': nationalId},
+    );
+    final wrap = ApiResponseModel.fromJsonBool(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+  }
+
+  @override
+  Future<void> verifyOtp({required String nationalId, required String otp}) async {
+    final response = await _apiClient.post(
+      '$_prefix/verify-otp',
+      data: <String, dynamic>{'nationalId': nationalId, 'otp': otp},
+    );
+    final wrap = ApiResponseModel.fromJsonBool(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+  }
+
+  @override
+  Future<UserModel> refreshToken({required String refreshToken}) async {
+    final response = await _apiClient.post(
+      '$_prefix/refresh-token',
+      data: <String, dynamic>{'token': refreshToken},
+    );
+    final wrap = ApiResponseModel.fromJsonMap(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+    if (wrap.data == null) {
+      throw const ServerException('Empty refresh-token payload');
+    }
+    final data = wrap.data!;
+    final userName = data['userName'] as String? ?? '';
+    return _mapSession(data, userName);
+  }
+
+  @override
+  Future<void> forgetPassword({required String nationalId}) async {
+    final response = await _apiClient.post(
+      '$_prefix/forget-password',
+      data: <String, dynamic>{'nationalId': nationalId},
+    );
+    final wrap = ApiResponseModel.fromJsonBool(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String nationalId,
+    required String newPassword,
+    required String otp,
+  }) async {
+    final response = await _apiClient.post(
+      '$_prefix/reset-password',
+      data: <String, dynamic>{
+        'nationalId': nationalId,
+        'newPassword': newPassword,
+        'otp': otp,
+      },
+    );
+    final wrap = ApiResponseModel.fromJsonBool(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+  }
+
+  @override
+  Future<void> logout({String? accessToken}) async {
+    final response = await _apiClient.post(
+      '$_prefix/logout',
+      data: <String, dynamic>{},
+      options: Options(
+        headers: accessToken != null && accessToken.isNotEmpty
+            ? <String, String>{'Authorization': 'Bearer $accessToken'}
+            : null,
+      ),
+    );
+    final wrap = ApiResponseModel.fromJsonBool(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
   }
 }

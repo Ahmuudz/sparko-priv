@@ -1,32 +1,36 @@
 import '../../domain/entities/user.dart';
 
-/// Data model for user payload mapping.
+/// Data-layer mapping for auth session user payloads.
 class UserModel extends User {
   const UserModel({
     required super.id,
     required super.email,
     required super.phone,
     required super.nationalId,
-    required super.password,
+    super.userName,
+    super.roles,
+    super.accessToken,
+    super.refreshToken,
+    super.refreshTokenExpiration,
+    super.isAuthenticated,
+    super.serverMessage,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) {
+  factory UserModel.fromAuthSession(
+    User base,
+  ) {
     return UserModel(
-      id: json['id'] as String? ?? '',
-      email: json['email'] as String? ?? '',
-      phone: json['phone']  ?? '',
-      nationalId: json['nationalId']  ?? '',
-      password: json['password'] as String? ?? '',
+      id: base.id,
+      email: base.email,
+      phone: base.phone,
+      nationalId: base.nationalId,
+      userName: base.userName,
+      roles: base.roles,
+      accessToken: base.accessToken,
+      refreshToken: base.refreshToken,
+      refreshTokenExpiration: base.refreshTokenExpiration,
+      isAuthenticated: base.isAuthenticated,
+      serverMessage: base.serverMessage,
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return <String, dynamic>{
-      'id': id,
-      'email': email,
-      'phone': phone,
-      'nationalId': nationalId,
-      'password': password,
-    };
   }
 }

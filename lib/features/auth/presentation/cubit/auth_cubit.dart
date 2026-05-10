@@ -1,7 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/error/exceptions.dart';
+import '../../domain/entities/trainee_registration_params.dart';
 import '../../domain/usecases/login_usecase.dart';
+import '../../domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
+import '../../domain/usecases/send_otp_usecase.dart';
 import '../../domain/usecases/verify_otp_usecase.dart';
 import 'auth_state.dart';
 
@@ -11,82 +15,93 @@ class AuthCubit extends Cubit<AuthState> {
     required LoginUseCase loginUseCase,
     required RegisterUseCase registerUseCase,
     required VerifyOtpUseCase verifyOtpUseCase,
+    required SendOtpUseCase sendOtpUseCase,
+    required LogoutUseCase logoutUseCase,
   }) : _loginUseCase = loginUseCase,
        _registerUseCase = registerUseCase,
        _verifyOtpUseCase = verifyOtpUseCase,
+       _sendOtpUseCase = sendOtpUseCase,
+       _logoutUseCase = logoutUseCase,
        super(const AuthState());
 
   final LoginUseCase _loginUseCase;
   final RegisterUseCase _registerUseCase;
   final VerifyOtpUseCase _verifyOtpUseCase;
+  final SendOtpUseCase _sendOtpUseCase;
+  final LogoutUseCase _logoutUseCase;
 
   Future<void> login({
-    required String identifier,
+    required String nationalId,
     required String password,
+    bool acceptTermsAndConditions = true,
   }) async {
     emit(state.copyWith(status: AuthStatus.loading, message: null));
     try {
       final user = await _loginUseCase(
-        identifier: identifier,
+        nationalId: nationalId,
         password: password,
+        acceptTermsAndConditions: acceptTermsAndConditions,
       );
       emit(
         state.copyWith(status: AuthStatus.success, user: user, message: null),
       );
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
-    } catch (error) {
-      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
     }
   }
 
-  Future<void> register({
-    required String email,
-    required String phone,
-    required String password,
+  Future<void> register(TraineeRegistrationParams params) async {
+    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    try {
+      final user = await _registerUseCase(params);
+      emit(
+        state.copyWith(status: AuthStatus.success, user: user, message: null),
+      );
+    } on AppException catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
+    }
+  }
+
+  Future<void> verifyOtp({
     required String nationalId,
+    required String otp,
   }) async {
     emit(state.copyWith(status: AuthStatus.loading, message: null));
     try {
-      final user = await _registerUseCase(
-        email: email,
-        phone: phone,
-        password: password,
-        nationalId: nationalId,
-      );
-      emit(
-        state.copyWith(status: AuthStatus.success, user: user, message: null),
-      );
+      await _verifyOtpUseCase(nationalId: nationalId, otp: otp);
+      emit(state.copyWith(status: AuthStatus.success, message: null));
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
-    } catch (error) {
-      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
     }
   }
 
-  Future<void> verifyOtp({required String code}) async {
+  Future<void> sendOtp({required String nationalId}) async {
     emit(state.copyWith(status: AuthStatus.loading, message: null));
     try {
-      await _verifyOtpUseCase(code: code);
-      emit(
-        state.copyWith(
-          status: AuthStatus.success,
-          message: 'OTP verification completed',
-        ),
-      );
+      await _sendOtpUseCase(nationalId: nationalId);
+      emit(state.copyWith(status: AuthStatus.initial, message: null));
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
-    } catch (error) {
-      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
     }
   }
 
-  Future<void> logout() async {
+  Future<void> logout({String? accessToken}) async {
     emit(state.copyWith(status: AuthStatus.loading, message: null));
     try {
+      await _logoutUseCase(accessToken: accessToken);
       emit(const AuthState(status: AuthStatus.initial));
-    } catch (error) {
-      emit(state.copyWith(status: AuthStatus.error, message: error.toString()));
+    } on AppException catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+    } catch (_) {
+      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
     }
   }
 }

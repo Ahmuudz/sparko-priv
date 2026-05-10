@@ -162,7 +162,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                       onPressed: () {
                         Navigator.of(
                           context,
-                        ).pushReplacementNamed(AppRoutes.register);
+                        ).pushNamed(AppRoutes.register);
                       },
                       text: 'الموافقة على الشروط',
                       textStyle: AppTextStyles.medium14(

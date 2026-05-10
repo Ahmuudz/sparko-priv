@@ -1,3 +1,4 @@
+import '../../domain/entities/trainee_registration_params.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repository/auth_repository.dart';
 import '../datasource/auth_remote_data_source.dart';
@@ -10,51 +11,59 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<User> login({
-    required String identifier,
-    required String password,
-  }) async {
-    final userModel = await _remoteDataSource.login(
-      identifier: identifier,
-      password: password,
-    );
-    return User(
-      id: userModel.id,
-      email: userModel.email,
-      phone: userModel.phone,
-      nationalId: userModel.nationalId,
-      password: userModel.password,
-    );
-  }
-
-  @override
-  Future<User> register({
-    required String email,
-    required String phone,
-    required String password,
     required String nationalId,
-
+    required String password,
+    required bool acceptTermsAndConditions,
   }) async {
-    final userModel = await _remoteDataSource.register(
-      email: email,
-      phone: phone,
+    final model = await _remoteDataSource.login(
+      nationalId: nationalId,
       password: password,
+      acceptTermsAndConditions: acceptTermsAndConditions,
     );
-    return User(
-      id: userModel.id,
-      email: userModel.email,
-      phone: userModel.phone,
-      nationalId: userModel.nationalId,
-      password: userModel.password,
+    return model;
+  }
+
+  @override
+  Future<User> register(TraineeRegistrationParams params) async {
+    final model = await _remoteDataSource.register(params);
+    return model;
+  }
+
+  @override
+  Future<void> sendOtp({required String nationalId}) {
+    return _remoteDataSource.sendOtp(nationalId: nationalId);
+  }
+
+  @override
+  Future<void> verifyOtp({required String nationalId, required String otp}) {
+    return _remoteDataSource.verifyOtp(nationalId: nationalId, otp: otp);
+  }
+
+  @override
+  Future<User> refreshToken({required String refreshToken}) {
+    return _remoteDataSource.refreshToken(refreshToken: refreshToken);
+  }
+
+  @override
+  Future<void> forgetPassword({required String nationalId}) {
+    return _remoteDataSource.forgetPassword(nationalId: nationalId);
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String nationalId,
+    required String newPassword,
+    required String otp,
+  }) {
+    return _remoteDataSource.resetPassword(
+      nationalId: nationalId,
+      newPassword: newPassword,
+      otp: otp,
     );
   }
 
   @override
-  Future<void> verifyOtp({required String code}) async {
-    return _remoteDataSource.verifyOtp(code: code);
-  }
-
-  @override
-  Future<void> logout() async {
-    return _remoteDataSource.logout();
+  Future<void> logout({String? accessToken}) {
+    return _remoteDataSource.logout(accessToken: accessToken);
   }
 }

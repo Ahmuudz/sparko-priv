@@ -40,7 +40,7 @@ class AppRoutes {
       case entry:
         return MaterialPageRoute<void>(builder: (_) => const EntryPage());
     case login:
-        return MaterialPageRoute<void>(builder: (_) => const LoginScreen());
+        return MaterialPageRoute<void>(builder: (_) => LoginScreen(isNavigateWithEntryPage: settings.arguments as bool));
       case otp:
         return MaterialPageRoute<void>(builder: (_) => const OtpScreen());
       case termsAndConditions:

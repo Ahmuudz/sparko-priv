@@ -7,6 +7,7 @@ import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/core/widgets/custom_text_form_field.dart';
@@ -14,7 +15,8 @@ import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, this.isNavigateWithEntryPage = false});
+  final bool isNavigateWithEntryPage;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -60,19 +62,23 @@ class _LoginScreenState extends State<LoginScreen> {
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.error) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message ?? AppStrings.genericError),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ),
+            AppSnackBar.show(
+              context,
+              state.message ?? AppStrings.genericError,
+              type: AppSnackBarType.error,
             );
           }
-
           if (state.status == AuthStatus.success) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text(AppStrings.loginSuccessMessage)),
+            AppSnackBar.show(
+              context,
+              AppStrings.loginSuccessMessage,
+              type: AppSnackBarType.success,
+              duration: const Duration(seconds: 2),
             );
-            Navigator.of(context).pushReplacementNamed(AppRoutes.loginSuccess);
+            Future<void>.delayed(const Duration(milliseconds: 520), () {
+              if (!context.mounted) return;
+              Navigator.of(context).pushReplacementNamed(AppRoutes.loginSuccess);
+            });
           }
         },
         builder: (context, state) {
@@ -86,7 +92,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     children: [
                       const SizedBox(height: AppSpacing.md),
-                      const CustomAppBar(showLogo: true),
+                      CustomAppBar(
+                        
+                        showLogo: true,
+                       showBackButton: widget.isNavigateWithEntryPage,
+                        ),
                       SizedBox(height: 64.sp),
                       Expanded(
                         child: SingleChildScrollView(
@@ -160,17 +170,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     state.status != AuthStatus.loading
                                 ? () {
                                     _authCubit.login(
-                                      identifier: _identifierController.text
+                                      nationalId: _identifierController.text
                                           .trim(),
                                       password: _passwordController.text,
                                     );
                                   }
-                                : () {
-                                    Navigator.pushNamed(
-                                      context,
-                                      AppRoutes.loginSuccess,
-                                    );
-                                  },
+                                : () {},
                             text: state.status == AuthStatus.loading
                                 ? AppStrings.loading
                                 : 'تسجيل دخول',

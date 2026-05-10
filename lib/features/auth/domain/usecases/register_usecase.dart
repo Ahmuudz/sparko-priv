@@ -1,18 +1,14 @@
+import '../entities/trainee_registration_params.dart';
 import '../entities/user.dart';
 import '../repository/auth_repository.dart';
 
-/// Use case that handles account creation flow.
+/// Registers a trainee (`POST /api/auth/trainee-registration`).
 class RegisterUseCase {
   const RegisterUseCase(this._repository);
 
   final AuthRepository _repository;
 
-  Future<User> call({
-    required String email,
-    required String phone,
-    required String password,
-    required String nationalId,
-  }) {
-    return _repository.register(email: email, phone: phone, password: password, nationalId: nationalId);
+  Future<User> call(TraineeRegistrationParams params) {
+    return _repository.register(params);
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/constants/app_sizes.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
+import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/constants/registration_step_three_data.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
@@ -25,6 +26,29 @@ class RegistrationStepThreeScreen extends StatefulWidget {
 class _RegistrationStepThreeScreenState
     extends State<RegistrationStepThreeScreen> {
   final RegistrationStepThreeData _data = RegistrationStepThreeData();
+  String? _majorError;
+  String? _trainingFocusError;
+
+  void _validateAndSubmit() {
+    final String? majorErr =
+        (_data.selectedMajor == null || _data.selectedMajor!.trim().isEmpty)
+        ? AppStrings.validationRegistrationMajorRequired
+        : null;
+    final String? focusErr = _data.selectedTrainingFocus == null
+        ? AppStrings.validationRegistrationTrainingFocusRequired
+        : null;
+
+    setState(() {
+      _majorError = majorErr;
+      _trainingFocusError = focusErr;
+    });
+
+    if (majorErr != null || focusErr != null) {
+      return;
+    }
+
+    Navigator.pushNamed(context, AppRoutes.otp);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +78,13 @@ class _RegistrationStepThreeScreenState
                   label: 'التخصص الدراسي',
                   value: _data.selectedMajor ?? '',
                   items: _data.majors,
+                  errorText: _majorError,
                   onSelected: (value) {
                     if (value != null) {
-                      setState(() => _data.selectedMajor = value);
+                      setState(() {
+                        _data.selectedMajor = value;
+                        _majorError = null;
+                      });
                     }
                   },
                 ),
@@ -69,19 +97,26 @@ class _RegistrationStepThreeScreenState
                 ),
                 const SizedBox(height: AppSpacing.md),
                 _buildTrainingFocusOptions(),
+                if (_trainingFocusError != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    _trainingFocusError!,
+                    style: AppTextStyles.regular12(context).copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ],
                 SizedBox(height: 16.sp),
-                CustomNoteContainer(text: "اختياراتك ستُستخدم لتخصيص عرض الفرص التدريبية المناسبة لك عبر سباركو كونكت"),
-                SizedBox(height: 250.sp),
+                const CustomNoteContainer(
+                  text:
+                      'اختياراتك ستُستخدم لتخصيص عرض الفرص التدريبية المناسبة لك عبر سباركو كونكت',
+                ),
+                SizedBox(height: 48.sp),
                 CustomButton(
-                  text: 'إنشاء الحساب', 
+                  text: 'إنشاء الحساب',
                   height: AppSizes.primaryButtonHeight,
                   borderRadius: AppSizes.primaryButtonRadius,
-                  onPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.otp,
-                    );
-                  },
+                  onPressed: _validateAndSubmit,
                 ),
                 const SizedBox(height: AppSpacing.md),
               ],
@@ -106,6 +141,7 @@ class _RegistrationStepThreeScreenState
               onTap: () {
                 setState(() {
                   _data.selectedTrainingFocus = index;
+                  _trainingFocusError = null;
                 });
               },
             ),

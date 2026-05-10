@@ -1,18 +1,29 @@
+import '../entities/trainee_registration_params.dart';
 import '../entities/user.dart';
 
-/// Domain contract for authentication operations.
+/// Domain contract for authentication operations (aligned with `/api/auth/*`).
 abstract class AuthRepository {
-  Future<User> login({required String identifier, required String password});
-
-  Future<User> register({
-    required String email,
-    required String phone,
+  Future<User> login({
+    required String nationalId,
     required String password,
-    required String nationalId, 
-    
+    required bool acceptTermsAndConditions,
   });
 
-  Future<void> verifyOtp({required String code});
+  Future<User> register(TraineeRegistrationParams params);
 
-  Future<void> logout();
+  Future<void> sendOtp({required String nationalId});
+
+  Future<void> verifyOtp({required String nationalId, required String otp});
+
+  Future<User> refreshToken({required String refreshToken});
+
+  Future<void> forgetPassword({required String nationalId});
+
+  Future<void> resetPassword({
+    required String nationalId,
+    required String newPassword,
+    required String otp,
+  });
+
+  Future<void> logout({String? accessToken});
 }

@@ -9,13 +9,13 @@ class AppException implements Exception {
 }
 
 class ServerException extends AppException {
-  const ServerException([super.message = 'Server exception']);
+  const ServerException([super.message = 'خطأ في الخادم']);
 }
 
 class CacheException extends AppException {
-  const CacheException([super.message = 'Cache exception']);
+  const CacheException([super.message = 'خطأ في التخزين المحلي']);
 }
 
 class NetworkException extends AppException {
-  const NetworkException([super.message = 'Network exception']);
+  const NetworkException([super.message = 'خطأ في الشبكة']);
 }

@@ -5,12 +5,12 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 
 /// A row of individual OTP digit input boxes.
-/// [digitCount] controls how many boxes are shown (default: 5).
+/// [digitCount] controls how many boxes are shown (default: 6).
 /// [onCompleted] fires once all digits are entered.
 class OtpInputField extends StatefulWidget {
   const OtpInputField({
     super.key,
-    this.digitCount = 5,
+    this.digitCount = 6,
     this.onCompleted,
     this.onChanged,
   });
@@ -38,6 +38,9 @@ class _OtpInputFieldState extends State<OtpInputField> {
       widget.digitCount,
       (_) => FocusNode(),
     );
+    for (final node in _focusNodes) {
+      node.addListener(() => setState(() {}));
+    }
   }
 
   @override
@@ -51,8 +54,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
     super.dispose();
   }
 
-  String get _currentCode =>
-      _controllers.map((c) => c.text).join();
+  String get _currentCode => _controllers.map((c) => c.text).join();
 
   void _onChanged(int index, String value) {
     if (value.length == 1 && index < widget.digitCount - 1) {
@@ -67,61 +69,70 @@ class _OtpInputFieldState extends State<OtpInputField> {
     }
   }
 
-  void _onKeyEvent(int index, KeyEvent event) {
+  KeyEventResult _onKeyEvent(int index, KeyEvent event) {
     if (event is KeyDownEvent &&
         event.logicalKey == LogicalKeyboardKey.backspace &&
         _controllers[index].text.isEmpty &&
         index > 0) {
       _controllers[index - 1].clear();
       _focusNodes[index - 1].requestFocus();
+      widget.onChanged?.call(_currentCode);
+      return KeyEventResult.handled;
     }
+    return KeyEventResult.ignored;
   }
 
   @override
   Widget build(BuildContext context) {
+    final gap = 6.sp;
+
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(widget.digitCount, (index) {
-          return Container(
-            width: 56.sp,
-            height: 56.sp,
-            margin: EdgeInsets.symmetric(horizontal: 6.sp),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: _focusNodes[index].hasFocus
-                    ? AppColors.primary
-                    : AppColors.gray3,
-                width: 1.5,
+        children: [
+          for (var index = 0; index < widget.digitCount; index++) ...[
+            if (index > 0) SizedBox(width: gap),
+            Expanded(
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: Focus(
+                  onKeyEvent: (node, event) => _onKeyEvent(index, event),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: _focusNodes[index].hasFocus
+                            ? AppColors.primary
+                            : AppColors.gray3,
+                        width: 1.5,
+                      ),
+                    ),
+                    child: TextField(
+                      controller: _controllers[index],
+                      focusNode: _focusNodes[index],
+                      textAlign: TextAlign.center,
+                      keyboardType: TextInputType.number,
+                      maxLength: 1,
+                      style: AppTextStyles.semiBold24(context).copyWith(
+                        color: AppColors.darkBlack,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
+                      decoration: const InputDecoration(
+                        counterText: '',
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      onChanged: (value) => _onChanged(index, value),
+                    ),
+                  ),
+                ),
               ),
             ),
-            child: KeyboardListener(
-              focusNode: FocusNode(),
-              onKeyEvent: (event) => _onKeyEvent(index, event),
-              child: TextField(
-                controller: _controllers[index],
-                focusNode: _focusNodes[index],
-                textAlign: TextAlign.center,
-                keyboardType: TextInputType.number,
-                maxLength: 1,
-                style: AppTextStyles.semiBold24(context).copyWith(
-                  color: AppColors.darkBlack,
-                ),
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                ],
-                decoration: const InputDecoration(
-                  counterText: '',
-                  border: InputBorder.none,
-                  contentPadding: EdgeInsets.zero,
-                ),
-                onChanged: (value) => _onChanged(index, value),
-              ),
-            ),
-          );
-        }),
+          ],
+        ],
       ),
     );
   }

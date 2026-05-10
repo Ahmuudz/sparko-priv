@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:sparko/core/constants/registration_step_two_data.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
+import 'package:sparko/core/constants/app_strings.dart';
+import 'package:sparko/core/constants/registration_step_two_data.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
-import 'package:sparko/core/widgets/custom_progress_bar.dart';
+import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/core/widgets/custom_dropdown_field.dart';
+import 'package:sparko/core/widgets/custom_progress_bar.dart';
 import 'package:sparko/core/widgets/custom_radio_option.dart';
 import 'package:sparko/core/widgets/custom_section_header.dart';
-import 'package:sparko/core/widgets/custom_button.dart';
 
 class RegistrationStepTwoScreen extends StatefulWidget {
   const RegistrationStepTwoScreen({super.key});
@@ -21,11 +22,24 @@ class RegistrationStepTwoScreen extends StatefulWidget {
 
 class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
   late RegistrationStepTwoData _data;
+  String? _classificationError;
 
   @override
   void initState() {
     super.initState();
     _data = RegistrationStepTwoData();
+  }
+
+  void _onNext() {
+    if (_data.selectedClassification == null) {
+      setState(() {
+        _classificationError =
+            AppStrings.validationRegistrationClassificationRequired;
+      });
+      return;
+    }
+    setState(() => _classificationError = null);
+    Navigator.pushNamed(context, AppRoutes.registrationstepthree);
   }
 
   @override
@@ -74,6 +88,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
                     isSelected: isSelected,
                     onTap: () {
                       setState(() {
+                        _classificationError = null;
                         if (_data.selectedClassification == classification) {
                           _data.selectedClassification = null;
                         } else {
@@ -82,12 +97,21 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
                       });
                     },
                   );
-                }).toList(),
+                }),
+                if (_classificationError != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    _classificationError!,
+                    style: AppTextStyles.regular12(context).copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ],
 
                 const SizedBox(height: AppSpacing.xxl),
                 CustomDropdownField(
                   label: 'الجهة التي تنتسب إليها',
-                  value: _data.selectedEntity ?? 'أخرى', 
+                  value: _data.selectedEntity ?? 'أخرى',
                   items:
                       _data.countryEntities[_data.selectedCountry] ?? ['أخرى'],
                   onSelected: (value) {
@@ -101,12 +125,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
                   text: 'التالي',
                   height: 56,
                   leadingIcon: Icons.arrow_forward,
-                  onPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.registrationstepthree,
-                    );
-                  },
+                  onPressed: _onNext,
                 ),
                 const SizedBox(height: AppSpacing.huge),
               ],

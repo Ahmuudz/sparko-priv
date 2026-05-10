@@ -1,11 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:sparko/core/auth/registration_flow_cache.dart';
 import 'package:sparko/core/network/network_info.dart';
+import 'package:sparko/core/utils/constants.dart';
 import 'package:sparko/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:sparko/features/auth/data/repository/auth_repository_impl.dart';
 import 'package:sparko/features/auth/domain/repository/auth_repository.dart';
+import 'package:sparko/features/auth/domain/usecases/forget_password_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/login_usecase.dart';
+import 'package:sparko/features/auth/domain/usecases/logout_usecase.dart';
+import 'package:sparko/features/auth/domain/usecases/refresh_token_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/register_usecase.dart';
+import 'package:sparko/features/auth/domain/usecases/reset_password_usecase.dart';
+import 'package:sparko/features/auth/domain/usecases/send_otp_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/verify_otp_usecase.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 
@@ -16,7 +23,20 @@ final GetIt sl = GetIt.instance;
 /// Registers app-wide dependencies.
 Future<void> configureDependencies() async {
   // Core
-  sl.registerLazySingleton<Dio>(() => Dio());
+  sl.registerLazySingleton<RegistrationFlowCache>(() => RegistrationFlowCache());
+  sl.registerLazySingleton<Dio>(() {
+    return Dio(
+      BaseOptions(
+        baseUrl: AppConstants.baseUrl,
+        connectTimeout: AppConstants.apiTimeout,
+        receiveTimeout: AppConstants.apiTimeout,
+        headers: <String, dynamic>{
+          'Content-Type': 'application/json',
+          'Accept': '*/*',
+        },
+      ),
+    );
+  });
   sl.registerLazySingleton<ApiClient>(() => ApiClient(sl<Dio>()));
   sl.registerLazySingleton<NetworkInfo>(() => const NetworkInfoImpl());
 
@@ -36,11 +56,28 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<VerifyOtpUseCase>(
     () => VerifyOtpUseCase(sl<AuthRepository>()),
   );
+  sl.registerLazySingleton<SendOtpUseCase>(
+    () => SendOtpUseCase(sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton<RefreshTokenUseCase>(
+    () => RefreshTokenUseCase(sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton<ForgetPasswordUseCase>(
+    () => ForgetPasswordUseCase(sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton<ResetPasswordUseCase>(
+    () => ResetPasswordUseCase(sl<AuthRepository>()),
+  );
+  sl.registerLazySingleton<LogoutUseCase>(
+    () => LogoutUseCase(sl<AuthRepository>()),
+  );
   sl.registerFactory<AuthCubit>(
     () => AuthCubit(
       loginUseCase: sl<LoginUseCase>(),
       registerUseCase: sl<RegisterUseCase>(),
       verifyOtpUseCase: sl<VerifyOtpUseCase>(),
+      sendOtpUseCase: sl<SendOtpUseCase>(),
+      logoutUseCase: sl<LogoutUseCase>(),
     ),
   );
 }

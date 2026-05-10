@@ -60,7 +60,7 @@ class EntryPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(4, (index) {
-                  final isActive = index == 3;
+                  final isActive = index == 0;
                   return Container(
                     margin: EdgeInsets.symmetric(horizontal: 4.sp),
                     width: isActive ? 28.sp : 8.sp,
@@ -102,7 +102,7 @@ class EntryPage extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(
                           context,
-                        ).pushReplacementNamed(AppRoutes.login);
+                        ).pushNamed(AppRoutes.login,arguments: true);
                       },
                       text: 'تسجيل الدخول',
                       textStyle: AppTextStyles.medium14(

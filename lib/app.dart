@@ -21,7 +21,7 @@ class SparkoApp extends StatelessWidget {
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
-        initialRoute: AppRoutes.registrationstepthree,
+        initialRoute: AppRoutes.initial,
         onGenerateRoute: AppRoutes.onGenerateRoute,
       ),
     );

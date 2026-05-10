@@ -18,9 +18,9 @@ class _RegistrationSuccessScreenState extends State<RegistrationSuccessScreen> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 7), () {
+    _timer = Timer(const Duration(seconds: 3), () {
       if (mounted) {
-        Navigator.pushNamed(context, AppRoutes.login);
+        Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route) => false, arguments: false);
       }
     });
   }

@@ -33,9 +33,63 @@ class AppStrings {
   static const String verifyOtp = 'تأكيد الرمز';
   static const String otpCodeHint = '123456';
   static const String otpSuccessMessage = 'تم التحقق من الرمز بنجاح';
+  static const String otpNationalIdMissingResend =
+      'تعذر إعادة الإرسال: رقم الهوية غير متوفر.';
+  static const String otpNationalIdMissingVerify =
+      'تعذر التحقق: رقم الهوية غير متوفر.';
   static const String loginSuccessMessage = 'تم تسجيل الدخول بنجاح';
   static const String termsRequiredMessage =
       'يرجى الموافقة على الشروط والأحكام للمتابعة';
+
+  /// رسائل التحقق من الحقول — استخدمها مع [AppValidator].
+  static const String validationEmailRequired = 'البريد الإلكتروني مطلوب';
+  static const String validationEmailInvalidFormat =
+      'صيغة البريد الإلكتروني غير صحيحة';
+  static const String validationPasswordRequired = 'كلمة المرور مطلوبة';
+  static const String validationPasswordMinLength =
+      'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
+  static const String validationPasswordStrength =
+      'يجب أن تحتوي كلمة المرور على حرف كبير وحرف صغير ورقم ورمز خاص مثل @ أو !';
+  static const String validationConfirmPasswordRequired =
+      'تأكيد كلمة المرور مطلوب';
+  static const String validationPasswordsMismatch =
+      'كلمتا المرور غير متطابقتين';
+  static const String validationPhoneRequired = 'رقم الجوال مطلوب';
+  static const String validationPhoneInvalidFormat =
+      'صيغة رقم الجوال غير صحيحة';
+  static const String validationUsernameRequired = 'اسم المستخدم مطلوب';
+  static const String validationUsernameMinLength =
+      'اسم المستخدم يجب أن يكون 3 أحرف على الأقل';
+  static const String validationUsernameMaxLength =
+      'اسم المستخدم يجب ألا يزيد عن 20 حرفًا';
+  static const String validationUsernameInvalidChars =
+      'اسم المستخدم يجب أن يحتوي على أحرف إنجليزية وأرقام وشرطة سفلية فقط';
+  static const String validationFullNameRequired = 'الاسم الكامل مطلوب';
+  static const String validationFullNameMinLength =
+      'الاسم يجب أن يكون 3 أحرف على الأقل';
+  static const String validationFullNameMaxLength =
+      'الاسم يجب ألا يزيد عن 100 حرف';
+  static const String validationFullNameInvalidChars =
+      'الاسم يجب أن يحتوي على أحرف عربية أو إنجليزية فقط';
+  static const String validationUrlRequired = 'الرابط مطلوب';
+  static const String validationUrlInvalidFormat = 'صيغة الرابط غير صحيحة';
+  static const String validationFieldRequired = 'هذا الحقل مطلوب';
+  static String validationFieldMinLength(int minLength) =>
+      'يجب إدخال $minLength أحرف على الأقل';
+  static const String validationNumberRequired = 'الرقم مطلوب';
+  static const String validationNumberInvalid = 'الرقم غير صحيح';
+  static const String validationDateRequired = 'التاريخ مطلوب';
+  static const String validationDateInvalidFormat =
+      'صيغة التاريخ غير صحيحة — استخدم يومًا وشهرًا وسنة (مثال: ٠١/٠١/٢٠٢٤)';
+  static const String validationArabicTextRequired = 'هذا الحقل مطلوب';
+  static const String validationArabicTextOnly =
+      'يجب أن يحتوي الحقل على حروف عربية فقط';
+  static const String validationSaudiIdRequired =
+      'رقم الهوية الوطنية أو الإقامة مطلوب';
+  static const String validationSaudiIdTenDigits =
+      'يجب أن يكون الرقم ١٠ أرقام بالضبط';
+  static const String validationSaudiIdInvalid =
+      'رقم الهوية أو الإقامة غير صحيح';
 
   static const String nameRequired = 'يرجى إدخال الاسم';
   static const String nationalIdRequired = 'يرجى إدخال رقم الهوية';
@@ -47,6 +101,37 @@ class AppStrings {
   static const String passwordLengthInvalid = 'يجب أن تكون 8 خانات على الأقل';
   static const String confirmPasswordMismatch = 'كلمتا المرور غير متطابقتين';
   static const String genericError = 'حدث خطأ غير متوقع، حاول مرة أخرى';
+
+  /// رسائل أخطاء الشبكة والخادم (تُعرض في الـ SnackBar)
+  static const String errorNetworkTimeout = 'انتهت مهلة الاتصال، حاول مرة أخرى';
+  static const String errorNetworkUnavailable =
+      'تعذر الاتصال بالخادم، تحقق من الإنترنت';
+  static const String errorNetworkGeneric =
+      'حدث خطأ في الشبكة، حاول مرة أخرى';
+  static const String errorServerGeneric =
+      'تعذر إكمال الطلب، حاول لاحقًا';
+  static String errorHttpFailure(int? statusCode) {
+    if (statusCode == null) {
+      return errorServerGeneric;
+    }
+    return 'تعذر إكمال الطلب (رمز الخطأ: $statusCode)';
+  }
+
+  static const String errorInvalidLogin =
+      'بيانات تسجيل الدخول غير صحيحة';
+  static const String errorEmailAlreadyUsed =
+      'البريد الإلكتروني مسجل مسبقًا';
+  static const String errorInvalidOtp = 'رمز التحقق غير صحيح';
+  static const String errorMockUnknownEndpoint =
+      'مسار غير معروف (وضع تجريبي)';
+
+  /// خطوات التسجيل (٢ و ٣)
+  static const String validationRegistrationClassificationRequired =
+      'يرجى اختيار تصنيفك للمتابعة';
+  static const String validationRegistrationMajorRequired =
+      'يرجى اختيار التخصص الدراسي';
+  static const String validationRegistrationTrainingFocusRequired =
+      'يرجى اختيار مجال التدريب (أحد الخيارين)';
 
   static const String registrationSuccessTitle = 'نجاح';
   static const String registrationSuccessMessage =

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/auth/registration_flow_cache.dart';
 import 'package:sparko/core/constants/app_sizes.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/constants/app_strings.dart';
@@ -10,6 +11,7 @@ import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
@@ -68,26 +70,32 @@ class _OtpScreenState extends State<OtpScreen> {
 
   void _onResend() {
     if (!_canResend) return;
-    // TODO: call resend OTP API
+    final nationalId = sl<RegistrationFlowCache>().nationalIdForOtp ?? '';
+    if (nationalId.isEmpty) {
+      AppSnackBar.show(
+        context,
+        AppStrings.otpNationalIdMissingResend,
+        type: AppSnackBarType.warning,
+      );
+      return;
+    }
+    _authCubit.sendOtp(nationalId: nationalId);
     _startResendTimer();
     setState(() {});
   }
 
   void _onVerify() {
-    if (_otpCode.length < 5) return;
-    
-    // Static OTP check
-    if (_otpCode == '11223') {
-      Navigator.of(context).pushReplacementNamed(AppRoutes.registrationsuccess);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('رمز التفعيل غير صحيح'),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+    if (_otpCode.length < 6) return;
+    final nationalId = sl<RegistrationFlowCache>().nationalIdForOtp ?? '';
+    if (nationalId.isEmpty) {
+      AppSnackBar.show(
+        context,
+        AppStrings.otpNationalIdMissingVerify,
+        type: AppSnackBarType.warning,
       );
+      return;
     }
-    // _authCubit.verifyOtp(code: _otpCode);
+    _authCubit.verifyOtp(nationalId: nationalId, otp: _otpCode);
   }
 
   @override
@@ -106,21 +114,25 @@ class _OtpScreenState extends State<OtpScreen> {
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.status == AuthStatus.error) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.message ?? AppStrings.genericError),
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                ),
+              AppSnackBar.show(
+                context,
+                state.message ?? AppStrings.genericError,
+                type: AppSnackBarType.error,
               );
             }
-
             if (state.status == AuthStatus.success) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text(AppStrings.otpSuccessMessage)),
-              );
-              Navigator.of(
+              AppSnackBar.show(
                 context,
-              ).pushReplacementNamed(AppRoutes.registrationsuccess);
+                AppStrings.otpSuccessMessage,
+                type: AppSnackBarType.success,
+                duration: const Duration(seconds: 2),
+              );
+              Future<void>.delayed(const Duration(milliseconds: 480), () {
+                if (!context.mounted) return;
+                Navigator.of(
+                  context,
+                ).pushReplacementNamed(AppRoutes.registrationsuccess);
+              });
             }
           },
           builder: (context, state) {
@@ -160,7 +172,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       SizedBox(height: 32.sp),
 
                       OtpInputField(
-                        digitCount: 5,
+                        digitCount: 6,
                         onChanged: (code) {
                           setState(() {
                             _otpCode = code;
@@ -203,12 +215,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
                       CustomButton(
                         onPressed: state.status == AuthStatus.loading
-                            ? () {
-                                Navigator.pushNamed(
-                                  context,
-                                  AppRoutes.registrationsuccess,
-                                );
-                              }
+                            ? () {}
                             : _onVerify,
                         text: state.status == AuthStatus.loading
                             ? AppStrings.loading

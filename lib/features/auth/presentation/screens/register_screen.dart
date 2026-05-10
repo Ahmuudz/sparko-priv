@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sparko/core/auth/registration_flow_cache.dart';
 import 'package:sparko/core/constants/app_sizes.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/constants/app_strings.dart';
@@ -9,12 +10,14 @@ import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/utils/app_validator.dart';
+import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_country_picker_field.dart';
 import 'package:sparko/core/widgets/custom_note_container.dart';
 import 'package:sparko/core/widgets/custom_progress_bar.dart';
 import 'package:sparko/core/widgets/custom_section_header.dart';
 import 'package:sparko/core/widgets/custom_text_form_field.dart';
+import 'package:sparko/features/auth/domain/entities/trainee_registration_params.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
@@ -67,20 +70,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     if (!_agreeToTerms) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(AppStrings.termsRequiredMessage),
-          backgroundColor: AppColors.primary,
-        ),
+      AppSnackBar.show(
+        context,
+        AppStrings.termsRequiredMessage,
+        type: AppSnackBarType.warning,
       );
       return;
     }
 
     _authCubit.register(
-      email: _emailController.text.trim(),
-      phone: '${_selectedCountry.code}${_phoneController.text.trim()}',
-      password: _passwordController.text,
-      nationalId: _idController.text.trim(),
+      TraineeRegistrationParams(
+        fullName: _nameController.text.trim(),
+        nationalId: _idController.text.trim(),
+        countryCode: _selectedCountry.code,
+        phoneNumber: _phoneController.text.trim(),
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+        confirmPassword: _confirmPasswordController.text,
+        country: '',
+        city: '',
+        classification: 1,
+        affiliationEntity: '',
+        studySpecialization: '',
+        interestedMajor: '',
+        acceptTermsAndConditions: _agreeToTerms,
+        gender: 0,
+      ),
     );
   }
 
@@ -93,16 +108,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state.status == AuthStatus.error) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.message ?? AppStrings.genericError),
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                ),
+              AppSnackBar.show(
+                context,
+                state.message ?? AppStrings.genericError,
+                type: AppSnackBarType.error,
               );
             }
-
             if (state.status == AuthStatus.success) {
-             Navigator.pushNamed(context, AppRoutes.registrationsteptwo);
+              final id = state.user?.nationalId ?? '';
+              if (id.isNotEmpty) {
+                sl<RegistrationFlowCache>().nationalIdForOtp = id;
+              }
+              Navigator.pushNamed(context, AppRoutes.registrationsteptwo);
             }
           },
           builder: (context, state) {
@@ -217,8 +234,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           obscureText: true,
                           validator: (value) {
                             return AppValidator.validatePasswordConfirmation(
-                              value ?? '',
                               _passwordController.text,
+                              value ?? '',
                             );
                           },
                           

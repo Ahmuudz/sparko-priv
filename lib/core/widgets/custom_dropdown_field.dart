@@ -16,6 +16,7 @@ class CustomDropdownField extends StatelessWidget {
     this.height = AppSizes.fieldHeight,
     this.borderColor = AppColors.gray3,
     this.enabledBackgroundColor = AppColors.white,
+    this.errorText,
   });
 
   final String label;
@@ -27,8 +28,15 @@ class CustomDropdownField extends StatelessWidget {
   final Color borderColor;
   final Color enabledBackgroundColor;
 
+  /// رسالة خطأ تحت الحقل (عربي)، تُعرض مع تمييز الإطار.
+  final String? errorText;
+
   @override
   Widget build(BuildContext context) {
+    final bool hasError = errorText != null && errorText!.trim().isNotEmpty;
+    final Color effectiveBorder =
+        hasError ? Theme.of(context).colorScheme.error : borderColor;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -73,7 +81,7 @@ class CustomDropdownField extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             decoration: BoxDecoration(
               color: enabledBackgroundColor,
-              border: Border.all(color: borderColor),
+              border: Border.all(color: effectiveBorder),
               borderRadius: BorderRadius.circular(borderRadius),
             ),
             child: Row(
@@ -98,6 +106,15 @@ class CustomDropdownField extends StatelessWidget {
             ),
           ),
         ),
+        if (hasError) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            errorText!,
+            style: AppTextStyles.regular12(context).copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        ],
       ],
     );
   }

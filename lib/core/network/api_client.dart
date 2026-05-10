@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/error/exceptions.dart';
 import 'package:sparko/core/utils/constants.dart';
 
@@ -76,7 +77,7 @@ class ApiClient {
       );
     }
 
-    throw const ServerException('Unknown mock GET endpoint');
+    throw ServerException(AppStrings.errorMockUnknownEndpoint);
   }
 
   Future<Response<dynamic>> _mockPost(
@@ -88,72 +89,166 @@ class ApiClient {
     await Future<void>.delayed(const Duration(milliseconds: 700));
 
     if (data is Map<String, dynamic> && data['simulateTimeout'] == true) {
-      throw const NetworkException('Request timed out');
+      throw NetworkException(AppStrings.errorNetworkTimeout);
     }
 
-    if (path == '/auth/login') {
+    if (path == '/api/auth/login') {
       final payload = data as Map<String, dynamic>? ?? <String, dynamic>{};
       final password = payload['password'] as String? ?? '';
-      final identifier = payload['identifier'] as String? ?? '';
+      final nationalId = payload['nationalId'] as String? ?? '';
 
       if (password != '12345678') {
-        throw const ServerException('Invalid login credentials');
+        throw ServerException(AppStrings.errorInvalidLogin);
       }
 
       return Response<dynamic>(
         requestOptions: RequestOptions(path: path),
         statusCode: 200,
         data: <String, dynamic>{
-          'id': 'usr_login_001',
-          'email': identifier.contains('@') ? identifier : 'user@sparko.app',
-          'phone': identifier.contains('@') ? '500000001' : identifier,
+          'isSuccess': true,
+          'message': 'mock login',
+          'data': <String, dynamic>{
+            'message': null,
+            'isAuthenticated': true,
+            'userName': nationalId.isNotEmpty ? nationalId : '0570702600',
+            'email': 'user22@example.com',
+            'roles': <String>['Trainee'],
+            'token': 'mock.access.jwt',
+            'errors': null,
+            'refreshToken': 'mock.refresh.token',
+            'refreshTokenExpiration': '2026-12-31T12:00:00Z',
+          },
+          'errors': <dynamic>[],
+          'statusCode': 200,
         },
       );
     }
 
-    if (path == '/auth/register') {
+    if (path == '/api/auth/trainee-registration') {
       final payload = data as Map<String, dynamic>? ?? <String, dynamic>{};
       final email = payload['email'] as String? ?? '';
-      final phone = payload['phone'] as String? ?? '';
 
       if (email.contains('taken')) {
-        throw const ServerException('Email is already in use');
+        throw ServerException(AppStrings.errorEmailAlreadyUsed);
       }
 
+      final fullName = payload['fullName'] as String? ?? 'Trainee';
       return Response<dynamic>(
         requestOptions: RequestOptions(path: path),
         statusCode: 201,
         data: <String, dynamic>{
-          'id': 'usr_reg_001',
-          'email': email,
-          'phone': phone,
+          'isSuccess': true,
+          'message': 'mock registration',
+          'data': <String, dynamic>{
+            'message': 'mock registration',
+            'isAuthenticated': false,
+            'userName': fullName,
+            'email': payload['email'] as String? ?? 'user@sparko.app',
+            'roles': <String>['Trainee'],
+            'token': null,
+            'errors': null,
+            'refreshToken': null,
+            'refreshTokenExpiration': '0001-01-01T00:00:00',
+          },
+          'errors': <dynamic>[],
+          'statusCode': 201,
         },
       );
     }
 
-    if (path == '/auth/verify-otp') {
+    if (path == '/api/auth/send-otp' || path == '/api/auth/forget-password') {
+      return Response<dynamic>(
+        requestOptions: RequestOptions(path: path),
+        statusCode: 200,
+        data: <String, dynamic>{
+          'isSuccess': true,
+          'message': 'mock otp sent',
+          'data': true,
+          'errors': <dynamic>[],
+          'statusCode': 200,
+        },
+      );
+    }
+
+    if (path == '/api/auth/verify-otp') {
       final payload = data as Map<String, dynamic>? ?? <String, dynamic>{};
-      final code = payload['code'] as String? ?? '';
-      if (code != '123456') {
-        throw const ServerException('Invalid verification code');
+      final otp = payload['otp'] as String? ?? '';
+      if (otp != '112233') {
+        throw ServerException(AppStrings.errorInvalidOtp);
       }
 
       return Response<dynamic>(
         requestOptions: RequestOptions(path: path),
         statusCode: 200,
-        data: <String, dynamic>{'verified': true},
+        data: <String, dynamic>{
+          'isSuccess': true,
+          'message': 'mock verify',
+          'data': true,
+          'errors': <dynamic>[],
+          'statusCode': 200,
+        },
       );
     }
 
-    if (path == '/auth/logout') {
+    if (path == '/api/auth/refresh-token') {
       return Response<dynamic>(
         requestOptions: RequestOptions(path: path),
         statusCode: 200,
-        data: <String, dynamic>{'success': true},
+        data: <String, dynamic>{
+          'isSuccess': true,
+          'message': 'mock refresh',
+          'data': <String, dynamic>{
+            'message': null,
+            'isAuthenticated': true,
+            'userName': '0570702600',
+            'email': 'user22@example.com',
+            'roles': <String>['Trainee'],
+            'token': 'mock.access.jwt.refreshed',
+            'errors': null,
+            'refreshToken': 'mock.refresh.token.new',
+            'refreshTokenExpiration': '2026-12-31T12:00:00Z',
+          },
+          'errors': <dynamic>[],
+          'statusCode': 200,
+        },
       );
     }
 
-    throw const ServerException('Unknown mock POST endpoint');
+    if (path == '/api/auth/reset-password') {
+      final payload = data as Map<String, dynamic>? ?? <String, dynamic>{};
+      final otp = payload['otp'] as String? ?? '';
+      if (otp != '112233') {
+        throw ServerException(AppStrings.errorInvalidOtp);
+      }
+
+      return Response<dynamic>(
+        requestOptions: RequestOptions(path: path),
+        statusCode: 200,
+        data: <String, dynamic>{
+          'isSuccess': true,
+          'message': 'mock reset',
+          'data': true,
+          'errors': <dynamic>[],
+          'statusCode': 200,
+        },
+      );
+    }
+
+    if (path == '/api/auth/logout') {
+      return Response<dynamic>(
+        requestOptions: RequestOptions(path: path),
+        statusCode: 200,
+        data: <String, dynamic>{
+          'isSuccess': true,
+          'message': 'mock logout',
+          'data': true,
+          'errors': <dynamic>[],
+          'statusCode': 200,
+        },
+      );
+    }
+
+    throw ServerException(AppStrings.errorMockUnknownEndpoint);
   }
 
   AppException _mapDioError(DioException error) {
@@ -161,15 +256,24 @@ class ApiClient {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        return const NetworkException('Request timed out');
+        return NetworkException(AppStrings.errorNetworkTimeout);
       case DioExceptionType.badResponse:
+        final body = error.response?.data;
+        if (body is Map) {
+          final msg = body['message'];
+          if (msg is String && msg.isNotEmpty) {
+            return ServerException(msg);
+          }
+        }
         return ServerException(
-          'Server returned ${error.response?.statusCode ?? 'unknown'}',
+          AppStrings.errorHttpFailure(error.response?.statusCode),
         );
       case DioExceptionType.connectionError:
-        return const NetworkException('Network connection error');
+        return NetworkException(AppStrings.errorNetworkUnavailable);
       default:
-        return AppException(error.message ?? 'Unexpected network error');
+        return AppException(
+          error.message ?? AppStrings.errorNetworkGeneric,
+        );
     }
   }
 }
