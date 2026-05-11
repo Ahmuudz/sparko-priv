@@ -118,4 +118,13 @@ class RegistrationStepTwoData {
     'باحث عن عمل',
     'موظف',
   ];
+
+  static int classificationApiValue(String? label) {
+    if (label == null || label.isEmpty) {
+      return 1;
+    }
+
+    final index = RegistrationStepTwoData().classifications.indexOf(label);
+    return index < 0 ? 1 : index + 1;
+  }
 }

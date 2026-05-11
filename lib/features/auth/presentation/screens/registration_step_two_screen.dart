@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:sparko/core/auth/registration_flow_cache.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/constants/registration_step_two_data.dart';
+import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
@@ -28,6 +30,19 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
   void initState() {
     super.initState();
     _data = RegistrationStepTwoData();
+    final cache = sl<RegistrationFlowCache>();
+    if (cache.country != null) {
+      _data.selectedCountry = cache.country!;
+    }
+    if (cache.city != null) {
+      _data.selectedCity = cache.city!;
+    }
+    if (cache.classificationLabel != null) {
+      _data.selectedClassification = cache.classificationLabel;
+    }
+    if (cache.affiliationEntity != null) {
+      _data.selectedEntity = cache.affiliationEntity;
+    }
   }
 
   void _onNext() {
@@ -39,6 +54,12 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
       return;
     }
     setState(() => _classificationError = null);
+    sl<RegistrationFlowCache>().saveStepTwo(
+      country: _data.selectedCountry,
+      city: _data.selectedCity,
+      classificationLabel: _data.selectedClassification!,
+      affiliationEntity: _data.selectedEntity ?? 'أخرى',
+    );
     Navigator.pushNamed(context, AppRoutes.registrationstepthree);
   }
 
