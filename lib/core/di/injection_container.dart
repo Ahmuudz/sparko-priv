@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:sparko/core/auth/registration_flow_cache.dart';
 import 'package:sparko/core/network/network_info.dart';
 import 'package:sparko/core/utils/constants.dart';
@@ -25,7 +27,7 @@ Future<void> configureDependencies() async {
   // Core
   sl.registerLazySingleton<RegistrationFlowCache>(() => RegistrationFlowCache());
   sl.registerLazySingleton<Dio>(() {
-    return Dio(
+    final dio = Dio(
       BaseOptions(
         baseUrl: AppConstants.baseUrl,
         connectTimeout: AppConstants.apiTimeout,
@@ -36,6 +38,21 @@ Future<void> configureDependencies() async {
         },
       ),
     );
+
+    if (kDebugMode) {
+      dio.interceptors.add(
+        PrettyDioLogger(
+          requestHeader: false,
+          requestBody: true,
+          responseBody: true,
+          responseHeader: false,
+          compact: true,
+          error: true,
+        ),
+      );
+    }
+
+    return dio;
   });
   sl.registerLazySingleton<ApiClient>(() => ApiClient(sl<Dio>()));
   sl.registerLazySingleton<NetworkInfo>(() => const NetworkInfoImpl());
