@@ -2,9 +2,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/error/exceptions.dart';
 import '../../domain/entities/trainee_registration_params.dart';
+import '../../domain/usecases/forget_password_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
+import '../../domain/usecases/reset_password_usecase.dart';
 import '../../domain/usecases/send_otp_usecase.dart';
 import '../../domain/usecases/verify_otp_usecase.dart';
 import 'auth_state.dart';
@@ -16,11 +18,15 @@ class AuthCubit extends Cubit<AuthState> {
     required RegisterUseCase registerUseCase,
     required VerifyOtpUseCase verifyOtpUseCase,
     required SendOtpUseCase sendOtpUseCase,
+    required ForgetPasswordUseCase forgetPasswordUseCase,
+    required ResetPasswordUseCase resetPasswordUseCase,
     required LogoutUseCase logoutUseCase,
   }) : _loginUseCase = loginUseCase,
        _registerUseCase = registerUseCase,
        _verifyOtpUseCase = verifyOtpUseCase,
        _sendOtpUseCase = sendOtpUseCase,
+       _forgetPasswordUseCase = forgetPasswordUseCase,
+       _resetPasswordUseCase = resetPasswordUseCase,
        _logoutUseCase = logoutUseCase,
        super(const AuthState());
 
@@ -28,6 +34,8 @@ class AuthCubit extends Cubit<AuthState> {
   final RegisterUseCase _registerUseCase;
   final VerifyOtpUseCase _verifyOtpUseCase;
   final SendOtpUseCase _sendOtpUseCase;
+  final ForgetPasswordUseCase _forgetPasswordUseCase;
+  final ResetPasswordUseCase _resetPasswordUseCase;
   final LogoutUseCase _logoutUseCase;
 
   Future<void> login({
@@ -48,7 +56,12 @@ class AuthCubit extends Cubit<AuthState> {
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
     } catch (_) {
-      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          message: AppStrings.genericError,
+        ),
+      );
     }
   }
 
@@ -62,7 +75,12 @@ class AuthCubit extends Cubit<AuthState> {
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
     } catch (_) {
-      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          message: AppStrings.genericError,
+        ),
+      );
     }
   }
 
@@ -77,7 +95,12 @@ class AuthCubit extends Cubit<AuthState> {
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
     } catch (_) {
-      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          message: AppStrings.genericError,
+        ),
+      );
     }
   }
 
@@ -89,7 +112,57 @@ class AuthCubit extends Cubit<AuthState> {
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
     } catch (_) {
-      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          message: AppStrings.genericError,
+        ),
+      );
+    }
+  }
+
+  Future<bool> forgetPassword({required String nationalId}) async {
+    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    try {
+      await _forgetPasswordUseCase(nationalId: nationalId);
+      emit(state.copyWith(status: AuthStatus.initial, message: null));
+      return true;
+    } on AppException catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+      return false;
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          message: AppStrings.genericError,
+        ),
+      );
+      return false;
+    }
+  }
+
+  Future<void> resetPassword({
+    required String nationalId,
+    required String newPassword,
+    required String otp,
+  }) async {
+    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    try {
+      await _resetPasswordUseCase(
+        nationalId: nationalId,
+        newPassword: newPassword,
+        otp: otp,
+      );
+      emit(state.copyWith(status: AuthStatus.success, message: null));
+    } on AppException catch (error) {
+      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          message: AppStrings.genericError,
+        ),
+      );
     }
   }
 
@@ -101,7 +174,12 @@ class AuthCubit extends Cubit<AuthState> {
     } on AppException catch (error) {
       emit(state.copyWith(status: AuthStatus.error, message: error.message));
     } catch (_) {
-      emit(state.copyWith(status: AuthStatus.error, message: AppStrings.genericError));
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          message: AppStrings.genericError,
+        ),
+      );
     }
   }
 }

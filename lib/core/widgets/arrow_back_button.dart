@@ -26,7 +26,7 @@ class ArrowBackButton extends StatelessWidget {
     final textWidget = Text(
       'رجوع',
       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: const Color.fromARGB(255, 0, 0, 0),
+            color: AppColors.gray4,
             fontSize: 12,
           ),
     );

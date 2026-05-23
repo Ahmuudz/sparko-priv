@@ -84,7 +84,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             'تخطي',
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(
-                                  color: const Color.fromARGB(255, 0, 0, 0),
+                                  color: AppColors.gray4,
                                   fontSize: 12,
                                 ),
                           ),
@@ -168,6 +168,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     height: 48.sp,
                     onPressed: _goToNextPage,
                     text: 'التالي',
+                    textStyle: AppTextStyles.semiBold16(context).copyWith(
+                      color: AppColors.white,
+                    ),
                   ),
                 ],
               ),

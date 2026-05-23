@@ -1,6 +1,3 @@
-
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sparko/core/constants/app_sizes.dart';
@@ -23,6 +20,8 @@ class CustomTextFormField extends StatelessWidget {
     this.onFieldSubmitted,
     this.prefixIcon,
     this.suffixIcon,
+    this.errorText,
+    this.showIcon = true,
   });
 
   final String label;
@@ -37,6 +36,8 @@ class CustomTextFormField extends StatelessWidget {
   final ValueChanged<String>? onFieldSubmitted;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final String? errorText;
+  final bool showIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +47,7 @@ class CustomTextFormField extends StatelessWidget {
         if (label.isNotEmpty)
           Text(
             label,
-            style: AppTextStyles.medium14(
+            style: AppTextStyles.semiBold13(
               context,
             ).copyWith(color: AppColors.darkBlack),
           ),
@@ -64,7 +65,28 @@ class CustomTextFormField extends StatelessWidget {
             hintText: hint,
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
-            hintStyle: AppTextStyles.regular16(
+            error: errorText != null
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.error_outline,
+                        color: AppColors.error,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          errorText!,
+                          style: AppTextStyles.medium11(
+                            context,
+                          ).copyWith(color: AppColors.error),
+                        ),
+                      ),
+                    ],
+                  )
+                : null,
+            hintStyle: AppTextStyles.medium14(
               context,
             ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
             filled: true,
@@ -72,7 +94,9 @@ class CustomTextFormField extends StatelessWidget {
             contentPadding: AppSpacing.fieldContentPadding,
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(borderRadius),
-              borderSide: const BorderSide(color: AppColors.gray3),
+              borderSide: BorderSide(
+                color: errorText != null ? AppColors.error : AppColors.gray3,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(borderRadius),
@@ -80,15 +104,11 @@ class CustomTextFormField extends StatelessWidget {
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(borderRadius),
-              borderSide: BorderSide(
-                color: Theme.of(context).colorScheme.error,
-              ),
+              borderSide: const BorderSide(color: AppColors.error),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(borderRadius),
-              borderSide: BorderSide(
-                color: Theme.of(context).colorScheme.error,
-              ),
+              borderSide: const BorderSide(color: AppColors.error),
             ),
           ),
         ),

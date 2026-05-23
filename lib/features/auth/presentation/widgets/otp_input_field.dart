@@ -10,6 +10,7 @@ import 'package:sparko/core/theme/app_text_style.dart';
 class OtpInputField extends StatefulWidget {
   const OtpInputField({
     super.key,
+
     this.digitCount = 6,
     this.onCompleted,
     this.onChanged,
@@ -34,10 +35,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
       widget.digitCount,
       (_) => TextEditingController(),
     );
-    _focusNodes = List.generate(
-      widget.digitCount,
-      (_) => FocusNode(),
-    );
+    _focusNodes = List.generate(widget.digitCount, (_) => FocusNode());
     for (final node in _focusNodes) {
       node.addListener(() => setState(() {}));
     }
@@ -114,16 +112,18 @@ class _OtpInputFieldState extends State<OtpInputField> {
                       textAlign: TextAlign.center,
                       keyboardType: TextInputType.number,
                       maxLength: 1,
-                      style: AppTextStyles.semiBold24(context).copyWith(
-                        color: AppColors.darkBlack,
-                      ),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
-                      decoration: const InputDecoration(
+                      style: AppTextStyles.semiBold24(
+                        context,
+                      ).copyWith(color: AppColors.darkBlack),
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
                         counterText: '',
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.zero,
+                        hintText: '0',
+                        hintStyle: AppTextStyles.semiBold18(
+                          context,
+                        ).copyWith(color: AppColors.gray3),
                       ),
                       onChanged: (value) => _onChanged(index, value),
                     ),

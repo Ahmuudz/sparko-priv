@@ -8,8 +8,9 @@ import 'package:sparko/core/theme/app_text_style.dart';
 class CustomDropdownField extends StatelessWidget {
   const CustomDropdownField({
     super.key,
+    required this.hint,
     required this.label,
-    required this.value,
+    this.value,
     required this.items,
     required this.onSelected,
     this.borderRadius = AppSizes.inputBorderRadius,
@@ -20,7 +21,8 @@ class CustomDropdownField extends StatelessWidget {
   });
 
   final String label;
-  final String value;
+  final String hint;
+  final String? value;
   final List<String> items;
   final ValueChanged<String?> onSelected;
   final double borderRadius;
@@ -34,8 +36,9 @@ class CustomDropdownField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool hasError = errorText != null && errorText!.trim().isNotEmpty;
-    final Color effectiveBorder =
-        hasError ? Theme.of(context).colorScheme.error : borderColor;
+    final Color effectiveBorder = hasError
+        ? Theme.of(context).colorScheme.error
+        : borderColor;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +46,7 @@ class CustomDropdownField extends StatelessWidget {
         if (label.isNotEmpty)
           Text(
             label,
-            style: AppTextStyles.medium14(
+            style: AppTextStyles.medium16(
               context,
             ).copyWith(color: AppColors.darkBlack),
           ),
@@ -88,10 +91,12 @@ class CustomDropdownField extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    value,
-                    style: AppTextStyles.regular14(
-                      context,
-                    ).copyWith(color: AppColors.darkBlack),
+                    value == null || value!.isEmpty ? hint : value!,
+                    style: AppTextStyles.medium14(context).copyWith(
+                      color: value == null || value!.isEmpty
+                          ? AppColors.darkBlack.withOpacity(0.5)
+                          : AppColors.darkBlack,
+                    ),
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                   ),
@@ -110,9 +115,9 @@ class CustomDropdownField extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(
             errorText!,
-            style: AppTextStyles.regular12(context).copyWith(
-              color: Theme.of(context).colorScheme.error,
-            ),
+            style: AppTextStyles.regular12(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.error),
           ),
         ],
       ],

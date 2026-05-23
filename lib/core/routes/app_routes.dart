@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:sparko/features/auth/presentation/models/password_reset_flow_args.dart';
+import 'package:sparko/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/Registration_step_two_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/login_success_screen.dart';
+import 'package:sparko/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_step_three_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_success_screen.dart';
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
@@ -10,6 +13,9 @@ import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/terms_and_conditions_page.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/onboarding/presentation/screens/splash_screen.dart';
+import '../../features/select_training_flow/presentation/screens/intro_screen.dart';
+import '../../features/select_training_flow/presentation/screens/select_your_training_program_screen.dart';
+import '../../features/select_training_flow/presentation/screens/cooperative_training_screen.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {
@@ -17,46 +23,91 @@ class AppRoutes {
 
   static const String initial = splash;
   static const String splash = '/splash';
+  static const String intro = '/intro';
   static const String onboarding = '/onboarding';
+  static const String selectTrainingProgram = '/select-training-program';
+  static const String cooperativeTrainingRoute = '/cooperative-training';
   static const String entry = '/entry';
-   static const String login = '/login';
+  static const String login = '/login';
   static const String register = '/register';
+  static const String forgotPassword = '/forgot-password';
   static const String otp = '/otp';
+  static const String resetPassword = '/reset-password';
+  static const String otpresetpassword = '/otp-reset-password';
   static const String termsAndConditions = '/termsAndConditions';
   static const String registrationsteptwo = '/registrationsteptwo';
   static const String registrationstepthree = '/registrationstepthree';
   static const String registrationsuccess = '/registrationsuccess';
   static const String loginSuccess = '/loginsuccess';
 
-
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case splash:
         return MaterialPageRoute<void>(builder: (_) => const SplashScreen());
+      case intro:
+        return MaterialPageRoute<void>(builder: (_) => const IntroScreen());
+      case selectTrainingProgram:
+        return MaterialPageRoute<void>(
+          builder: (_) => const SelectYourTrainingProgramScreen(),
+        );
+      case cooperativeTrainingRoute:
+        return MaterialPageRoute<void>(
+          builder: (_) =>
+              CooperativeTrainingScreen(title: settings.arguments as String?),
+        );
       case onboarding:
         return MaterialPageRoute<void>(
           builder: (_) => const OnboardingScreen(),
         );
       case entry:
         return MaterialPageRoute<void>(builder: (_) => const EntryPage());
-    case login:
-        return MaterialPageRoute<void>(builder: (_) => LoginScreen(isNavigateWithEntryPage: settings.arguments as bool));
+      case login:
+        return MaterialPageRoute<void>(
+          builder: (_) => LoginScreen(
+            isNavigateWithEntryPage: (settings.arguments as bool?) ?? false,
+          ),
+        );
+      case forgotPassword:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ForgotPasswordScreen(),
+        );
       case otp:
-        return MaterialPageRoute<void>(builder: (_) => const OtpScreen());
+        return MaterialPageRoute<void>(
+          builder: (_) =>
+              OtpScreen(args: settings.arguments as AuthOtpScreenArgs),
+        );
+      case resetPassword:
+        return MaterialPageRoute<void>(
+          builder: (_) => ResetPasswordScreen(
+            args: settings.arguments as ResetPasswordScreenArgs,
+          ),
+        );
       case termsAndConditions:
         return MaterialPageRoute<void>(
           builder: (_) => const TermsAndConditionsPage(),
         );
       case register:
         return MaterialPageRoute<void>(builder: (_) => const RegisterScreen());
-        case registrationsteptwo:
-        return MaterialPageRoute<void>(builder: (_) => const RegistrationStepTwoScreen());
+      case registrationsteptwo:
+        return MaterialPageRoute<void>(
+          builder: (_) => const RegistrationStepTwoScreen(),
+        );
       case registrationstepthree:
-        return MaterialPageRoute<void>(builder: (_) => const RegistrationStepThreeScreen());
+        return MaterialPageRoute<void>(
+          builder: (_) => const RegistrationStepThreeScreen(),
+        );
       case registrationsuccess:
-        return MaterialPageRoute<void>(builder: (_) => const RegistrationSuccessScreen());
+        return MaterialPageRoute<void>(
+          builder: (_) => const RegistrationSuccessScreen(),
+        );
       case loginSuccess:
-        return MaterialPageRoute<void>(builder: (_) => const LoginSuccessScreen());
+        return MaterialPageRoute<void>(
+          builder: (_) => const LoginSuccessScreen(),
+        );
+      case otpresetpassword:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ForgotPasswordScreen(),
+        );
       default:
         return MaterialPageRoute(
           builder: (_) =>

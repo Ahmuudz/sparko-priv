@@ -123,14 +123,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomAppBar(showBackButton: true),
+                  CustomAppBar(showBackButton: true, showLogo: false),
                   const SizedBox(height: AppSizes.titleTopGap),
                   SectionHeaderWidget(
-                    title: 'مرحبا بك في سباركو',
+                    title: 'مرحبا بك في منظومة ',
                     subtitle: 'أنشئ حسابك للبدء في رحلتك المهنية',
                   ),
                   const SizedBox(height: AppSizes.sectionGap),
                   const CustomProgressBar(
+                    inactiveColor: Color(0x14FF5500),
                     completedSteps: 1,
                     totalSteps: 3,
                   ),
@@ -164,7 +165,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: AppSizes.fieldGap),
                   Text(
                     AppStrings.mobileNumberLabel,
-                    style: AppTextStyles.medium14(
+                    style: AppTextStyles.semiBold13(
                       context,
                     ).copyWith(color: AppColors.darkBlack),
                   ),
@@ -247,7 +248,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: AppSpacing.xxl),
                   CustomNoteContainer(
                     text:
-                        ' تأكد من مطابقة اسمك لدينا في البطاقة الرقمية للوثائق الرسمية والهوية الوطنية.',
+                        'تأكد من مطابقة اسمك لدينا في البطاقة الرقمية للوثائق الرسمية والهوية الوطنية.',
                   ),
                   const SizedBox(height: AppSpacing.xxxl),
                   CustomButton(
@@ -255,12 +256,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     text: AppStrings.next,
                     height: AppSizes.primaryButtonHeight,
                     borderRadius: AppSizes.primaryButtonRadius,
-                    leadingIcon: Icons.arrow_forward,
                     iconSize: AppSizes.nextButtonIconSize,
                     iconGap: AppSizes.nextButtonIconGap,
-                    textStyle: AppTextStyles.medium18(
+                    textStyle: AppTextStyles.semiBold16(
                       context,
-                    ).copyWith(color: AppColors.white),
+                    ).copyWith(color: AppColors.white,),
                   ),
                   const SizedBox(height: AppSpacing.huge),
                 ],
@@ -272,4 +272,3 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 }
-

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sparko/core/auth/registration_flow_cache.dart';
 import 'package:sparko/core/constants/app_sizes.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/constants/app_strings.dart';
@@ -16,10 +15,13 @@ import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
+import 'package:sparko/features/auth/presentation/models/password_reset_flow_args.dart';
 import 'package:sparko/features/auth/presentation/widgets/otp_input_field.dart';
 
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key});
+  const OtpScreen({super.key, required this.args});
+
+  final AuthOtpScreenArgs args;
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -68,10 +70,13 @@ class _OtpScreenState extends State<OtpScreen> {
     return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
-  void _onResend() {
+  String get _identifier => widget.args.identifier.trim();
+
+  bool get _isResetFlow => widget.args.flow == AuthOtpFlow.passwordReset;
+
+  Future<void> _onResend() async {
     if (!_canResend) return;
-    final nationalId = sl<RegistrationFlowCache>().nationalIdForOtp ?? '';
-    if (nationalId.isEmpty) {
+    if (_identifier.isEmpty) {
       AppSnackBar.show(
         context,
         AppStrings.otpNationalIdMissingResend,
@@ -79,15 +84,21 @@ class _OtpScreenState extends State<OtpScreen> {
       );
       return;
     }
-    _authCubit.sendOtp(nationalId: nationalId);
+    if (_isResetFlow) {
+      final sent = await _authCubit.forgetPassword(nationalId: _identifier);
+      if (!sent) {
+        return;
+      }
+    } else {
+      _authCubit.sendOtp(nationalId: _identifier);
+    }
     _startResendTimer();
     setState(() {});
   }
 
   void _onVerify() {
     if (_otpCode.length < 6) return;
-    final nationalId = sl<RegistrationFlowCache>().nationalIdForOtp ?? '';
-    if (nationalId.isEmpty) {
+    if (_identifier.isEmpty) {
       AppSnackBar.show(
         context,
         AppStrings.otpNationalIdMissingVerify,
@@ -95,7 +106,19 @@ class _OtpScreenState extends State<OtpScreen> {
       );
       return;
     }
-    _authCubit.verifyOtp(nationalId: nationalId, otp: _otpCode);
+
+    if (_isResetFlow) {
+      Navigator.of(context).pushReplacementNamed(
+        AppRoutes.resetPassword,
+        arguments: ResetPasswordScreenArgs(
+          identifier: _identifier,
+          otp: _otpCode,
+        ),
+      );
+      return;
+    }
+
+    _authCubit.verifyOtp(nationalId: _identifier, otp: _otpCode);
   }
 
   @override
@@ -121,18 +144,20 @@ class _OtpScreenState extends State<OtpScreen> {
               );
             }
             if (state.status == AuthStatus.success) {
-              AppSnackBar.show(
-                context,
-                AppStrings.otpSuccessMessage,
-                type: AppSnackBarType.success,
-                duration: const Duration(seconds: 2),
-              );
-              Future<void>.delayed(const Duration(milliseconds: 480), () {
-                if (!context.mounted) return;
-                Navigator.of(
+              if (!_isResetFlow) {
+                AppSnackBar.show(
                   context,
-                ).pushReplacementNamed(AppRoutes.registrationsuccess);
-              });
+                  AppStrings.otpSuccessMessage,
+                  type: AppSnackBarType.success,
+                  duration: const Duration(seconds: 2),
+                );
+                Future<void>.delayed(const Duration(milliseconds: 480), () {
+                  if (!context.mounted) return;
+                  Navigator.of(
+                    context,
+                  ).pushReplacementNamed(AppRoutes.registrationsuccess);
+                });
+              }
             }
           },
           builder: (context, state) {
@@ -145,91 +170,117 @@ class _OtpScreenState extends State<OtpScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                      CustomAppBar(
-                        showBackButton: true,
-                        rightArrow: false,
-                        showLogo: true,
-                      ),
+                        CustomAppBar(
+                          showBackButton: true,
+                          rightArrow: false,
+                          showLogo: false,
+                        ),
 
-                      SizedBox(height: AppSizes.titleTopGap.sp),
+                        SizedBox(height: 64.sp),
 
-                      Text(
-                        'تفعيل الحساب',
-                        style: AppTextStyles.semiBold24(
-                          context,
-                        ).copyWith(color: AppColors.darkBlack),
-                      ),
+                        Text(
+                          _isResetFlow ? 'أضف رسالة التأكيد' : 'تفعيل الحساب',
+                          style: AppTextStyles.semiBold24(
+                            context,
+                          ).copyWith(color: AppColors.darkBlack),
+                        ),
 
-                      SizedBox(height: AppSpacing.xs.sp),
+                        SizedBox(height: AppSpacing.xs.sp),
 
-                      Text(
-                        'تم إرسال رمز التفعيل إلى رقم التواصل المسجل لدينا، فضلاً ادخال الرمز لإكمال التسجيل.',
-                        style: AppTextStyles.regular14(
-                          context,
-                        ).copyWith(color: AppColors.gray4),
-                      ),
+                        _isResetFlow
+                            ? Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'قمنا بإرسال رسالة إلى رقم الجوال',
+                                    style: AppTextStyles.regular14(
+                                      context,
+                                    ).copyWith(color: AppColors.gray4),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Text(
+                                      ' (تعديل)',
+                                      style: AppTextStyles.semiBold14(context)
+                                          .copyWith(
+                                            color: const Color(0xFF00518B),
+                                          ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Text(
+                                '“يصلك رمز التفعيل على رقم الجوال”',
+                                style: AppTextStyles.regular14(
+                                  context,
+                                ).copyWith(color: AppColors.gray4),
+                              ),
 
-                      SizedBox(height: 32.sp),
+                        SizedBox(height: 32.sp),
 
-                      OtpInputField(
-                        digitCount: 6,
-                        onChanged: (code) {
-                          setState(() {
+                        OtpInputField(
+                          digitCount: 6,
+                          onChanged: (code) {
+                            setState(() {
+                              _otpCode = code;
+                            });
+                          },
+                          onCompleted: (code) {
                             _otpCode = code;
-                          });
-                        },
-                        onCompleted: (code) {
-                          _otpCode = code;
-                        },
-                      ),
+                          },
+                        ),
 
-                      SizedBox(height: 16.sp),
+                        SizedBox(height: 16.sp),
 
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'لم يصلك الرمز ؟',
-                            style: AppTextStyles.regular13(
-                              context,
-                            ).copyWith(color: AppColors.darkBlack),
-                          ),
+                        SizedBox(height: 32.sp),
 
-                          GestureDetector(
-                            onTap: _canResend ? _onResend : null,
-                            child: Text(
+                        // Resend area: show countdown and enable resend when ready
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
                               _canResend
-                                  ? 'إعادة الإرسال'
-                                  : 'إعادة الأرسال خلال $_formattedTime',
-                              style: AppTextStyles.regular13(context).copyWith(
-                                color: _canResend
-                                    ? AppColors.secondary
-                                    : AppColors.secondary,
+                                  ? 'لم يصلك الرمز؟'
+                                  : 'إعادة الإرسال بعد $_formattedTime',
+                              style: AppTextStyles.regular14(
+                                context,
+                              ).copyWith(color: AppColors.gray4),
+                            ),
+                            SizedBox(width: 8.sp),
+                            TextButton(
+                              onPressed: _canResend ? _onResend : null,
+                              child: Text(
+                                'إعادة الإرسال',
+                                style: AppTextStyles.semiBold14(context)
+                                    .copyWith(
+                                      color: _canResend
+                                          ? AppColors.primary
+                                          : AppColors.gray4,
+                                    ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
 
-                      SizedBox(height: 32.sp),
-
-                      CustomButton(
-                        onPressed: state.status == AuthStatus.loading
-                            ? () {}
-                            : _onVerify,
-                        text: state.status == AuthStatus.loading
-                            ? AppStrings.loading
-                            : 'تأكيد التفعيل',
-                        height: AppSizes.primaryButtonHeight,
-                        borderRadius: AppSizes.primaryButtonRadius,
-                        textStyle: AppTextStyles.semiBold16(
-                          context,
-                        ).copyWith(color: AppColors.white),
-                      ),
-                    ],
+                        CustomButton(
+                          onPressed: state.status == AuthStatus.loading
+                              ? () {}
+                              : _onVerify,
+                          text: state.status == AuthStatus.loading
+                              ? AppStrings.loading
+                              : (_isResetFlow ? 'إرسال' : 'تأكيد التفعيل'),
+                          height: AppSizes.primaryButtonHeight,
+                          borderRadius: AppSizes.primaryButtonRadius,
+                          textStyle: AppTextStyles.semiBold16(
+                            context,
+                          ).copyWith(color: AppColors.white),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
               ),
             );
           },

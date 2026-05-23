@@ -94,7 +94,7 @@ class BasicDataTermsRow extends StatelessWidget {
           child: Checkbox(
             value: isChecked,
             onChanged: onChanged,
-            activeColor: AppColors.secondary,
+            activeColor: AppColors.primary,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 AppSizes.checkboxCornerRadius,
@@ -117,9 +117,9 @@ class BasicDataTermsRow extends StatelessWidget {
                 onTap: onTermsTap,
                 child: Text(
                   AppStrings.termsAndConditions,
-                  style: AppTextStyles.medium14(
+                  style: AppTextStyles.semiBold14(
                     context,
-                  ).copyWith(color: AppColors.secondary),
+                  ).copyWith(color: AppColors.primary),
                 ),
               ),
             ],
