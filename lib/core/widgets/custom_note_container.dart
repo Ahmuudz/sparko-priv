@@ -4,11 +4,7 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 
 class CustomNoteContainer extends StatelessWidget {
-  const CustomNoteContainer({
-    super.key,
-    required this.text,
-    this.icon,
-  });
+  const CustomNoteContainer({super.key, required this.text, this.icon});
 
   final String text;
   final IconData? icon;
@@ -20,10 +16,7 @@ class CustomNoteContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.warning.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(
-          color: AppColors.warning.withOpacity(0.5),
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.warning.withOpacity(0.5), width: 1),
       ),
 
       child: Row(
@@ -46,14 +39,11 @@ class CustomNoteContainer extends StatelessWidget {
             child: Text(
               text,
               textAlign: TextAlign.start,
-              style: AppTextStyles.medium14(context).copyWith(
-                color: AppColors.warning,
-                height: 1.5,
-              ),
+              style: AppTextStyles.semiBold12(
+                context,
+              ).copyWith(color: AppColors.warning, height: 1.5),
             ),
           ),
-
-
         ],
       ),
     );

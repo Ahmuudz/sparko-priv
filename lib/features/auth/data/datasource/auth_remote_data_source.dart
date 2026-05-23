@@ -48,10 +48,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     String nationalId, {
     String phone = '',
   }) {
-    final session = AuthSessionModel.fromJson(
-      data,
-      nationalIdHint: nationalId,
-    );
+    final session = AuthSessionModel.fromJson(data, nationalIdHint: nationalId);
     return UserModel.fromAuthSession(
       session.toUser(nationalId: nationalId, phone: phone),
     );
@@ -107,7 +104,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<void> sendOtp({required String nationalId}) async {
     final response = await _apiClient.post(
       '$_prefix/send-otp',
-      data: <String, dynamic>{'nationalId': nationalId},
+      data: <String, dynamic>{'identifier': nationalId},
     );
     final wrap = ApiResponseModel.fromJsonBool(
       response.data,
@@ -117,10 +114,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<void> verifyOtp({required String nationalId, required String otp}) async {
+  Future<void> verifyOtp({
+    required String nationalId,
+    required String otp,
+  }) async {
     final response = await _apiClient.post(
       '$_prefix/verify-otp',
-      data: <String, dynamic>{'nationalId': nationalId, 'otp': otp},
+      data: <String, dynamic>{'identifier': nationalId, 'otp': otp},
     );
     final wrap = ApiResponseModel.fromJsonBool(
       response.data,
@@ -152,7 +152,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<void> forgetPassword({required String nationalId}) async {
     final response = await _apiClient.post(
       '$_prefix/forget-password',
-      data: <String, dynamic>{'nationalId': nationalId},
+      data: <String, dynamic>{'identifier': nationalId},
     );
     final wrap = ApiResponseModel.fromJsonBool(
       response.data,
@@ -170,7 +170,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final response = await _apiClient.post(
       '$_prefix/reset-password',
       data: <String, dynamic>{
-        'nationalId': nationalId,
+        'identifier': nationalId,
         'newPassword': newPassword,
         'otp': otp,
       },

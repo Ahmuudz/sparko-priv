@@ -5,7 +5,6 @@ import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/constants.dart';
 
-/// Root application widget responsible for app-level configuration.
 class SparkoApp extends StatelessWidget {
   const SparkoApp({super.key});
 
@@ -21,7 +20,7 @@ class SparkoApp extends StatelessWidget {
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
-        initialRoute: AppRoutes.initial,
+        initialRoute: AppRoutes.intro,
         onGenerateRoute: AppRoutes.onGenerateRoute,
       ),
     );

@@ -94,7 +94,7 @@ final class AppSnackBar {
       AppSnackBarType.error => _SnackStyle(
         background: const Color(0xFFFFF1ED),
         border: const Color(0xFFFFC9B8),
-        iconColor: const Color(0xFFC62828),
+        iconColor: AppColors.error,
         icon: Icons.error_outline_rounded,
       ),
       AppSnackBarType.info => _SnackStyle(

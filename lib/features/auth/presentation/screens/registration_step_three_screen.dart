@@ -13,6 +13,7 @@ import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/features/auth/domain/entities/trainee_registration_params.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
+import 'package:sparko/features/auth/presentation/models/password_reset_flow_args.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
@@ -171,13 +172,21 @@ class _RegistrationStepThreeScreenState
               );
             }
             if (state.status == AuthStatus.success) {
-              final id = state.user?.nationalId ??
+              final id =
+                  state.user?.nationalId ??
                   sl<RegistrationFlowCache>().nationalId ??
                   '';
               if (id.isNotEmpty) {
                 sl<RegistrationFlowCache>().nationalIdForOtp = id;
               }
-              Navigator.pushNamed(context, AppRoutes.otp);
+              Navigator.pushNamed(
+                context,
+                AppRoutes.otp,
+                arguments: AuthOtpScreenArgs(
+                  identifier: id,
+                  flow: AuthOtpFlow.registration,
+                ),
+              );
             }
           },
           builder: (context, state) {
@@ -189,10 +198,16 @@ class _RegistrationStepThreeScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const CustomAppBar(showBackButton: true),
+                      CustomAppBar(
+                        showBackButton: true,
+                        showLogo: false,
+                        onBack: () {
+                          Navigator.pop(context);
+                        },
+                      ),
                       const SizedBox(height: AppSizes.titleTopGap),
                       const SectionHeaderWidget(
-                        title: 'مرحباً بك في سباركو',
+                        title: 'مرحباً بك في سباركو ',
                         subtitle: 'أنشئ حسابك للبدء في رحلتك المهنية',
                       ),
                       const CustomProgressBar(
@@ -203,6 +218,7 @@ class _RegistrationStepThreeScreenState
                       const SizedBox(height: AppSpacing.xxxl),
                       CustomDropdownField(
                         label: 'التخصص الدراسي',
+                        hint: 'التخصص الدراسي',
                         value: _data.selectedMajor ?? '',
                         items: _data.majors,
                         errorText: _majorError,
@@ -235,14 +251,16 @@ class _RegistrationStepThreeScreenState
                       ],
                       SizedBox(height: 16.sp),
                       const CustomNoteContainer(
-                        text:
-                            'اختياراتك ستُستخدم لتخصيص عرض الفرص التدريبية المناسبة لك عبر سباركو كونكت',
+                        text: 'تخصيص عرض الفرص التدريبية بما يناسبك في Sparko',
                       ),
                       SizedBox(height: 48.sp),
                       CustomButton(
                         text: state.status == AuthStatus.loading
                             ? AppStrings.createAccountLoading
                             : 'إنشاء الحساب',
+                        textStyle: AppTextStyles.semiBold16(
+                          context,
+                        ).copyWith(color: AppColors.white),
                         height: AppSizes.primaryButtonHeight,
                         borderRadius: AppSizes.primaryButtonRadius,
                         onPressed: state.status == AuthStatus.loading

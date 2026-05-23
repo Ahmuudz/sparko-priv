@@ -25,7 +25,9 @@ final GetIt sl = GetIt.instance;
 /// Registers app-wide dependencies.
 Future<void> configureDependencies() async {
   // Core
-  sl.registerLazySingleton<RegistrationFlowCache>(() => RegistrationFlowCache());
+  sl.registerLazySingleton<RegistrationFlowCache>(
+    () => RegistrationFlowCache(),
+  );
   sl.registerLazySingleton<Dio>(() {
     final dio = Dio(
       BaseOptions(
@@ -94,6 +96,8 @@ Future<void> configureDependencies() async {
       registerUseCase: sl<RegisterUseCase>(),
       verifyOtpUseCase: sl<VerifyOtpUseCase>(),
       sendOtpUseCase: sl<SendOtpUseCase>(),
+      forgetPasswordUseCase: sl<ForgetPasswordUseCase>(),
+      resetPasswordUseCase: sl<ResetPasswordUseCase>(),
       logoutUseCase: sl<LogoutUseCase>(),
     ),
   );

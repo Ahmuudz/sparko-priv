@@ -8,6 +8,7 @@ class AppColors {
   static const Color secondary = Color(0xFF0107FF);
   static const Color accent = Color(0xFF34DEA7);
   static const Color warning = Color(0xFFDBD300);
+  static const Color error = Color(0xFFEF4444);
 
   // Dark colors
   static const Color darkBlack = Color(0xFF121212);
@@ -15,6 +16,7 @@ class AppColors {
 
   // Grey scale
   static const Color white = Color(0xFFFFFFFF);
+  static const Color offWhite = Color(0xFFE2E8F0);
   static const Color gray1 = Color(0xFFF8FAFC);
   static const Color gray2 = Color(0xFFF0F2F4);
   static const Color gray3 = Color(0xFFEAECF0);
@@ -23,19 +25,13 @@ class AppColors {
 
 @immutable
 class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
-  const AppSemanticColors({
-    required this.helper,
-    required this.warning,
-  });
+  const AppSemanticColors({required this.helper, required this.warning});
 
   final Color helper;
   final Color warning;
 
   @override
-  AppSemanticColors copyWith({
-    Color? helper,
-    Color? warning,
-  }) {
+  AppSemanticColors copyWith({Color? helper, Color? warning}) {
     return AppSemanticColors(
       helper: helper ?? this.helper,
       warning: warning ?? this.warning,

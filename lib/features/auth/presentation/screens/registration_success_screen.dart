@@ -20,7 +20,12 @@ class _RegistrationSuccessScreenState extends State<RegistrationSuccessScreen> {
     super.initState();
     _timer = Timer(const Duration(seconds: 3), () {
       if (mounted) {
-        Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route) => false, arguments: false);
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          AppRoutes.login,
+          (route) => false,
+          arguments: false,
+        );
       }
     });
   }
@@ -35,7 +40,7 @@ class _RegistrationSuccessScreenState extends State<RegistrationSuccessScreen> {
   Widget build(BuildContext context) {
     return SuccessView(
       title: "تم إنشاء حسابك، بنجاح",
-      subtitle: "نرحب بك في  Sparko، يمكنك الان البدء بإستخدام المنظومة.",
+      subtitle: "مرحباً بك يمكنك البدء مع منظومة Sparko",
     );
   }
 }

@@ -1,8 +1,8 @@
 class RegistrationStepTwoData {
   String? selectedClassification;
-  String selectedCountry = 'المملكة العربية السعودية';
-  String selectedCity = 'الرياض';
-  String? selectedEntity ;
+  String? selectedCountry;
+  String? selectedCity;
+  String? selectedEntity;
 
   final Map<String, List<String>> countryCities = {
     'المملكة العربية السعودية': [

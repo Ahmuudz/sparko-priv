@@ -54,9 +54,25 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
       return;
     }
     setState(() => _classificationError = null);
+
+    if (_data.selectedCountry == null || _data.selectedCity == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'يرجى اختيار الدولة والمدينة',
+            style: AppTextStyles.medium14(
+              context,
+            ).copyWith(color: AppColors.white),
+          ),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+      return;
+    }
+
     sl<RegistrationFlowCache>().saveStepTwo(
-      country: _data.selectedCountry,
-      city: _data.selectedCity,
+      country: _data.selectedCountry!,
+      city: _data.selectedCity!,
       classificationLabel: _data.selectedClassification!,
       affiliationEntity: _data.selectedEntity ?? 'أخرى',
     );
@@ -75,13 +91,14 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomAppBar(showBackButton: true),
+                CustomAppBar(showBackButton: true, showLogo: false),
 
                 const SizedBox(height: AppSpacing.xxl),
 
                 SectionHeaderWidget(
-                  title: 'مرحبا بك في سباركو',
+                  title: 'مرحبا بك في منظومة ',
                   subtitle: 'أنشئ حسابك للبدء في رحلتك المهنية',
+                  
                 ),
 
                 CustomProgressBar(
@@ -123,16 +140,17 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     _classificationError!,
-                    style: AppTextStyles.regular12(context).copyWith(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                    style: AppTextStyles.regular12(
+                      context,
+                    ).copyWith(color: Theme.of(context).colorScheme.error),
                   ),
                 ],
 
                 const SizedBox(height: AppSpacing.xxl),
                 CustomDropdownField(
                   label: 'الجهة التي تنتسب إليها',
-                  value: _data.selectedEntity ?? 'أخرى',
+                  hint: "الجهة التي تنتسب إليها",
+                  value: _data.selectedEntity,
                   items:
                       _data.countryEntities[_data.selectedCountry] ?? ['أخرى'],
                   onSelected: (value) {
@@ -142,12 +160,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
                   },
                 ),
                 const SizedBox(height: AppSpacing.huge),
-                CustomButton(
-                  text: 'التالي',
-                  height: 56,
-                  leadingIcon: Icons.arrow_forward,
-                  onPressed: _onNext,
-                ),
+                CustomButton(text: 'التالي', height: 56, onPressed: _onNext),
                 const SizedBox(height: AppSpacing.huge),
               ],
             ),
@@ -164,15 +177,15 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
         Expanded(
           child: CustomDropdownField(
             label: 'الدولة',
+            hint: "الدولة",
             value: _data.selectedCountry,
             items: _data.countryCities.keys.toList(),
             onSelected: (value) {
               if (value != null) {
                 setState(() {
                   _data.selectedCountry = value;
-                  _data.selectedCity = _data.countryCities[value]![0];
-                  _data.selectedEntity =
-                      _data.countryEntities[value]?[0] ?? 'أخرى';
+                  _data.selectedCity = null;
+                  _data.selectedEntity = null;
                 });
               }
             },
@@ -182,6 +195,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
         Expanded(
           child: CustomDropdownField(
             label: 'المدينة',
+            hint: "المدينة",
             value: _data.selectedCity,
             items: _data.countryCities[_data.selectedCountry] ?? [],
             onSelected: (value) {

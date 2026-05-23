@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
@@ -80,17 +81,14 @@ class CustomSelectionCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: height,
+        height: height ?? 70.sp,
         width: width,
-        padding:
-            padding ??
-            const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.lg,
-            ),
+        padding: padding ?? EdgeInsets.all(12.sp),
         decoration: BoxDecoration(
           color: isSelected
-              ? selectedBackgroundColor
+              ? selectedBackgroundColor == const Color(0xFFFFE6D9) 
+                  ? AppColors.primary.withOpacity(0.08) 
+                  : selectedBackgroundColor
               : unselectedBackgroundColor,
           border: Border.all(
             color: isSelected ? selectedBorderColor : unselectedBorderColor,
@@ -98,10 +96,37 @@ class CustomSelectionCard extends StatelessWidget {
           ),
           borderRadius: BorderRadius.circular(borderRadius ?? 14),
         ),
-        child: Column(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
           children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    style: (titleStyle ?? AppTextStyles.semiBold13(context)).copyWith(
+                      color: isSelected ? selectedTitleColor : unselectedTitleColor,
+                    ),
+                  ),
+                  if (subtitle != null) ...[
+                    SizedBox(height: spacingAfterTitle),
+                    Text(
+                      subtitle!,
+                      style: (subtitleStyle ?? AppTextStyles.regular11(context))
+                          .copyWith(
+                            color: isSelected
+                                ? (selectedSubtitleColor ??
+                                      selectedTitleColor.withOpacity(0.7))
+                                : unselectedSubtitleColor,
+                          ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            SizedBox(width: 10.sp),
             Container(
               width: checkCircleSize,
               height: checkCircleSize,
@@ -115,36 +140,16 @@ class CustomSelectionCard extends StatelessWidget {
                   width: checkBorderWidth,
                 ),
               ),
-              child: isSelected
-                  ? Center(
-                      child: Icon(
-                        Icons.check,
-                        size: checkIconSize,
-                        color: checkIconColor,
-                      ),
-                    )
-                  : null,
-            ),
-            SizedBox(height: spacingAfterCheck),
-            Text(
-              title,
-              style: (titleStyle ?? AppTextStyles.semiBold13(context)).copyWith(
-                color: isSelected ? selectedTitleColor : unselectedTitleColor,
+              child: Center(
+                child: Icon(
+                  Icons.check,
+                  size: checkIconSize,
+                  color: isSelected 
+                      ? checkIconColor 
+                      : unselectedCheckBorderColor.withOpacity(0.6),
+                ),
               ),
             ),
-            if (subtitle != null) ...[
-              SizedBox(height: spacingAfterTitle),
-              Text(
-                subtitle!,
-                style: (subtitleStyle ?? AppTextStyles.regular11(context))
-                    .copyWith(
-                      color: isSelected
-                          ? (selectedSubtitleColor ??
-                                selectedTitleColor.withOpacity(0.7))
-                          : unselectedSubtitleColor,
-                    ),
-              ),
-            ],
           ],
         ),
       ),

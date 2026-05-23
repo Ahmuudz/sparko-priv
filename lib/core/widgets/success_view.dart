@@ -6,7 +6,7 @@ import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 
 class SuccessView extends StatelessWidget {
-  const SuccessView({super.key, required this.title, required this.subtitle});
+  const SuccessView({super.key, required this.title,  this.subtitle=""});
 
   final String title;
   final String subtitle;

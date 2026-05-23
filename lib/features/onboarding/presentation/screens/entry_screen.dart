@@ -22,13 +22,12 @@ class EntryPage extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 16.sp),
           child: Column(
             children: [
-             CustomAppBar(
-               showBackButton: true,
-               rightArrow: true,
-               showLogo: false,
-               onBack: onBack,
-             ),
-
+              CustomAppBar(
+                showBackButton: true,
+                rightArrow: true,
+                showLogo: false,
+                onBack: onBack,
+              ),
 
               const Spacer(),
 
@@ -87,7 +86,7 @@ class EntryPage extends StatelessWidget {
                         ).pushNamed(AppRoutes.termsAndConditions);
                       },
                       text: 'إبدأ الآن',
-                      textStyle: AppTextStyles.medium14(
+                      textStyle: AppTextStyles.semiBold16(
                         context,
                       ).copyWith(color: AppColors.white),
                     ),
@@ -102,10 +101,10 @@ class EntryPage extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(
                           context,
-                        ).pushNamed(AppRoutes.login,arguments: true);
+                        ).pushNamed(AppRoutes.login, arguments: true);
                       },
                       text: 'تسجيل الدخول',
-                      textStyle: AppTextStyles.medium14(
+                      textStyle: AppTextStyles.semiBold16(
                         context,
                       ).copyWith(color: AppColors.gray4),
                     ),
@@ -132,7 +131,7 @@ class EntryPage extends StatelessWidget {
                         },
                       style: AppTextStyles.medium12(
                         context,
-                      ).copyWith(color: AppColors.secondary),
+                      ).copyWith(color: AppColors.primary),
                     ),
                     TextSpan(
                       text: ' و ',
@@ -144,7 +143,7 @@ class EntryPage extends StatelessWidget {
                       text: 'سياسة الخصوصية',
                       style: AppTextStyles.medium12(
                         context,
-                      ).copyWith(color: AppColors.secondary),
+                      ).copyWith(color: AppColors.primary),
                     ),
                   ],
                 ),
