@@ -17,6 +17,8 @@ class CustomButton extends StatelessWidget {
     this.iconSize,
     this.iconColor,
     this.iconGap,
+    this.borderColor,
+    this.borderWidth,
   });
 
   final VoidCallback onPressed;
@@ -30,6 +32,8 @@ class CustomButton extends StatelessWidget {
   final double? iconSize;
   final Color? iconColor;
   final double? iconGap;
+  final Color? borderColor;
+  final double? borderWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +46,9 @@ class CustomButton extends StatelessWidget {
               backgroundColor: backgroundColor ?? AppColors.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(borderRadius ?? 12),
+                side: borderColor != null
+                    ? BorderSide(color: borderColor!, width: borderWidth ?? 1)
+                    : BorderSide.none,
               ),
               elevation: 0,
               padding: EdgeInsets.zero,

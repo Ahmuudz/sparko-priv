@@ -17,6 +17,9 @@ class CustomAppBar extends StatelessWidget {
     this.showLogo = true,
     this.onBack,
     this.title,
+    this.centerTitle = false,
+    this.prefixTitleIcon,
+    this.trailingAction,
   });
 
   final bool showBackButton;
@@ -24,6 +27,9 @@ class CustomAppBar extends StatelessWidget {
   final bool showLogo;
   final VoidCallback? onBack;
   final String? title;
+  final bool centerTitle;
+  final Widget? prefixTitleIcon;
+  final Widget? trailingAction;
 
   static double _balanceWidth(BuildContext context) => 52.sp;
 
@@ -40,11 +46,21 @@ class CustomAppBar extends StatelessWidget {
 
     final Widget startSide = showBackButton && !rightArrow
         ? _back(context)
-        : SizedBox(width: balance);
+        : trailingAction != null && rightArrow
+            ? SizedBox(
+                width: balance,
+                child: Center(child: trailingAction!),
+              )
+            : SizedBox(width: balance);
 
     final Widget endSide = showBackButton && rightArrow
         ? _back(context)
-        : SizedBox(width: balance);
+        : trailingAction != null && !rightArrow
+            ? SizedBox(
+                width: balance,
+                child: Center(child: trailingAction!),
+              )
+            : SizedBox(width: balance);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -62,16 +78,26 @@ class CustomAppBar extends StatelessWidget {
                 )
               : title != null && title!.isNotEmpty
               ? Padding(
-                  padding: const EdgeInsets.only(right: 16.0),
+                  padding: EdgeInsets.only(right: centerTitle ? 0.0 : 16.0),
                   child: Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      title!,
-                      textAlign: TextAlign.start,
-                      style: AppTextStyles.semiBold20(context).copyWith(
-                        color: AppColors.darkBlack,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    alignment: centerTitle ? Alignment.center : Alignment.centerRight,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: centerTitle ? MainAxisAlignment.center : MainAxisAlignment.start,
+                      children: [
+                        if (prefixTitleIcon != null) ...[
+                          prefixTitleIcon!,
+                          const SizedBox(width: 8),
+                        ],
+                        Text(
+                          title!,
+                          textAlign: centerTitle ? TextAlign.center : TextAlign.start,
+                          style: AppTextStyles.semiBold20(context).copyWith(
+                            color: AppColors.darkBlack,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 )

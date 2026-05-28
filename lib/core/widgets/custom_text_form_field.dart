@@ -22,6 +22,8 @@ class CustomTextFormField extends StatelessWidget {
     this.suffixIcon,
     this.errorText,
     this.showIcon = true,
+    this.readOnly = false,
+    this.textColor,
   });
 
   final String label;
@@ -38,6 +40,8 @@ class CustomTextFormField extends StatelessWidget {
   final Widget? suffixIcon;
   final String? errorText;
   final bool showIcon;
+  final bool readOnly;
+  final Color? textColor;
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +58,16 @@ class CustomTextFormField extends StatelessWidget {
         if (label.isNotEmpty) const SizedBox(height: AppSpacing.xs),
         TextFormField(
           controller: controller,
+          readOnly: readOnly,
           validator: validator,
           obscureText: obscureText,
           textAlign: TextAlign.right,
+          style: textColor != null
+              ? AppTextStyles.medium14(context).copyWith(
+                  color: textColor,
+                  fontWeight: FontWeight.bold,
+                )
+              : null,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           inputFormatters: inputFormatters,
