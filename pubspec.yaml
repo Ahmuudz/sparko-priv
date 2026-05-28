@@ -84,6 +84,6 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 flutter_assets:
-  assets_path: assets/
+  assets_path: assets/icons/
   output_path: lib/core/constants/
   filename: app_assets.dart

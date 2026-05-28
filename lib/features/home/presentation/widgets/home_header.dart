@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/svg_icon.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
@@ -28,10 +30,9 @@ class HomeHeader extends StatelessWidget {
           children: [
             Text(
               "مرحباً",
-              style: AppTextStyles.medium12(context).copyWith(
-                color: Colors.black.withOpacity(0.5),
-                fontSize: 12.sp,
-              ),
+              style: AppTextStyles.medium12(
+                context,
+              ).copyWith(color: Colors.black.withOpacity(0.5), fontSize: 12.sp),
             ),
             SizedBox(height: 4.h),
             Text(
@@ -58,23 +59,22 @@ class HomeHeader extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.white,
                   borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: AppColors.gray3,
-                    width: 1.w,
-                  ),
+                  border: Border.all(color: AppColors.gray3, width: 1.w),
                 ),
                 child: Center(
-                  child: Icon(
-                    Icons.notifications_none_rounded,
-                    size: 24.sp,
-                    color: AppColors.neutralBlack,
+                  child: SvgIcon(
+                    asset: AppAssets.notificationSolid,
+                    height: 24.w,
+                    width: 24.w,
+                    color: AppColors.offWhite,
                   ),
                 ),
               ),
               if (notificationCount > 0)
                 Positioned(
                   top: 10.h,
-                  left: 20.w, // Positioned on top-left of the bell inside LTR coordinate space of stack
+                  right: 12
+                      .w, // Positioned on top-left of the bell inside LTR coordinate space of stack
                   child: Container(
                     width: 7.w,
                     height: 7.h,
