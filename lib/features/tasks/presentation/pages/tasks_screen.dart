@@ -4,7 +4,7 @@ import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
-import 'package:sparko/core/theme/app_assets.dart';
+import 'package:sparko/core/constants/app_assets.dart';
 
 class TaskItem {
   const TaskItem({
