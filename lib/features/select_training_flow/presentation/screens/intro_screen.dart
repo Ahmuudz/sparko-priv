@@ -94,7 +94,7 @@ class IntroScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6.sp),
 
-                const Column(
+                Column(
                   children: [
                     ServiceCardWidget(
                       icon: AppAssets.vector,

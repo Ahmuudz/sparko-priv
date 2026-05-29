@@ -7,6 +7,7 @@ import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class SupportScreen extends StatelessWidget {
   const SupportScreen({super.key});
@@ -28,7 +29,7 @@ class SupportScreen extends StatelessWidget {
                   showBackButton: true,
                   rightArrow: false, // Sits back button on right side under RTL
                   showLogo: false,
-                  title: "الدعم",
+                  title: S.of(context).support,
                   centerTitle: true,
                   prefixTitleIcon: SvgIcon(
                     asset: AppAssets.support,
@@ -43,7 +44,7 @@ class SupportScreen extends StatelessWidget {
 
                 // Section Label
                 Text(
-                  "تواصل معنا",
+                  S.of(context).contactUs,
                   style: AppTextStyles.medium14(context).copyWith(
                     color: AppColors.slateBlack,
                     fontWeight: FontWeight.bold,
@@ -54,9 +55,9 @@ class SupportScreen extends StatelessWidget {
 
                 // 1. Live Chat Card
                 SupportContactTile(
-                  title: "محادثة مباشرة",
-                  subtitle: "متاح 9 ص – 5 م",
-                  actionText: "فتح المحادثة",
+                  title: S.of(context).liveChat,
+                  subtitle: S.of(context).liveChatHours,
+                  actionText: S.of(context).openChat,
                   iconAsset: AppAssets.translate,
                   onTap: () {
                     Navigator.pushNamed(context, AppRoutes.supportChat);
@@ -67,14 +68,14 @@ class SupportScreen extends StatelessWidget {
 
                 // 2. Email Support Card
                 SupportContactTile(
-                  title: "الإيميل الإلكتروني",
+                  title: S.of(context).emailSupport,
                   subtitle: "support@sparko.sa",
-                  actionText: "إرسال بريد",
+                  actionText: S.of(context).sendEmail,
                   iconAsset: AppAssets.notification,
                   onTap: () {
                     AppSnackBar.show(
                       context,
-                      "جاري فتح تطبيق البريد للإرسال إلى support@sparko.sa...",
+                      S.of(context).openingEmailApp,
                       type: AppSnackBarType.success,
                     );
                   },
@@ -84,14 +85,14 @@ class SupportScreen extends StatelessWidget {
 
                 // 3. Phone Support Card
                 SupportContactTile(
-                  title: "الاتصال الهاتفي",
+                  title: S.of(context).phoneSupport,
                   subtitle: "920-XXX-XXXX",
-                  actionText: "اتصل الآن",
+                  actionText: S.of(context).callNow,
                   iconAsset: AppAssets.call,
                   onTap: () {
                     AppSnackBar.show(
                       context,
-                      "جاري تحضير الاتصال الهاتفي بالرقم 920-XXX-XXXX...",
+                      S.of(context).preparingPhoneCall,
                       type: AppSnackBarType.success,
                     );
                   },

@@ -10,6 +10,7 @@ import 'package:sparko/core/widgets/custom_dropdown_field.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/features/profile/presentation/widgets/training_focus_card.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class AccountDetailsScreen extends StatefulWidget {
   const AccountDetailsScreen({super.key});
@@ -48,7 +49,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
   void _onUpdateData() {
     AppSnackBar.show(
       context,
-      "جاري تحديث بيانات الحساب...",
+      S.of(context).updatingAccountData,
       type: AppSnackBarType.success,
     );
 
@@ -58,7 +59,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
         Navigator.pop(context);
         AppSnackBar.show(
           context,
-          "تم تحديث البيانات بنجاح.",
+          S.of(context).dataUpdatedSuccess,
           type: AppSnackBarType.success,
         );
       }
@@ -84,7 +85,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                   showBackButton: true,
                   rightArrow: false, // Placed on right under RTL
                   showLogo: false,
-                  title: "بيانات الحساب",
+                  title: S.of(context).accountDetails,
                   centerTitle: true,
                   onBack: () => Navigator.of(context).pop(),
                 ),
@@ -146,7 +147,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                 onTap: () {
                                   AppSnackBar.show(
                                     context,
-                                    "تحديث الصورة الشخصية قريباً في الإصدار القادم...",
+                                    S.of(context).editProfilePicSoon,
                                     type: AppSnackBarType.success,
                                   );
                                 },
@@ -185,8 +186,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           // Full Name (Right)
                           Expanded(
                             child: CustomTextFormField(
-                              label: "الأسم كامل",
-                              hint: "الأسم كامل",
+                              label: S.of(context).fullName,
+                              hint: S.of(context).fullName,
                               controller: _fullNameController,
                             ),
                           ),
@@ -194,8 +195,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           // National ID (Left)
                           Expanded(
                             child: CustomTextFormField(
-                              label: "رقم الهوية الوطنية",
-                              hint: "رقم الهوية الوطنية",
+                              label: S.of(context).nationalId,
+                              hint: S.of(context).nationalId,
                               controller: _nationalIdController,
                               keyboardType: TextInputType.number,
                             ),
@@ -207,8 +208,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
 
                       // 3. Read-Only SPK ID Field
                       CustomTextFormField(
-                        label: "رقم SPK",
-                        hint: "رقم SPK",
+                        label: S.of(context).spkId,
+                        hint: S.of(context).spkId,
                         controller: _spkIdController,
                         readOnly: true,
                         textColor: AppColors.primary,
@@ -218,8 +219,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
 
                       // 4. Contact Fields (Mobile Number)
                       CustomTextFormField(
-                        label: "رقم الجوال",
-                        hint: "رقم الجوال",
+                        label: S.of(context).mobileNumber,
+                        hint: S.of(context).mobileNumber,
                         controller: _mobileController,
                         keyboardType: TextInputType.phone,
                       ),
@@ -228,8 +229,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
 
                       // 5. Contact Fields (Email Address)
                       CustomTextFormField(
-                        label: "الإيميل الإلكتروني",
-                        hint: "الإيميل الإلكتروني",
+                        label: S.of(context).email,
+                        hint: S.of(context).email,
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                       ),
@@ -243,8 +244,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           // Country (Right in RTL)
                           Expanded(
                             child: CustomDropdownField(
-                              label: "الدولة",
-                              hint: "اختر الدولة",
+                              label: S.of(context).country,
+                              hint: S.of(context).selectCountry,
                               value: _selectedCountry,
                               items: const [
                                 "المملكة العربية السعودية",
@@ -263,8 +264,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           // City (Left in RTL)
                           Expanded(
                             child: CustomDropdownField(
-                              label: "المدينة",
-                              hint: "اختر المدينة",
+                              label: S.of(context).city,
+                              hint: S.of(context).selectCity,
                               value: _selectedCity,
                               items: const [
                                 "الرياض",
@@ -287,8 +288,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
 
                       // 7. University Major Field (Dropdown)
                       CustomDropdownField(
-                        label: "التخصص الجامعي",
-                        hint: "اختر التخصص الجامعي",
+                        label: S.of(context).universityMajor,
+                        hint: S.of(context).selectUniversityMajor,
                         value: _selectedMajor,
                         items: const [
                           "هندسة برمجيات",
@@ -308,7 +309,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
 
                       // 8. Training Focus Options Selector
                       Text(
-                        "يُركّز التدريب على",
+                        S.of(context).trainingFocus,
                         style: AppTextStyles.semiBold14(context).copyWith(
                           color: AppColors.slateBlack,
                           fontWeight: FontWeight.bold,
@@ -319,16 +320,16 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                         children: [
                           // Option 2: Current Major (Right in RTL)
                           TrainingFocusCard(
-                            title: "التخصص الحالي",
-                            description: "تدريب في مجال تخصصك",
+                            title: S.of(context).currentMajor,
+                            description: S.of(context).currentMajorDesc,
                             isSelected: _focusCurrentMajor,
                             onTap: () => setState(() => _focusCurrentMajor = true),
                           ),
                           SizedBox(width: 12.w),
                           // Option 1: Other Major (Left in RTL)
                           TrainingFocusCard(
-                            title: "تخصص أخر",
-                            description: "إستكشاف مجالات مختلفة",
+                            title: S.of(context).otherMajor,
+                            description: S.of(context).otherMajorDesc,
                             isSelected: !_focusCurrentMajor,
                             onTap: () => setState(() => _focusCurrentMajor = false),
                           ),
@@ -340,7 +341,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                       // 9. Update Button
                       CustomButton(
                         onPressed: _onUpdateData,
-                        text: "تحديث البيانات",
+                        text: S.of(context).updateData,
                         backgroundColor: AppColors.primary,
                         borderRadius: 12.r,
                         height: 48.h,

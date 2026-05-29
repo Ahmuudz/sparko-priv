@@ -18,7 +18,7 @@ class CountryOption {
   final String code;
 }
 
-const List<CountryOption> kBasicDataCountries = [
+ List<CountryOption> kBasicDataCountries = [
   CountryOption(
     name: AppStrings.countrySaudiArabia,
     flag: AppStrings.flagSaudiArabia,

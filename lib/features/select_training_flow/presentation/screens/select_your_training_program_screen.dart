@@ -21,7 +21,7 @@ class SelectYourTrainingProgramScreen extends StatefulWidget {
 
 class _SelectYourTrainingProgramScreenState
     extends State<SelectYourTrainingProgramScreen> {
-  static const List<TrainingProgramOption> _options = [
+  final List<TrainingProgramOption> _options = [
     TrainingProgramOption(
       title: AppStrings.trainingOptionCooperativeTitle,
       description: AppStrings.trainingOptionCooperativeDescription,
@@ -63,7 +63,7 @@ class _SelectYourTrainingProgramScreenState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(height: AppSpacing.lg.sp),
-                const CustomAppBar(
+                CustomAppBar(
                   showBackButton: true,
                   rightArrow: false,
                   showLogo: false,

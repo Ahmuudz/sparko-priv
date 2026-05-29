@@ -4,6 +4,7 @@ import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
@@ -29,7 +30,7 @@ class HomeHeader extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              "مرحباً",
+              S.of(context).hello,
               style: AppTextStyles.medium12(
                 context,
               ).copyWith(color: Colors.black.withOpacity(0.5), fontSize: 12.sp),

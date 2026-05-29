@@ -1,113 +1,94 @@
+import 'package:sparko/generated/l10n.dart';
+
 class AppStrings {
   AppStrings._();
 
   static const String logoAsset = 'assets/images/Group.svg';
 
-  static const String back = 'رجوع';
-  static const String basicDataTitle = 'مرحباً بك في سباركو';
-  static const String basicDataSubtitle = 'أنشئ حسابك للبدء في رحلتك المهنية';
-  static const String selectCountryTitle = 'اختر الدولة';
-  static const String countrySearchHint = 'ابحث عن دولة...';
+  static String get back => S.current.back;
+  static String get basicDataTitle => S.current.basicDataTitle;
+  static String get basicDataSubtitle => S.current.basicDataSubtitle;
+  static String get selectCountryTitle => S.current.selectCountryTitle;
+  static String get countrySearchHint => S.current.countrySearchHint;
 
-  static const String fullNameLabel = 'الاسم الكامل';
-  static const String fullNameHint = 'الاسم الكامل';
-  static const String nationalIdLabel = 'رقم الهوية الوطنية / الإقامة';
-  static const String nationalIdHint = 'رقم الهوية الوطنية / الإقامة';
-  static const String mobileNumberLabel = 'رقم الجوال';
-  static const String mobileNumberHint = 'رقم الجوال';
-  static const String emailLabel = 'البريد الإلكتروني';
-  static const String emailHint = 'البريد الإلكتروني';
-  static const String passwordLabel = 'كلمة المرور';
-  static const String passwordHint = 'كلمة المرور';
-  static const String confirmPasswordLabel = 'تأكيد كلمة المرور';
-  static const String confirmPasswordHint = 'تأكيد كلمة المرور';
+  static String get fullNameLabel => S.current.fullNameLabel;
+  static String get fullNameHint => S.current.fullNameHint;
+  static String get nationalIdLabel => S.current.nationalIdLabel;
+  static String get nationalIdHint => S.current.nationalIdHint;
+  static String get mobileNumberLabel => S.current.mobileNumberLabel;
+  static String get mobileNumberHint => S.current.mobileNumberHint;
+  static String get emailLabel => S.current.emailLabel;
+  static String get emailHint => S.current.emailHint;
+  static String get passwordLabel => S.current.passwordLabel;
+  static String get passwordHint => S.current.passwordHint;
+  static String get confirmPasswordLabel => S.current.confirmPasswordLabel;
+  static String get confirmPasswordHint => S.current.confirmPasswordHint;
 
-  static const String agreementPrefix = 'الموافقة على ';
-  static const String termsAndConditions = 'الشروط والأحكام.';
-  static const String next = 'التالي';
-  static const String loading = 'جاري المعالجة...';
-  static const String createAccountLoading = 'جاري إنشاء الحساب...';
-  static const String login = 'تسجيل الدخول';
-  static const String loginIdentifierHint = '';
-  static const String loginPasswordHint = '';
-  static const String verifyOtp = 'تأكيد الرمز';
-  static const String otpCodeHint = '';
-  static const String otpSuccessMessage = 'تم التحقق من الرمز بنجاح';
-  static const String otpNationalIdMissingResend =
-      'تعذر إعادة الإرسال: رقم الهوية غير متوفر.';
-  static const String otpNationalIdMissingVerify =
-      'تعذر التحقق: رقم الهوية غير متوفر.';
-  static const String loginSuccessMessage = 'تم تسجيل الدخول بنجاح';
-  static const String termsRequiredMessage =
-      'يرجى الموافقة على الشروط والأحكام للمتابعة';
+  static String get agreementPrefix => S.current.agreementPrefix;
+  static String get termsAndConditions => S.current.termsAndConditions;
+  static String get next => S.current.next;
+  static String get loading => S.current.loading;
+  static String get createAccountLoading => S.current.createAccountLoading;
+  static String get login => S.current.login;
+  static String get verifyOtp => S.current.verifyOtp;
+  static String get otpSuccessMessage => S.current.otpSuccessMessage;
+  static String get otpNationalIdMissingResend => S.current.otpNationalIdMissingResend;
+  static String get otpNationalIdMissingVerify => S.current.otpNationalIdMissingVerify;
+  static String get loginSuccessMessage => S.current.loginSuccessMessage;
+  static String get termsRequiredMessage => S.current.termsRequiredMessage;
 
-  /// رسائل التحقق من الحقول — استخدمها مع [AppValidator].
-  static const String validationEmailRequired = 'البريد الإلكتروني مطلوب';
-  static const String validationEmailInvalidFormat =
-      'صيغة البريد الإلكتروني غير صحيحة';
-  static const String validationPasswordRequired = 'كلمة المرور مطلوبة';
-  static const String validationPasswordMinLength =
-      'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
-  static const String validationPasswordStrength =
-      'يجب أن تحتوي كلمة المرور على حرف كبير وحرف صغير ورقم ورمز خاص مثل @ أو !';
-  static const String validationConfirmPasswordRequired =
-      'تأكيد كلمة المرور مطلوب';
-  static const String validationPasswordsMismatch =
-      'كلمتا المرور غير متطابقتين';
-  static const String validationPhoneRequired = 'رقم الجوال مطلوب';
-  static const String validationPhoneInvalidFormat =
-      'صيغة رقم الجوال غير صحيحة';
-  static const String validationUsernameRequired = 'اسم المستخدم مطلوب';
-  static const String validationUsernameMinLength =
-      'اسم المستخدم يجب أن يكون 3 أحرف على الأقل';
-  static const String validationUsernameMaxLength =
-      'اسم المستخدم يجب ألا يزيد عن 20 حرفًا';
-  static const String validationUsernameInvalidChars =
-      'اسم المستخدم يجب أن يحتوي على أحرف إنجليزية وأرقام وشرطة سفلية فقط';
-  static const String validationFullNameRequired = 'الاسم الكامل مطلوب';
-  static const String validationFullNameMinLength =
-      'الاسم يجب أن يكون 3 أحرف على الأقل';
-  static const String validationFullNameMaxLength =
-      'الاسم يجب ألا يزيد عن 100 حرف';
-  static const String validationFullNameInvalidChars =
-      'الاسم يجب أن يحتوي على أحرف عربية أو إنجليزية فقط';
-  static const String validationUrlRequired = 'الرابط مطلوب';
-  static const String validationUrlInvalidFormat = 'صيغة الرابط غير صحيحة';
-  static const String validationFieldRequired = 'هذا الحقل مطلوب';
+  /// Validation messages - delegating dynamically to S.current
+  static String get validationEmailRequired => S.current.validationEmailRequired;
+  static String get validationEmailInvalidFormat => S.current.validationEmailInvalidFormat;
+  static String get validationPasswordRequired => S.current.validationPasswordRequired;
+  static String get validationPasswordMinLength => S.current.validationPasswordMinLength;
+  static String get validationPasswordStrength => S.current.validationPasswordStrength;
+  static String get validationConfirmPasswordRequired => S.current.validationConfirmPasswordRequired;
+  static String get validationPasswordsMismatch => S.current.validationPasswordsMismatch;
+  static String get validationPhoneRequired => S.current.validationPhoneRequired;
+  static String get validationPhoneInvalidFormat => S.current.validationPhoneInvalidFormat;
+  static String get validationUsernameRequired => S.current.validationUsernameRequired;
+  static String get validationUsernameMinLength => S.current.validationUsernameMinLength;
+  static String get validationUsernameMaxLength => S.current.validationUsernameMaxLength;
+  static String get validationUsernameInvalidChars => S.current.validationUsernameInvalidChars;
+  static String get validationFullNameRequired => S.current.validationFullNameRequired;
+  static String get validationFullNameMinLength => S.current.validationFullNameMinLength;
+  static String get validationFullNameMaxLength => S.current.validationFullNameMaxLength;
+  static String get validationFullNameInvalidChars => S.current.validationFullNameInvalidChars;
+  static String get validationUrlRequired => S.current.validationUrlRequired;
+  static String get validationUrlInvalidFormat => S.current.validationUrlInvalidFormat;
+  static String get validationFieldRequired => S.current.validationFieldRequired;
+  
   static String validationFieldMinLength(int minLength) =>
       'يجب إدخال $minLength أحرف على الأقل';
-  static const String validationNumberRequired = 'الرقم مطلوب';
-  static const String validationNumberInvalid = 'الرقم غير صحيح';
-  static const String validationDateRequired = 'التاريخ مطلوب';
-  static const String validationDateInvalidFormat =
-      'صيغة التاريخ غير صحيحة — استخدم يومًا وشهرًا وسنة (مثال: ٠١/٠١/٢٠٢٤)';
-  static const String validationArabicTextRequired = 'هذا الحقل مطلوب';
-  static const String validationArabicTextOnly =
-      'يجب أن يحتوي الحقل على حروف عربية فقط';
-  static const String validationSaudiIdRequired =
-      'رقم الهوية الوطنية أو الإقامة مطلوب';
-  static const String validationSaudiIdTenDigits =
-      'يجب أن يكون الرقم ١٠ أرقام بالضبط';
-  static const String validationSaudiIdInvalid =
-      'رقم الهوية أو الإقامة غير صحيح';
 
-  static const String nameRequired = 'يرجى إدخال الاسم';
-  static const String nationalIdRequired = 'يرجى إدخال رقم الهوية';
-  static const String nationalIdLengthInvalid = 'يجب أن يكون 10 أرقام';
-  static const String mobileNumberRequired = 'مطلوب';
-  static const String mobileNumberLengthInvalid = 'قصير جداً';
-  static const String emailRequired = 'يرجى إدخال البريد';
-  static const String emailInvalid = 'بريد غير صحيح';
-  static const String passwordLengthInvalid = 'يجب أن تكون 8 خانات على الأقل';
-  static const String confirmPasswordMismatch = 'كلمتا المرور غير متطابقتين';
-  static const String genericError = 'حدث خطأ غير متوقع، حاول مرة أخرى';
+  static String get validationNumberRequired => S.current.validationNumberRequired;
+  static String get validationNumberInvalid => S.current.validationNumberInvalid;
+  static String get validationDateRequired => S.current.validationDateRequired;
+  static String get validationDateInvalidFormat => S.current.validationDateInvalidFormat;
+  static String get validationArabicTextRequired => S.current.validationArabicTextRequired;
+  static String get validationArabicTextOnly => S.current.validationArabicTextOnly;
+  static String get validationSaudiIdRequired => S.current.validationSaudiIdRequired;
+  static String get validationSaudiIdTenDigits => S.current.validationSaudiIdTenDigits;
+  static String get validationSaudiIdInvalid => S.current.validationSaudiIdInvalid;
 
-  /// رسائل أخطاء الشبكة والخادم (تُعرض في الـ SnackBar)
-  static const String errorNetworkTimeout = 'انتهت مهلة الاتصال، حاول مرة أخرى';
-  static const String errorNetworkUnavailable =
-      'تعذر الاتصال بالخادم، تحقق من الإنترنت';
-  static const String errorNetworkGeneric = 'حدث خطأ في الشبكة، حاول مرة أخرى';
-  static const String errorServerGeneric = 'تعذر إكمال الطلب، حاول لاحقًا';
+  static String get nameRequired => S.current.nameRequired;
+  static String get nationalIdRequired => S.current.nationalIdRequired;
+  static String get nationalIdLengthInvalid => S.current.nationalIdLengthInvalid;
+  static String get mobileNumberRequired => S.current.mobileNumberRequired;
+  static String get mobileNumberLengthInvalid => S.current.mobileNumberLengthInvalid;
+  static String get emailRequired => S.current.emailRequired;
+  static String get emailInvalid => S.current.emailInvalid;
+  static String get passwordLengthInvalid => S.current.passwordLengthInvalid;
+  static String get confirmPasswordMismatch => S.current.confirmPasswordMismatch;
+  static String get genericError => S.current.genericError;
+
+  /// Network error messages
+  static String get errorNetworkTimeout => S.current.errorNetworkTimeout;
+  static String get errorNetworkUnavailable => S.current.errorNetworkUnavailable;
+  static String get errorNetworkGeneric => S.current.errorNetworkGeneric;
+  static String get errorServerGeneric => S.current.errorServerGeneric;
+  
   static String errorHttpFailure(int? statusCode) {
     if (statusCode == null) {
       return errorServerGeneric;
@@ -115,34 +96,32 @@ class AppStrings {
     return 'تعذر إكمال الطلب (رمز الخطأ: $statusCode)';
   }
 
-  static const String errorInvalidLogin = 'بيانات تسجيل الدخول غير صحيحة';
-  static const String errorEmailAlreadyUsed = 'البريد الإلكتروني مسجل مسبقًا';
-  static const String errorInvalidOtp = 'رمز التحقق غير صحيح';
-  static const String errorMockUnknownEndpoint = 'مسار غير معروف (وضع تجريبي)';
+  static String get errorInvalidLogin => S.current.errorInvalidLogin;
+  static String get errorEmailAlreadyUsed => S.current.errorEmailAlreadyUsed;
+  static String get errorInvalidOtp => S.current.errorInvalidOtp;
+  static String get errorMockUnknownEndpoint => S.current.errorMockUnknownEndpoint;
 
-  /// خطوات التسجيل (٢ و ٣)
-  static const String validationRegistrationClassificationRequired =
-      'يرجى اختيار تصنيفك للمتابعة';
-  static const String validationRegistrationMajorRequired =
-      'يرجى اختيار التخصص الدراسي';
-  static const String validationRegistrationTrainingFocusRequired =
-      'يرجى اختيار مجال التدريب (أحد الخيارين)';
+  /// Registration fields
+  static String get validationRegistrationClassificationRequired => S.current.validationRegistrationClassificationRequired;
+  static String get validationRegistrationMajorRequired => S.current.validationRegistrationMajorRequired;
+  static String get validationRegistrationTrainingFocusRequired => S.current.validationRegistrationTrainingFocusRequired;
 
-  static const String registrationSuccessTitle = 'نجاح';
-  static const String registrationSuccessMessage =
-      'تم التحقق من كل البيانات بنجاح!';
+  static String get registrationSuccessTitle => S.current.registrationSuccessTitle;
+  static String get registrationSuccessMessage => S.current.registrationSuccessMessage;
 
-  static const String countrySaudiArabia = 'المملكة العربية السعودية';
-  static const String countryEgypt = 'مصر';
-  static const String countryUnitedArabEmirates = 'الإمارات العربية المتحدة';
-  static const String countryKuwait = 'الكويت';
-  static const String countryQatar = 'قطر';
-  static const String countryOman = 'عمان';
-  static const String countryBahrain = 'البحرين';
-  static const String countryJordan = 'الأردن';
-  static const String countryLebanon = 'لبنان';
-  static const String countryMorocco = 'المغرب';
+  /// Country names
+  static String get countrySaudiArabia => S.current.countrySaudiArabia;
+  static String get countryEgypt => S.current.countryEgypt;
+  static String get countryUnitedArabEmirates => S.current.countryUnitedArabEmirates;
+  static String get countryKuwait => S.current.countryKuwait;
+  static String get countryQatar => S.current.countryQatar;
+  static String get countryOman => S.current.countryOman;
+  static String get countryBahrain => S.current.countryBahrain;
+  static String get countryJordan => S.current.countryJordan;
+  static String get countryLebanon => S.current.countryLebanon;
+  static String get countryMorocco => S.current.countryMorocco;
 
+  /// Flags (Static constants as they are not language-specific)
   static const String flagSaudiArabia = '🇸🇦';
   static const String flagEgypt = '🇪🇬';
   static const String flagUnitedArabEmirates = '🇦🇪';
@@ -154,6 +133,7 @@ class AppStrings {
   static const String flagLebanon = '🇱🇧';
   static const String flagMorocco = '🇲🇦';
 
+  /// Country codes (Static constants as they are not language-specific)
   static const String codeSaudiArabia = '+966';
   static const String codeEgypt = '+20';
   static const String codeUnitedArabEmirates = '+971';
@@ -166,90 +146,77 @@ class AppStrings {
   static const String codeMorocco = '+212';
 
   // Select Training Flow
-  static const String selectTrainingFlowTitle =
-      'نظامك الوطني للمسارات التدريبية';
-  static const String selectTrainingFlowSubtitle =
-      'منظومة وطنية موثوقة تربط المستفيدين بفرص التدريب الميداني مع إحتساب الخبرة المهنية المعتمدة';
+  static String get selectTrainingFlowTitle => S.current.selectTrainingFlowTitle;
+  static String get selectTrainingFlowSubtitle => S.current.selectTrainingFlowSubtitle;
 
   static const String statsCountriesValue = '8';
-  static const String statsCountriesLabel = 'دول';
+  static String get statsCountriesLabel => S.current.statsCountriesLabel;
   static const String statsRegisteredValue = '+12K';
-  static const String statsRegisteredLabel = 'مستفيد مسجّل';
+  static String get statsRegisteredLabel => S.current.statsRegisteredLabel;
   static const String statsHostsValue = '+500';
-  static const String statsHostsLabel = 'جهة مستضيفة';
+  static String get statsHostsLabel => S.current.statsHostsLabel;
 
-  static const String whySparko = 'لماذا Sparko؟';
+  static String get whySparko => S.current.whySparko;
 
-  static const String service1Title = 'نظام وطني موثوق';
-  static const String service1Description =
-      'تسهيل التحاق المستفيدين بالفرص في التدريب الميداني، بمعايير عالمية كمرجعاً وطنياً موثوقاً للمسارات المهنية والتدريبية.';
-  static const String service2Title = 'مسارات تدريب ميداني';
-  static const String service2Description =
-      'توفير مسارات تدريبية واضحة ومتنوعة تناسب مختلف المراحل الأكاديمية والمهنية.';
-  static const String service3Title = 'خبرة معتمدة وموثّقة';
-  static const String service3Description =
-      'تحتسب الخبرة المهنية للتدريب الميداني بطريقة رقمية معتمدة على مستوى الجهات والمؤسسات.';
-  static const String service4Title = 'شبكة جهات واسعة';
-  static const String service4Description =
-      'شبكة متكاملة من الشركات والمؤسسات الحكومية في مختلف القطاعات.';
+  static String get service1Title => S.current.service1Title;
+  static String get service1Description => S.current.service1Description;
+  static String get service2Title => S.current.service2Title;
+  static String get service2Description => S.current.service2Description;
+  static String get service3Title => S.current.service3Title;
+  static String get service3Description => S.current.service3Description;
+  static String get service4Title => S.current.service4Title;
+  static String get service4Description => S.current.service4Description;
 
-  static const String buttonSelectTraining = 'إختر برنامجك التدريبي';
+  static String get buttonSelectTraining => S.current.buttonSelectTraining;
 
   // Select training program screen
-  static const String customAppBarStartChoosingTitle =
-      'ابدء باختيار مسارك التدريبي';
-  static const String buttonContinue = 'متابعة';
+  static String get customAppBarStartChoosingTitle => S.current.customAppBarStartChoosingTitle;
+  static String get buttonContinue => S.current.buttonContinue;
 
   // Cooperative training details screen
-  static const String cooperativeTrainingTitle = 'تفاصيل التدريب التعاوني';
-  static const String cooperativeTrainingSpecializationLabel = 'التخصص';
-  static const String cooperativeTrainingSpecializationHint = 'التخصص';
-  static const String cooperativeTrainingScopeLabel = 'نطاق التدريب';
-  static const String cooperativeTrainingScopeHint = 'نطاق التدريب';
-  static const String cooperativeTrainingDurationLabel = 'المدة المطلوبة';
+  static String get cooperativeTrainingTitle => S.current.cooperativeTrainingTitle;
+  static String get cooperativeTrainingSpecializationLabel => S.current.cooperativeTrainingSpecializationLabel;
+  static String get cooperativeTrainingSpecializationHint => S.current.cooperativeTrainingSpecializationHint;
+  static String get cooperativeTrainingScopeLabel => S.current.cooperativeTrainingScopeLabel;
+  static String get cooperativeTrainingScopeHint => S.current.cooperativeTrainingScopeHint;
+  static String get cooperativeTrainingDurationLabel => S.current.cooperativeTrainingDurationLabel;
   static const List<String> cooperativeTrainingDurationOptions = [
     'شهر واحد',
     '3 أشهر',
     '6 أشهر',
     'سنة',
   ];
-  static const String cooperativeTrainingStartDateLabel = 'تاريخ البدء المتوقع';
-  static const String cooperativeTrainingStartDateHint = '00/00/0000';
-  static const String cooperativeTrainingDocumentsLabel = 'المستندات المطلوبة';
-  static const String cooperativeTrainingDocumentOne =
-      'صورة الهوية الوطنية / الإقامة';
-  static const String cooperativeTrainingDocumentTwo =
-      'خطاب التوصية من الجهة التي تنتسب إليها';
-  static const String cooperativeTrainingDocumentThree = 'السيرة الذاتية CV';
-  static const String buttonSaveAndContinue = 'حفظ و متابعة';
+  static String get cooperativeTrainingStartDateLabel => S.current.cooperativeTrainingStartDateLabel;
+  static String get cooperativeTrainingStartDateHint => S.current.cooperativeTrainingStartDateHint;
+  static String get cooperativeTrainingDocumentsLabel => S.current.cooperativeTrainingDocumentsLabel;
+  static String get cooperativeTrainingDocumentOne => S.current.cooperativeTrainingDocumentOne;
+  static String get cooperativeTrainingDocumentTwo => S.current.cooperativeTrainingDocumentTwo;
+  static String get cooperativeTrainingDocumentThree => S.current.cooperativeTrainingDocumentThree;
+  static String get buttonSaveAndContinue => S.current.buttonSaveAndContinue;
 
-  static const String trainingOptionCooperativeTitle = 'التدريب التعاوني';
-  static const String trainingOptionCooperativeDescription =
-      'تدريب ميداني لطلاب وطالبات الجامعات قبل التخرج، يهدف إلى ربط الدراسة الأكاديمية بالتطبيق العملي داخل الجهات المشاركة، مع توثيق واحتساب الخبرة المهنية بتقارير معتمدة عبر منظومة Sparko.';
+  static String get trainingOptionCooperativeTitle => S.current.trainingOptionCooperativeTitle;
+  static String get trainingOptionCooperativeDescription => S.current.trainingOptionCooperativeDescription;
   static const List<String> trainingOptionCooperativeChips = [
     'طالب جامعي',
     'معتمد أكاديمياً',
   ];
 
-  static const String trainingOptionInternshipTitle = 'مرحلة الامتياز';
-  static const String trainingOptionInternshipDescription =
-      'تدريب ميداني لطلاب وطالبات التخصصات الصحية بعد التخرج، يركّز على التطبيق العملي المكثف وتقييم الأداء المهني، مع توثيق واحتساب الخبرة المهنية رسميًا عبر منظومة Sparko.';
+  static String get trainingOptionInternshipTitle => S.current.trainingOptionInternshipTitle;
+  static String get trainingOptionInternshipDescription => S.current.trainingOptionInternshipDescription;
   static const List<String> trainingOptionInternshipChips = [
     'طبي / صحي',
     'إلزامي للتخرج',
   ];
 
-  static const String trainingOptionQualificationTitle = 'التدريب التأهيلي';
-  static const String trainingOptionQualificationDescription =
-      'تدريب ميداني مخصص لحديثي التخرج أو الباحثين عن عمل، يهدف إلى تطوير المهارات ورفع الجاهزية لسوق العمل، مع توثيق واحتساب الخبرة المهنية، وإتاحة أولوية الترشيح لدى الجهات الرسمية عند توفر الفرص الوظيفية.';
+  static String get trainingOptionQualificationTitle => S.current.trainingOptionQualificationTitle;
+  static String get trainingOptionQualificationDescription => S.current.trainingOptionQualificationDescription;
   static const List<String> trainingOptionQualificationChips = [
     'خريجون / باحث عن عمل',
     'تعزيز التوظيف',
   ];
 
-  static const String trainingOptionVocationalTitle = 'التدريب المهني';
-  static const String trainingOptionVocationalDescription =
-      'تدريب ميداني موجَّه للموظفين والموظفات لتطوير الكفاءة المهنية ضمن مسارهم الوظيفي الحالي، يتم من خلاله توثيق التقدم واحتساب الخبرة المهنية عبر منظومة Sparko.';
+  static String get trainingOptionVocationalTitle => S.current.trainingOptionVocationalTitle;
+  static String get trainingOptionVocationalDescription => S.current.trainingOptionVocationalDescription;
   static const List<String> trainingOptionVocationalChips = [
     'موظفون',
     'تطوير مهني',

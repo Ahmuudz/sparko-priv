@@ -6,6 +6,7 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/widgets/app_dialog.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class AppDialogHelper {
   AppDialogHelper._();
@@ -103,7 +104,7 @@ class AppDialogHelper {
         width: 80.w,
         height: 80.h,
       ),
-      message: "هل أنت متأكد من تسجيل الخروج؟",
+      message: S.of(context).confirmLogout,
       actions: [
         Row(
           children: [
@@ -111,7 +112,7 @@ class AppDialogHelper {
             Expanded(
               child: CustomButton(
                 onPressed: () => Navigator.pop(context),
-                text: "لا، شكرا",
+                text: S.of(context).no,
                 backgroundColor: AppColors.white,
                 textColor: AppColors.slateBlack,
                 borderColor: AppColors.gray3,
@@ -125,7 +126,7 @@ class AppDialogHelper {
             Expanded(
               child: CustomButton(
                 onPressed: onConfirm,
-                text: "نعم، سجل خروج",
+                text: S.of(context).yes,
                 backgroundColor: AppColors.primary,
                 borderRadius: 16.r,
                 height: 48.h,

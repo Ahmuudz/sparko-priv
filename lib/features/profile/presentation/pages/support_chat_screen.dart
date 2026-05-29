@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class SupportMessage {
   final String text;
@@ -29,23 +30,33 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
   final ScrollController _scrollController = ScrollController();
   
   // Initial mockup messages matching figma exactly
-  final List<SupportMessage> _messages = [
-    SupportMessage(
-      text: "الرسالة الأولى ،\nمرحبا ,لدي مشكلة في حذف الحساب",
-      isUser: true,
-      timestamp: DateTime(2026, 3, 20, 23, 8),
-    ),
-    SupportMessage(
-      text: "الرجاء حل المشكلة",
-      isUser: true,
-      timestamp: DateTime(2026, 3, 20, 23, 8),
-    ),
-    SupportMessage(
-      text: "الرد الاول ،\nأمهلني بضع دقائق لفهم مشكلتك",
-      isUser: false,
-      timestamp: DateTime(2026, 3, 20, 23, 11),
-    ),
-  ];
+  late List<SupportMessage> _messages;
+  bool _isInitialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isInitialized) {
+      _messages = [
+        SupportMessage(
+          text: S.of(context).firstMockMessage,
+          isUser: true,
+          timestamp: DateTime(2026, 3, 20, 23, 8),
+        ),
+        SupportMessage(
+          text: S.of(context).secondMockMessage,
+          isUser: true,
+          timestamp: DateTime(2026, 3, 20, 23, 8),
+        ),
+        SupportMessage(
+          text: S.of(context).thirdMockMessage,
+          isUser: false,
+          timestamp: DateTime(2026, 3, 20, 23, 11),
+        ),
+      ];
+      _isInitialized = true;
+    }
+  }
 
   @override
   void dispose() {
@@ -89,7 +100,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
       setState(() {
         _messages.add(
           SupportMessage(
-            text: "تم استلام رسالتك بنجاح. سيقوم ممثل الدعم الفني بمتابعة طلبك والرد عليك في أقرب وقت ممكن.",
+            text: S.of(context).supportAutoReply,
             isUser: false,
             timestamp: DateTime.now(),
           ),
@@ -122,7 +133,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                   showBackButton: true,
                   rightArrow: false, // Places back button on right side under RTL
                   showLogo: false,
-                  title: "محادثة الدعم",
+                  title: S.of(context).technicalSupport,
                   centerTitle: true,
                   trailingAction: IconButton(
                     onPressed: () {
@@ -161,7 +172,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                           borderRadius: BorderRadius.circular(100.r),
                         ),
                         child: Text(
-                          "20 مارس",
+                          S.of(context).mockDate,
                           style: AppTextStyles.medium12(context).copyWith(
                             color: AppColors.slateGrey.withOpacity(0.6),
                             fontSize: 12.sp,
@@ -298,7 +309,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                             fontSize: 14.sp,
                           ),
                           decoration: InputDecoration(
-                            hintText: "اكتب رسالة...",
+                            hintText: S.of(context).writeMessage,
                             hintStyle: AppTextStyles.regular14(context).copyWith(
                               color: AppColors.slateGrey.withOpacity(0.5),
                               fontSize: 14.sp,

@@ -7,6 +7,7 @@ import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_switch_tile.dart';
 import 'package:sparko/core/widgets/app_snackbar.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class PrivacyAndSecurityScreen extends StatefulWidget {
   const PrivacyAndSecurityScreen({super.key});
@@ -37,7 +38,7 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
                   showBackButton: true,
                   rightArrow: false, // Sits back button on right side under RTL
                   showLogo: false,
-                  title: "الخصوصية والأمان",
+                  title: S.of(context).privacyAndSecurity,
                   centerTitle: true,
                   onBack: () => Navigator.of(context).pop(),
                 ),
@@ -46,7 +47,7 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
 
                 // 1. Privacy Preferences Section
                 Text(
-                  "تفضيلات الخصوصية في لحظات Sparko",
+                  S.of(context).privacyPreferences,
                   style: AppTextStyles.medium14(context).copyWith(
                     color: AppColors.slateBlack,
                     fontWeight: FontWeight.bold,
@@ -56,8 +57,8 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
 
                 // Hide Identity Switch Card
                 CustomSwitchTile(
-                  title: "إخفاء هويتي في لحظات Sparko",
-                  subtitle: "تظهر باسم \"مستخدم مجهول\" في المحتوى",
+                  title: S.of(context).hideIdentity,
+                  subtitle: S.of(context).hideIdentitySubtitle,
                   value: _hideIdentity,
                   onChanged: (value) {
                     setState(() {
@@ -65,7 +66,7 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
                     });
                     AppSnackBar.show(
                       context,
-                      _hideIdentity ? "تم تفعيل إخفاء الهوية بنجاح." : "تم إلغاء إخفاء الهوية.",
+                      _hideIdentity ? S.of(context).hideIdentityEnabled : S.of(context).hideIdentityDisabled,
                       type: AppSnackBarType.success,
                     );
                   },
@@ -75,8 +76,8 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
 
                 // Allow Photos Switch Card
                 CustomSwitchTile(
-                  title: "السماح بالصور داخل التقرير النهائي",
-                  subtitle: "تضمين صورك في التقرير الرسمي",
+                  title: S.of(context).allowPhotos,
+                  subtitle: S.of(context).allowPhotosSubtitle,
                   value: _allowPhotos,
                   onChanged: (value) {
                     setState(() {
@@ -84,7 +85,7 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
                     });
                     AppSnackBar.show(
                       context,
-                      _allowPhotos ? "تم تفعيل السماح بتضمين الصور." : "تم إلغاء السماح بتضمين الصور.",
+                      _allowPhotos ? S.of(context).allowPhotosEnabled : S.of(context).allowPhotosDisabled,
                       type: AppSnackBarType.success,
                     );
                   },
@@ -94,7 +95,7 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
 
                 // 2. Manage Permissions Section
                 Text(
-                  "إدارة الصلاحيات",
+                  S.of(context).managePermissions,
                   style: AppTextStyles.medium14(context).copyWith(
                     color: AppColors.slateBlack,
                     fontWeight: FontWeight.bold,
@@ -103,18 +104,18 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
                 SizedBox(height: 12.h),
 
                 // Camera Permission Card
-                const PermissionTile(
-                  title: "الكاميرا",
-                  subtitle: "التقاط الصور والفيديو",
+                PermissionTile(
+                  title: S.of(context).camera,
+                  subtitle: S.of(context).cameraSubtitle,
                   iconAsset: AppAssets.camera,
                 ),
 
                 SizedBox(height: 14.h),
 
                 // Photos & Gallery Permission Card
-                const PermissionTile(
-                  title: "الصور والمعرض",
-                  subtitle: "الوصول لصور الجهاز",
+                PermissionTile(
+                  title: S.of(context).photos,
+                  subtitle: S.of(context).photosSubtitle,
                   iconAsset: AppAssets.gallery,
                 ),
 
@@ -217,7 +218,7 @@ class PermissionTile extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  "مسموح",
+                  S.of(context).allowed,
                   style: AppTextStyles.semiBold10(context).copyWith(
                     color: AppColors.accent,
                     fontWeight: FontWeight.bold,

@@ -9,6 +9,7 @@ import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/app_dialog.dart';
 import 'package:sparko/core/widgets/app_dialog_helper.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/generated/l10n.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/features/profile/presentation/widgets/profile_menu_tile.dart';
 
@@ -33,7 +34,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         );
         AppSnackBar.show(
           context,
-          "تم تسجيل الخروج بنجاح.",
+          S.of(context).logoutSuccess,
           type: AppSnackBarType.success,
         );
       },
@@ -143,7 +144,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Text(
-                                          "نشط",
+                                          S.of(context).active,
                                           style: AppTextStyles.semiBold10(context).copyWith(
                                             color: const Color(0xFF34DEA7),
                                             fontWeight: FontWeight.bold,
@@ -183,7 +184,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 // 2. Settings Section ("الإعدادات")
                 Text(
-                  "الإعدادات",
+                  S.of(context).settings,
                   style: AppTextStyles.medium14(context).copyWith(
                     color: AppColors.slateBlack,
                     fontWeight: FontWeight.bold,
@@ -194,8 +195,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     // Notifications
                     ProfileMenuTile(
-                      title: "الإشعارات",
-                      subtitle: _notificationsEnabled ? "مفعّلة" : "معطّلة",
+                      title: S.of(context).notifications,
+                      subtitle: _notificationsEnabled ? S.of(context).enabled : S.of(context).disabled,
                       icon: SvgIcon(
                         asset: AppAssets.notification,
                         color: AppColors.warning,
@@ -213,7 +214,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             });
                             AppSnackBar.show(
                               context,
-                              _notificationsEnabled ? "تم تفعيل الإشعارات بنجاح." : "تم تعطيل الإشعارات مؤقتاً.",
+                              _notificationsEnabled ? S.of(context).notificationsEnabledSuccess : S.of(context).notificationsDisabledSuccess,
                               type: AppSnackBarType.success,
                             );
                           },
@@ -224,8 +225,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                     // Language
                     ProfileMenuTile(
-                      title: "اللغة",
-                      subtitle: "العربية",
+                      title: S.of(context).language,
+                      subtitle: S.of(context).arabic,
                       icon: SvgIcon(
                         asset: AppAssets.translate,
                         color: AppColors.warning,
@@ -237,10 +238,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       },
                     ),
                     SizedBox(height: 12.h),
-
+ 
                     // Privacy & Security
                     ProfileMenuTile(
-                      title: "الخصوصية والأمان",
+                      title: S.of(context).privacyAndSecurity,
                       subtitle: "إدارة كلمة المرور",
                       icon: SvgIcon(
                         asset: AppAssets.lock,
@@ -270,8 +271,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     // Field training opportunities
                     ProfileMenuTile(
-                      title: "فرص التدريب الميداني",
-                      subtitle: "للإستكشاف",
+                      title: S.of(context).fieldTrainingOpportunities,
+                      subtitle: S.of(context).toExplore,
                       icon: SvgIcon(
                         asset: AppAssets.work,
                         color: AppColors.warning,
@@ -283,8 +284,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                     // Sparko moments
                     ProfileMenuTile(
-                      title: "لحظات Sparko",
-                      subtitle: "المجتمع والصور",
+                      title: S.of(context).sparkoMoments,
+                      subtitle: S.of(context).communityAndPhotos,
                       icon: SvgIcon(
                         asset: AppAssets.global,
                         color: AppColors.warning,
@@ -299,7 +300,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 // 4. About Section ("عن Sparko")
                 Text(
-                  "عن Sparko",
+                  S.of(context).aboutSparko,
                   style: AppTextStyles.medium14(context).copyWith(
                     color: AppColors.slateBlack,
                     fontWeight: FontWeight.bold,
@@ -310,8 +311,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     // Support
                     ProfileMenuTile(
-                      title: "الدعم",
-                      subtitle: "تواصل معنا",
+                      title: S.of(context).support,
+                      subtitle: S.of(context).contactUs,
                       icon: SvgIcon(
                         asset: AppAssets.support,
                         color: AppColors.warning,
@@ -323,7 +324,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       },
                     ),
                     SizedBox(height: 14.h),
-
+ 
                     // Reusable Logout button card styled precisely as Figma (#F0F2F4 grey bg)
                     GestureDetector(
                       onTap: _showLogoutDialog,
@@ -354,11 +355,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                             SizedBox(width: 12.w),
-
+ 
                             // Text Label
                             Expanded(
                               child: Text(
-                                "تسجيل الخروج",
+                                S.of(context).logout,
                                 style: AppTextStyles.semiBold16(context).copyWith(
                                   color: AppColors.slateGrey,
                                   fontWeight: FontWeight.bold,

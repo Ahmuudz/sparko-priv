@@ -8,6 +8,7 @@ import 'package:sparko/core/widgets/arrow_back_button.dart';
 import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/custom_warning_card.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
@@ -36,7 +37,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                   showBackButton: true,
                   rightArrow: false, // Places the back button on the right side under RTL
                   showLogo: false,
-                  title: "اختيار اللغة",
+                  title: S.of(context).selectLanguage,
                   centerTitle: true,
                   onBack: () => Navigator.of(context).pop(),
                 ),
@@ -79,7 +80,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "العربية",
+                                S.of(context).arabic,
                                 style: AppTextStyles.semiBold16(context).copyWith(
                                   color: _selectedLanguage == 'ar'
                                       ? AppColors.primary
@@ -89,7 +90,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                               ),
                               SizedBox(height: 4.h),
                               Text(
-                                "الافتراضي • Arabic",
+                                S.of(context).arabicDefault,
                                 style: AppTextStyles.medium12(context).copyWith(
                                   color: _selectedLanguage == 'ar'
                                       ? AppColors.primary.withOpacity(0.8)
@@ -122,7 +123,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                   onTap: () {
                     AppSnackBar.show(
                       context,
-                      "اللغة الإنجليزية ستتوفر قريباً في التحديث القادم.",
+                      S.of(context).englishComingSoon,
                       type: AppSnackBarType.success,
                     );
                   },
@@ -156,7 +157,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "English",
+                                S.of(context).english,
                                 style: AppTextStyles.semiBold16(context).copyWith(
                                   color: _selectedLanguage == 'en'
                                       ? AppColors.primary
@@ -166,7 +167,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                               ),
                               SizedBox(height: 4.h),
                               Text(
-                                "الإنجليزية • قريباً",
+                                S.of(context).englishSoon,
                                 style: AppTextStyles.medium12(context).copyWith(
                                   color: AppColors.slateGrey.withOpacity(0.6),
                                 ),
@@ -193,8 +194,8 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                 SizedBox(height: 20.h),
 
                 // Warning Informative Yellow Alert Box
-                const CustomWarningCard(
-                  title: "التطبيق مُصمّم بالعربية بشكل افتراضي. دعم الإنجليزية سيكون متاحًا في التحديث القادم.",
+                CustomWarningCard(
+                  title: S.of(context).languageWarning,
                 ),
               ],
             ),

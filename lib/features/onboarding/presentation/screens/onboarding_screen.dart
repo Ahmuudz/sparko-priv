@@ -9,6 +9,7 @@ import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/widgets/arrow_back_button.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
+import 'package:sparko/generated/l10n.dart';
 
 /// Onboarding screen showcasing app features and journey.
 class OnboardingScreen extends StatefulWidget {
@@ -81,7 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             Navigator.pushNamed(context, AppRoutes.entry);
                           },
                           child: Text(
-                            'تخطي',
+                            S.of(context).skip,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(
                                   color: AppColors.gray4,
@@ -167,7 +168,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   CustomButton(
                     height: 48.sp,
                     onPressed: _goToNextPage,
-                    text: 'التالي',
+                    text: S.of(context).next,
                     textStyle: AppTextStyles.semiBold16(context).copyWith(
                       color: AppColors.white,
                     ),
