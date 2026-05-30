@@ -16,6 +16,7 @@ import '../../features/onboarding/presentation/screens/splash_screen.dart';
 import '../../features/select_training_flow/presentation/screens/intro_screen.dart';
 import '../../features/select_training_flow/presentation/screens/select_your_training_program_screen.dart';
 import '../../features/select_training_flow/presentation/screens/cooperative_training_screen.dart';
+import '../../features/select_training_flow/presentation/screens/sort_preferences_screen.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {
@@ -27,6 +28,9 @@ class AppRoutes {
   static const String onboarding = '/onboarding';
   static const String selectTrainingProgram = '/select-training-program';
   static const String cooperativeTrainingRoute = '/cooperative-training';
+  static const String sortPreferences = '/sort-preferences';
+  static const String fieldTrainingOpportunities =
+      '/field-training-opportunities';
   static const String entry = '/entry';
   static const String login = '/login';
   static const String register = '/register';
@@ -50,10 +54,15 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           builder: (_) => const SelectYourTrainingProgramScreen(),
         );
+
       case cooperativeTrainingRoute:
         return MaterialPageRoute<void>(
           builder: (_) =>
               CooperativeTrainingScreen(title: settings.arguments as String?),
+        );
+      case sortPreferences:
+        return MaterialPageRoute<void>(
+          builder: (_) => const SortPreferencesScreen(),
         );
       case onboarding:
         return MaterialPageRoute<void>(
