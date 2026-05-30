@@ -7,6 +7,8 @@ import 'package:sparko/features/auth/presentation/screens/reset_password_screen.
 import 'package:sparko/features/auth/presentation/screens/registration_step_three_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_success_screen.dart';
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/training_details_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -43,6 +45,8 @@ class AppRoutes {
   static const String registrationstepthree = '/registrationstepthree';
   static const String registrationsuccess = '/registrationsuccess';
   static const String loginSuccess = '/loginsuccess';
+  static const String ordersTracking = '/orders-tracking';
+  static const String trainingdetails = '/training-details';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -116,6 +120,14 @@ class AppRoutes {
       case otpresetpassword:
         return MaterialPageRoute<void>(
           builder: (_) => const ForgotPasswordScreen(),
+        );
+      case ordersTracking:
+        return MaterialPageRoute<void>(
+          builder: (_) => const OrdersTrackingScreen(),
+        );
+      case trainingdetails:
+        return MaterialPageRoute<void>(
+          builder: (_) => const TrainingDetailsScreen(),
         );
       default:
         return MaterialPageRoute(
