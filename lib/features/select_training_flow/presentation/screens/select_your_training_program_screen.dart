@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/routes/app_routes.dart';
-import 'package:sparko/core/theme/app_assets.dart';
+import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
@@ -21,7 +21,7 @@ class SelectYourTrainingProgramScreen extends StatefulWidget {
 
 class _SelectYourTrainingProgramScreenState
     extends State<SelectYourTrainingProgramScreen> {
-  static const List<TrainingProgramOption> _options = [
+  final List<TrainingProgramOption> _options = [
     TrainingProgramOption(
       title: AppStrings.trainingOptionCooperativeTitle,
       description: AppStrings.trainingOptionCooperativeDescription,
@@ -63,7 +63,7 @@ class _SelectYourTrainingProgramScreenState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(height: AppSpacing.lg.sp),
-                const CustomAppBar(
+                CustomAppBar(
                   showBackButton: true,
                   rightArrow: false,
                   showLogo: false,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/widgets/success_view.dart';
 
 class LoginSuccessScreen extends StatefulWidget {
@@ -19,7 +20,10 @@ class _LoginSuccessScreenState extends State<LoginSuccessScreen> {
     super.initState();
     _timer = Timer(const Duration(seconds: 7), () {
       if (mounted) {
-        // TODO: navigate TO Home Screen
+        Navigator.of(context).pushNamedAndRemoveUntil(
+          AppRoutes.dashboard,
+          (route) => false,
+        );
       }
     });
   }

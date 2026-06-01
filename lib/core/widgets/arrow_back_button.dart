@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class ArrowBackButton extends StatelessWidget {
   const ArrowBackButton({super.key, this.onTap, this.iconOnRight = true});
@@ -24,7 +25,7 @@ class ArrowBackButton extends StatelessWidget {
     );
 
     final textWidget = Text(
-      'رجوع',
+      S.of(context).back,
       style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: AppColors.gray4,
             fontSize: 12,
