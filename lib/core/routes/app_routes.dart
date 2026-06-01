@@ -7,6 +7,8 @@ import 'package:sparko/features/auth/presentation/screens/reset_password_screen.
 import 'package:sparko/features/auth/presentation/screens/registration_step_three_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_success_screen.dart';
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/training_details_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -16,6 +18,7 @@ import '../../features/onboarding/presentation/screens/splash_screen.dart';
 import '../../features/select_training_flow/presentation/screens/intro_screen.dart';
 import '../../features/select_training_flow/presentation/screens/select_your_training_program_screen.dart';
 import '../../features/select_training_flow/presentation/screens/cooperative_training_screen.dart';
+import '../../features/select_training_flow/presentation/screens/sort_preferences_screen.dart';
 import 'package:sparko/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:sparko/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
@@ -37,6 +40,9 @@ class AppRoutes {
   static const String onboarding = '/onboarding';
   static const String selectTrainingProgram = '/select-training-program';
   static const String cooperativeTrainingRoute = '/cooperative-training';
+  static const String sortPreferences = '/sort-preferences';
+  static const String fieldTrainingOpportunities =
+      '/field-training-opportunities';
   static const String entry = '/entry';
   static const String login = '/login';
   static const String register = '/register';
@@ -49,6 +55,8 @@ class AppRoutes {
   static const String registrationstepthree = '/registrationstepthree';
   static const String registrationsuccess = '/registrationsuccess';
   static const String loginSuccess = '/loginsuccess';
+  static const String ordersTracking = '/orders-tracking';
+  static const String trainingdetails = '/training-details';
   static const String dashboard = '/dashboard';
   static const String alerts = '/alerts';
   static const String taskDetails = '/task-details';
@@ -69,10 +77,15 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           builder: (_) => const SelectYourTrainingProgramScreen(),
         );
+
       case cooperativeTrainingRoute:
         return MaterialPageRoute<void>(
           builder: (_) =>
               CooperativeTrainingScreen(title: settings.arguments as String?),
+        );
+      case sortPreferences:
+        return MaterialPageRoute<void>(
+          builder: (_) => const SortPreferencesScreen(),
         );
       case onboarding:
         return MaterialPageRoute<void>(
@@ -166,6 +179,14 @@ class AppRoutes {
       case otpresetpassword:
         return MaterialPageRoute<void>(
           builder: (_) => const ForgotPasswordScreen(),
+        );
+      case ordersTracking:
+        return MaterialPageRoute<void>(
+          builder: (_) => const OrdersTrackingScreen(),
+        );
+      case trainingdetails:
+        return MaterialPageRoute<void>(
+          builder: (_) => const TrainingDetailsScreen(),
         );
       default:
         return MaterialPageRoute(

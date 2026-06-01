@@ -303,7 +303,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                             backgroundColor: AppColors.primary,
                             onPressed: () {
                               _showPlaceholderMessage('تم حفظ البيانات');
-                              Navigator.of(context).pushNamed('/entry');
+                              Navigator.of(context).pushNamed('/field-training-opportunities');
                             },
                             text: AppStrings.buttonSaveAndContinue,
                             textStyle: AppTextStyles.semiBold16(

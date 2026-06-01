@@ -1,105 +1,92 @@
-# CLAUDE.md
-
-<!--
-This file loads into context on EVERY message in this project.
-Apply the Golden Test before adding any rule:
-"Would removing this cause Claude to make mistakes?" If not — cut it.
-Do not restate language defaults Claude already knows. Only write rules
-that override defaults or encode decisions specific to this project.
--->
+# Copilot Agent Prompt — Figma to Flutter Screen
 
 ---
 
-# Section A — General Engineering Rules
+## Your Task
 
-## 1) Architecture & Separation of Concerns (YOU MUST FOLLOW)
-- Follow the project's architecture layer boundaries strictly: presentation → domain → data
-- Never bypass layers or mix responsibilities
-- UI/presentation layer has ZERO business logic — only rendering, interaction, and state observation
-- Business logic lives in the domain layer
-- Data access (APIs, databases, storage) lives in the data layer
-- Do not introduce new abstractions or patterns without justification
-
-## 2) Shared Code (IMPORTANT)
-- Any reusable logic, utility, constant, extension, or helper used in 2+ places goes in `core/`
-- Check `core/` before creating new shared code — never duplicate across features
-
-## 3) Error Handling
-- Errors flow cleanly across layers — never skip layers
-- Handle null, empty, loading, and error states explicitly — no silent failures
-- Catch errors at the boundary (data layer), not deep inside business logic
-
-## 4) Change Discipline
-- Make the smallest change that solves the problem
-- Fix root causes, not symptoms
-- Don't refactor unrelated code unless explicitly requested
-- Never break existing functionality, APIs, flows, or UX unless explicitly instructed
-- Read relevant code before modifying it — state assumptions when unclear
-
-## 5) Dependencies
-- Don't add new packages without justification
-- Any new package must be: latest stable, well-maintained, production-grade
-
-## 6) Security
-- Never hardcode secrets, tokens, or credentials
-- Never log sensitive information
-- Validate all external and API input
-- Proactively flag security risks when spotted
-
-## 7) Testing
-- Write tests for domain and data layer logic
-- Bug fixes must include a reproducing test
-- Tests must be deterministic — no flaky or timing-dependent tests
-- One behavior per test case
-
-## 8) Workflow (Mandatory)
-- Before marking any task done → run the `/code-review` skill
-- After task approved → run the `/create-pr` skill for branch, commit, and PR output
-- PR descriptions must always be in markdown (`.md`) format
+Implement **exactly one screen** from the Figma design using the Figma MCP server.
+Do **not** add anything that is not visible in the Figma frame.
+Do **not** create extra files, extra widgets, extra logic, or extra tasks beyond what is listed here.
 
 ---
 
-# Section B — Flutter / Dart Specific Rules
+## Step-by-Step Instructions
 
-<!--
-Follow official Dart style guide, Effective Dart, and `flutter_lints` defaults.
-Rules below only cover things that OVERRIDE defaults or encode project decisions.
--->
+### 1. Read the Figma Frame
+- Use the Figma MCP server to fetch the target frame/screen by name or node ID.
+- Read every layer: its type, dimensions, spacing, colors, text styles, and assets.
+- Do not guess or infer anything — pull exact values from Figma.
 
-## 1) State Management
-- Use **Cubit/Bloc** for feature and application state — not Riverpod, Provider, or GetX
-- Cubits depend ONLY on use cases — never directly on repositories or data sources
-- `setState` is allowed ONLY for local UI state (e.g., toggles, form focus) — never for business logic
-- Keep `setState` scoped to the smallest widget possible to avoid redundant rebuilds up the tree
+### 2. Scan the Existing Codebase First
+- Before writing any code, search the `lib/widgets/` directory for existing reusable components.
+- If a widget already matches what the Figma layer needs (same shape, role, or pattern), **use it as-is**.
+- Do **not** duplicate an existing widget. Do **not** modify an existing widget unless it is clearly broken.
 
-## 2) No Code Generation
-- **No Freezed. No build_runner.** Use Dart 3+ native features instead:
-  - `sealed class` for state unions with exhaustive pattern matching
-  - `switch` expressions and records for lightweight data
+### 3. Decide If a Cubit Is Needed
+- Look at the Figma frame and ask: **does this screen have any UI state that changes?**
+  - Examples that **need** a Cubit: loading indicator, toggle, tab selection, form validation, counter, expandable section.
+  - Examples that **do not need** a Cubit: a fully static screen, a screen that only displays passed-in data with no interaction.
+- If state is needed:
+  - Scan `lib/cubits/` (or `lib/blocs/`) for an existing Cubit that already covers this screen's state. **Reuse it if it fits.**
+  - If none exists, create `lib/cubits/<screen_name>_cubit.dart` with a matching `<ScreenName>State`.
+  - Keep the Cubit **minimal** — only the states and fields that the Figma frame actually requires. No speculative states.
+  - Provide the Cubit via `BlocProvider` at the screen level (not higher) unless the existing app already provides it higher up.
+  - Use `BlocBuilder` or `BlocListener` only where the UI actually reacts to state.
+- If no state is needed, use a plain `StatelessWidget` — do **not** add a Cubit "just in case".
 
-## 3) Domain Layer Purity
-- Domain layer must have ZERO Flutter imports
-- No `package:flutter/...` in any file under `domain/`
+### 4. Create Missing Widgets (Only If Needed)
+- If a UI element in the Figma frame has no matching widget in `lib/widgets/`, create a new one.
+- Place it in `lib/widgets/<widget_name>.dart`.
+- The widget must be reusable: accept parameters, no hardcoded content.
+- Name it after its visual role (e.g., `PrimaryButton`, `UserAvatarTile`, `SectionHeader`).
 
-## 4) Feature Folder Structure
-- `features/{feature_name}/data/`
-- `features/{feature_name}/domain/`
-- `features/{feature_name}/presentation/`
+### 5. Build the Screen
+- Create the screen file at `lib/screens/<screen_name>_screen.dart` (or the path that fits the existing app structure).
+- Compose the screen using existing widgets + any newly created ones.
+- Match the Figma layout **pixel-accurately**: spacing, padding, font size, font weight, color (hex), border radius, icon size.
+- Use the same column/row/stack structure that the Figma layers imply.
 
-## 5) Error Handling Contract
-- Data layer: catch exceptions and map to typed `Failure` classes
-- Domain layer: return `ApiResult<T>` from use cases and repositories
-- Presentation layer: map failures to user-friendly messages and UI states
+### 6. Use App Conventions
+- Follow the existing theme (`ThemeData`, color scheme, text styles) — do not hardcode colors or fonts that are already in the theme.
+- Use the existing navigation pattern for any buttons/links visible in the Figma frame.
+- Do not add navigation, state management, or API calls that are **not shown in the Figma frame**.
 
-## 6) Dependency Injection
-- Use **`get_it`** as the service locator — not `Provider` or constructor-only injection
-- Register dependencies in a single `core/di/` setup file
-- Cubits, use cases, and repositories are resolved via `get_it`, not instantiated manually
+---
 
-## 7) Build Method Discipline (IMPORTANT)
-- Prefer `const` constructors wherever possible
-- NEVER create `TextEditingController`, `AnimationController`, `FocusNode`, or other expensive objects inside `build()`
-- Avoid heavy work inside `build()` methods
-- Dispose controllers and focus nodes in `StatefulWidget.dispose()`
-- Prefer small, composed widgets to minimize rebuild scope
-- Use `BlocBuilder`/`BlocSelector` on the smallest widget that needs the state — never at the top of the tree
+## Strict Boundaries — Do Not Cross These
+
+| ❌ Do NOT do this | ✅ Do this instead |
+|---|---|
+| Add screens or widgets not in the Figma frame | Only implement what is visible in the frame |
+| Add placeholder/dummy sections "for completeness" | Leave areas empty if Figma shows them empty |
+| Refactor or rename existing files | Only touch files directly needed for this screen |
+| Add animations or transitions not in Figma | Static layout only unless Figma specifies motion |
+| Create a new widget if one already exists for that element | Reuse the existing widget |
+| Add a Cubit when the screen has no interactive/changing state | Use `StatelessWidget` for fully static screens |
+| Add extra states to a Cubit "for future use" | Only model states visible in the Figma frame |
+| Create a new Cubit if one already covers this screen's state | Reuse the existing Cubit |
+| Hardcode colors/fonts already in the app theme | Reference the theme |
+| Add TODO comments for future work | Deliver only what is asked |
+
+---
+
+## Deliverables (nothing more, nothing less)
+
+1. `lib/screens/<screen_name>_screen.dart` — the screen
+2. `lib/widgets/<new_widget>.dart` — only widgets that were missing and needed
+3. `lib/cubits/<screen_name>_cubit.dart` — only if the screen requires state management
+4. A short summary listing:
+   - Which existing widgets were reused (and from where)
+   - Which new widgets were created (and why)
+   - Whether a Cubit was used, reused, or skipped — and why
+   - Any Figma value you could not resolve (missing asset, unclear layer) — ask before assuming
+
+---
+
+## Before You Start — Confirm
+
+- [ ] I have fetched the Figma frame via the MCP server
+- [ ] I have scanned `lib/widgets/` for reusable components
+- [ ] I have scanned `lib/cubits/` and decided: does this screen need a Cubit or not?
+- [ ] I know the exact screen name/node I am implementing
+- [ ] I will not touch anything outside the scope above

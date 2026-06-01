@@ -37,92 +37,114 @@ class TrainingProgramOptionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color borderColor = isSelected ? AppColors.primary : AppColors.gray3;
 
+    String _initials(String text) {
+      final List<String> parts = text.trim().split(RegExp(r'\s+'));
+      if (parts.isEmpty) return '';
+      if (parts.length == 1)
+        return parts.first.characters.take(2).toString().toUpperCase();
+      return (parts[0].characters.first + parts[1].characters.first)
+          .toUpperCase();
+    }
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: BorderRadius.circular(16.r),
         onTap: onTap,
         child: Container(
-          padding: EdgeInsets.all(12.sp),
+          padding: EdgeInsets.all(14.sp),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(24.r),
-            border: Border.all(color: borderColor, width: 1),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: borderColor, width: isSelected ? 2 : 1),
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 textDirection: TextDirection.rtl,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Container(
-                    padding: EdgeInsets.all(12.sp),
+                    width: 48.sp,
+                    height: 48.sp,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(16.r),
+                      color: AppColors.offWhite,
+                      borderRadius: BorderRadius.circular(12.r),
                     ),
-                    child: SvgIcon(
-                      asset: option.icon,
-                      color: AppColors.primary,
-                      width: 24.sp,
-                      height: 24.sp,
+                    alignment: Alignment.center,
+                    child: Text(
+                      _initials(option.title),
+                      style: AppTextStyles.semiBold14(context).copyWith(
+                        color: AppColors.darkBlack,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-
-                  SizedBox(width: AppSpacing.md.sp),
-
+                  SizedBox(width: 12.sp),
+                  // Title and subtitle (right side)
                   Expanded(
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Expanded(
-                          child: Text(
-                            option.title,
-                            textAlign: TextAlign.right,
-                            style: AppTextStyles.semiBold14(context).copyWith(
-                              color: AppColors.darkBlack,
-                              fontWeight: FontWeight.w700,
-                            ),
+                        Text(
+                          option.title,
+                          textAlign: TextAlign.right,
+                          style: AppTextStyles.semiBold14(context).copyWith(
+                            color: AppColors.darkBlack,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-
-                        SizedBox(width: AppSpacing.sm.sp),
-
-                        CustomCheckRadio(
-                          isSelected: isSelected,
-                          size: 22,
-                          selectedColor: AppColors.primary,
+                        SizedBox(height: 6.sp),
+                        Text(
+                          option.description,
+                          textAlign: TextAlign.right,
+                          style: AppTextStyles.medium12(context).copyWith(
+                            color: AppColors.darkBlack.withOpacity(0.55),
+                          ),
                         ),
                       ],
                     ),
+                  ),
+
+                  // Avatar / company initials
+                  SizedBox(width: AppSpacing.sm.sp),
+
+                  // Selection checkbox (leftmost)
+                  CustomCheckRadio(
+                    isSelected: isSelected,
+                    size: 22,
+                    selectedColor: AppColors.primary,
                   ),
                 ],
               ),
 
               SizedBox(height: 12.sp),
 
-              Text(
-                option.description,
-                textAlign: TextAlign.right,
-                style: AppTextStyles.medium12(
-                  context,
-                ).copyWith(color: AppColors.darkBlack.withOpacity(0.55)),
-              ),
-
-              if (option.chips.isNotEmpty) ...[
-                SizedBox(height: 12.sp),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Wrap(
-                    alignment: WrapAlignment.start,
-                    textDirection: TextDirection.rtl,
-                    spacing: 10.sp,
-                    runSpacing: 10.sp,
-                    children: option.chips
-                        .map((chip) => CustomTextChip(label: chip))
-                        .toList(),
+              Row(
+                textDirection: TextDirection.rtl,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (option.chips.isNotEmpty)
+                    CustomTextChip(label: option.chips.first),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 16.sp,
+                        color: AppColors.gray4,
+                      ),
+                      SizedBox(width: 6.sp),
+                      Text(
+                        'الرياض، السعودية',
+                        style: AppTextStyles.medium12(
+                          context,
+                        ).copyWith(color: AppColors.darkBlack.withOpacity(0.6)),
+                      ),
+                    ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ],
           ),
         ),
