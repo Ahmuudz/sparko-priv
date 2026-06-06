@@ -19,6 +19,16 @@ import '../../features/select_training_flow/presentation/screens/intro_screen.da
 import '../../features/select_training_flow/presentation/screens/select_your_training_program_screen.dart';
 import '../../features/select_training_flow/presentation/screens/cooperative_training_screen.dart';
 import '../../features/select_training_flow/presentation/screens/sort_preferences_screen.dart';
+import 'package:sparko/features/dashboard/presentation/screens/dashboard_screen.dart';
+import 'package:sparko/features/alerts/presentation/pages/alerts_page.dart';
+import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/task_details_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/task_submission_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/account_details_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/language_selection_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/support_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/privacy_and_security_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/support_chat_screen.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {
@@ -47,6 +57,15 @@ class AppRoutes {
   static const String loginSuccess = '/loginsuccess';
   static const String ordersTracking = '/orders-tracking';
   static const String trainingdetails = '/training-details';
+  static const String dashboard = '/dashboard';
+  static const String alerts = '/alerts';
+  static const String taskDetails = '/task-details';
+  static const String taskSubmission = '/task-submission';
+  static const String accountDetails = '/account-details';
+  static const String languageSelection = '/language-selection';
+  static const String support = '/support';
+  static const String privacyAndSecurity = '/privacy-and-security';
+  static const String supportChat = '/support-chat';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -116,6 +135,46 @@ class AppRoutes {
       case loginSuccess:
         return MaterialPageRoute<void>(
           builder: (_) => const LoginSuccessScreen(),
+        );
+      case dashboard:
+        return MaterialPageRoute<void>(
+          builder: (_) => const DashboardScreen(),
+        );
+      case alerts:
+        return MaterialPageRoute<void>(
+          builder: (_) => const AlertsPage(),
+        );
+      case taskDetails:
+        return MaterialPageRoute<void>(
+          builder: (_) => TaskDetailsScreen(
+            task: settings.arguments as TaskItem,
+          ),
+        );
+      case taskSubmission:
+        return MaterialPageRoute<void>(
+          builder: (_) => TaskSubmissionScreen(
+            task: settings.arguments as TaskItem,
+          ),
+        );
+      case accountDetails:
+        return MaterialPageRoute<void>(
+          builder: (_) => const AccountDetailsScreen(),
+        );
+      case languageSelection:
+        return MaterialPageRoute<void>(
+          builder: (_) => const LanguageSelectionScreen(),
+        );
+      case support:
+        return MaterialPageRoute<void>(
+          builder: (_) => const SupportScreen(),
+        );
+      case privacyAndSecurity:
+        return MaterialPageRoute<void>(
+          builder: (_) => const PrivacyAndSecurityScreen(),
+        );
+      case supportChat:
+        return MaterialPageRoute<void>(
+          builder: (_) => const SupportChatScreen(),
         );
       case otpresetpassword:
         return MaterialPageRoute<void>(

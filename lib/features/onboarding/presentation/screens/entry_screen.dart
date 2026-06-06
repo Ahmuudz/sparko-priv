@@ -7,6 +7,7 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class EntryPage extends StatelessWidget {
   const EntryPage({super.key, this.onBack});
@@ -39,7 +40,7 @@ class EntryPage extends StatelessWidget {
               ),
               SizedBox(height: 36.sp),
               Text(
-                'جاهز للإنضمام إﱃ منظومة\u2066Sparko\u2069؟',
+                S.of(context).readyToJoin,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.semiBold20(
                   context,
@@ -47,7 +48,7 @@ class EntryPage extends StatelessWidget {
               ),
               SizedBox(height: 14.sp),
               Text(
-                'أنت اﻵن على بُعد خطوة من الدخول إﱃ منظومة مصممة وفق معايير إحترافية عالمية \nلدعم مسارك المهني والتدريبي ضمن بيئة موثوقة ومنظمة.',
+                S.of(context).entryDescription,
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
                 style: AppTextStyles.regular12(context).copyWith(
@@ -85,7 +86,7 @@ class EntryPage extends StatelessWidget {
                           context,
                         ).pushNamed(AppRoutes.termsAndConditions);
                       },
-                      text: 'إبدأ الآن',
+                      text: S.of(context).startNow,
                       textStyle: AppTextStyles.semiBold16(
                         context,
                       ).copyWith(color: AppColors.white),
@@ -103,7 +104,7 @@ class EntryPage extends StatelessWidget {
                           context,
                         ).pushNamed(AppRoutes.login, arguments: true);
                       },
-                      text: 'تسجيل الدخول',
+                      text: S.of(context).login,
                       textStyle: AppTextStyles.semiBold16(
                         context,
                       ).copyWith(color: AppColors.gray4),
@@ -116,13 +117,13 @@ class EntryPage extends StatelessWidget {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: 'بالمتابعة، أنت توافق على ',
+                      text: S.of(context).byContinuingAgree,
                       style: AppTextStyles.regular12(
                         context,
                       ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                     ),
                     TextSpan(
-                      text: 'شروط الاستخدام',
+                      text: S.of(context).termsOfUse,
                       recognizer: TapGestureRecognizer()
                         ..onTap = () {
                           Navigator.of(
@@ -134,13 +135,13 @@ class EntryPage extends StatelessWidget {
                       ).copyWith(color: AppColors.primary),
                     ),
                     TextSpan(
-                      text: ' و ',
+                      text: S.of(context).andWord,
                       style: AppTextStyles.regular12(
                         context,
                       ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                     ),
                     TextSpan(
-                      text: 'سياسة الخصوصية',
+                      text: S.of(context).privacyPolicy,
                       style: AppTextStyles.medium12(
                         context,
                       ).copyWith(color: AppColors.primary),

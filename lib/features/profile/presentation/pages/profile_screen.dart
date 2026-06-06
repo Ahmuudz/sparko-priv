@@ -1,0 +1,383 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/theme/app_colors.dart';
+import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/constants/app_assets.dart';
+import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/core/widgets/app_snackbar.dart';
+import 'package:sparko/core/widgets/app_dialog.dart';
+import 'package:sparko/core/widgets/app_dialog_helper.dart';
+import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/generated/l10n.dart';
+import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/features/profile/presentation/widgets/profile_menu_tile.dart';
+
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  bool _notificationsEnabled = true;
+
+  void _showLogoutDialog() {
+    AppDialogHelper.showLogoutDialog(
+      context: context,
+      onConfirm: () {
+        // Navigate back to Login/Entry screen and clear navigation history
+        Navigator.of(context).pushNamedAndRemoveUntil(
+          AppRoutes.login,
+          (route) => false,
+        );
+        AppSnackBar.show(
+          context,
+          S.of(context).logoutSuccess,
+          type: AppSnackBarType.success,
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.gray1,
+      body: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.only(
+              left: 16.w,
+              right: 16.w,
+              top: 20.h,
+              bottom: 110.h, // Bottom floating nav bar offset spacing
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // 1. Top User Profile Card
+                GestureDetector(
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.accountDetails);
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(16.w),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(24.r),
+                      border: Border.all(
+                        color: const Color(0xFFE2E8F0),
+                        width: 1.w,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        // User initials rounded card avatar (rendered on far-right under RTL)
+                        Container(
+                          width: 44.w,
+                          height: 44.h,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(
+                              colors: [AppColors.primary, AppColors.primary.withOpacity(0.6)],
+                              begin: Alignment.topRight,
+                              end: Alignment.bottomLeft,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withOpacity(0.15),
+                                blurRadius: 8,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Center(
+                            child: Text(
+                              "م", // Initials for Majed (ماجد)
+                              style: AppTextStyles.semiBold16(context).copyWith(
+                                color: AppColors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 12.w),
+
+                        // User Info details
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "ماجد بقشان",
+                                style: AppTextStyles.semiBold16(context).copyWith(
+                                  color: AppColors.darkBlack,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16.sp,
+                                ),
+                              ),
+                              SizedBox(height: 4.h),
+                              Row(
+                                children: [
+                                  // ID Number Label
+                                  Text(
+                                    "SPK-U-2026-01",
+                                    style: AppTextStyles.regular14(context).copyWith(
+                                      color: AppColors.primary,
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  SizedBox(width: 12.w),
+                                  // Active Badge
+                                  Container(
+                                    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF34DEA7).withOpacity(0.08),
+                                      borderRadius: BorderRadius.circular(100.r),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          S.of(context).active,
+                                          style: AppTextStyles.semiBold10(context).copyWith(
+                                            color: const Color(0xFF34DEA7),
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        SizedBox(width: 4.w),
+                                        Icon(
+                                          Icons.check_circle_outline_rounded,
+                                          color: const Color(0xFF34DEA7),
+                                          size: 12.sp,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 12.w),
+
+                        // Navigation edit indicator arrow on far-left
+                        Opacity(
+                          opacity: 0.3,
+                          child: SvgIcon(
+                            asset: AppAssets.arrowLeft,
+                            width: 16.w,
+                            height: 16.h,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 20.h),
+
+                // 2. Settings Section ("الإعدادات")
+                Text(
+                  S.of(context).settings,
+                  style: AppTextStyles.medium14(context).copyWith(
+                    color: AppColors.slateBlack,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Column(
+                  children: [
+                    // Notifications
+                    ProfileMenuTile(
+                      title: S.of(context).notifications,
+                      subtitle: _notificationsEnabled ? S.of(context).enabled : S.of(context).disabled,
+                      icon: SvgIcon(
+                        asset: AppAssets.notification,
+                        color: AppColors.warning,
+                        width: 24.w,
+                        height: 24.h,
+                      ),
+                      trailing: Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: CupertinoSwitch(
+                          value: _notificationsEnabled,
+                          activeColor: AppColors.accent,
+                          onChanged: (value) {
+                            setState(() {
+                              _notificationsEnabled = value;
+                            });
+                            AppSnackBar.show(
+                              context,
+                              _notificationsEnabled ? S.of(context).notificationsEnabledSuccess : S.of(context).notificationsDisabledSuccess,
+                              type: AppSnackBarType.success,
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+
+                    // Language
+                    ProfileMenuTile(
+                      title: S.of(context).language,
+                      subtitle: S.of(context).arabic,
+                      icon: SvgIcon(
+                        asset: AppAssets.translate,
+                        color: AppColors.warning,
+                        width: 24.w,
+                        height: 24.h,
+                      ),
+                      onTap: () {
+                        Navigator.pushNamed(context, AppRoutes.languageSelection);
+                      },
+                    ),
+                    SizedBox(height: 12.h),
+ 
+                    // Privacy & Security
+                    ProfileMenuTile(
+                      title: S.of(context).privacyAndSecurity,
+                      subtitle: "إدارة كلمة المرور",
+                      icon: SvgIcon(
+                        asset: AppAssets.lock,
+                        color: AppColors.warning,
+                        width: 24.w,
+                        height: 24.h,
+                      ),
+                      onTap: () {
+                        Navigator.pushNamed(context, AppRoutes.privacyAndSecurity);
+                      },
+                    ),
+                  ],
+                ),
+
+                SizedBox(height: 20.h),
+
+                // 3. Services Section ("الخدمات")
+                Text(
+                  "الخدمات",
+                  style: AppTextStyles.medium14(context).copyWith(
+                    color: AppColors.slateBlack,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Column(
+                  children: [
+                    // Field training opportunities
+                    ProfileMenuTile(
+                      title: S.of(context).fieldTrainingOpportunities,
+                      subtitle: S.of(context).toExplore,
+                      icon: SvgIcon(
+                        asset: AppAssets.work,
+                        color: AppColors.warning,
+                        width: 24.w,
+                        height: 24.h,
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+
+                    // Sparko moments
+                    ProfileMenuTile(
+                      title: S.of(context).sparkoMoments,
+                      subtitle: S.of(context).communityAndPhotos,
+                      icon: SvgIcon(
+                        asset: AppAssets.global,
+                        color: AppColors.warning,
+                        width: 24.w,
+                        height: 24.h,
+                      ),
+                    ),
+                  ],
+                ),
+
+                SizedBox(height: 20.h),
+
+                // 4. About Section ("عن Sparko")
+                Text(
+                  S.of(context).aboutSparko,
+                  style: AppTextStyles.medium14(context).copyWith(
+                    color: AppColors.slateBlack,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Column(
+                  children: [
+                    // Support
+                    ProfileMenuTile(
+                      title: S.of(context).support,
+                      subtitle: S.of(context).contactUs,
+                      icon: SvgIcon(
+                        asset: AppAssets.support,
+                        color: AppColors.warning,
+                        width: 24.w,
+                        height: 24.h,
+                      ),
+                      onTap: () {
+                        Navigator.pushNamed(context, AppRoutes.support);
+                      },
+                    ),
+                    SizedBox(height: 14.h),
+ 
+                    // Reusable Logout button card styled precisely as Figma (#F0F2F4 grey bg)
+                    GestureDetector(
+                      onTap: _showLogoutDialog,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                        decoration: BoxDecoration(
+                          color: AppColors.gray2, // Figma background color #F0F2F4
+                          borderRadius: BorderRadius.circular(24.r),
+                          border: Border.all(
+                            color: const Color(0xFFF1F5F9), // Stroke color
+                            width: 1.w,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            // Logout icon Container (on the far-right under RTL)
+                            Container(
+                              padding: EdgeInsets.all(12.w),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(14.r),
+                              ),
+                              child: SvgIcon(
+                                asset: AppAssets.logout,
+                                color: AppColors.slateGrey,
+                                width: 24.w,
+                                height: 24.h,
+                              ),
+                            ),
+                            SizedBox(width: 12.w),
+ 
+                            // Text Label
+                            Expanded(
+                              child: Text(
+                                S.of(context).logout,
+                                style: AppTextStyles.semiBold16(context).copyWith(
+                                  color: AppColors.slateGrey,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16.sp,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
