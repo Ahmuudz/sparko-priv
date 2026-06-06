@@ -30,7 +30,7 @@ class SparkoApp extends StatelessWidget {
         ],
         supportedLocales: S.delegate.supportedLocales,
         locale: const Locale('ar'), // Set default locale to Arabic
-        initialRoute: AppRoutes.dashboard,
+        initialRoute: AppRoutes.initial,
         onGenerateRoute: AppRoutes.onGenerateRoute,
       ),
     );
