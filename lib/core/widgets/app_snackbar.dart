@@ -58,25 +58,21 @@ final class AppSnackBar {
             ],
           ),
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Icon(style.icon, color: style.iconColor, size: 24.sp),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: Text(
-                    message,
-                    textAlign: TextAlign.right,
-                    style: AppTextStyles.medium14(context).copyWith(
-                      color: AppColors.darkBlack,
-                      height: 1.4,
-                    ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Icon(style.icon, color: style.iconColor, size: 24.sp),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Text(
+                  message,
+                  style: AppTextStyles.medium14(context).copyWith(
+                    color: AppColors.darkBlack,
+                    height: 1.4,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

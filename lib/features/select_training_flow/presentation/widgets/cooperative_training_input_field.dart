@@ -27,12 +27,17 @@ class CooperativeTrainingInputField extends StatelessWidget {
     final bool hasValue = value != null && value!.trim().isNotEmpty;
     final bool hasError = errorText != null && errorText!.trim().isNotEmpty;
 
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final IconData effectiveIcon = icon == Icons.keyboard_arrow_left_rounded
+        ? (isRtl ? Icons.keyboard_arrow_left_rounded : Icons.keyboard_arrow_right_rounded)
+        : icon;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           label,
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
           style: AppTextStyles.semiBold13(
             context,
           ).copyWith(color: AppColors.darkBlack),
@@ -53,19 +58,18 @@ class CooperativeTrainingInputField extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Row(
-                textDirection: TextDirection.rtl,
                 children: [
                   Expanded(
                     child: Text(
                       hasValue ? value! : hint,
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       style: AppTextStyles.medium14(context).copyWith(
                         color: hasValue ? AppColors.darkBlack : AppColors.gray4,
                       ),
                     ),
                   ),
                   SizedBox(width: AppSpacing.md.sp),
-                  Icon(icon, color: AppColors.gray4, size: 20.sp),
+                  Icon(effectiveIcon, color: AppColors.gray4, size: 20.sp),
                 ],
               ),
             ),
@@ -75,7 +79,7 @@ class CooperativeTrainingInputField extends StatelessWidget {
           SizedBox(height: AppSpacing.xs.sp),
           Text(
             errorText!,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: AppTextStyles.regular12(
               context,
             ).copyWith(color: AppColors.error),

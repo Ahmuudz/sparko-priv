@@ -90,142 +90,139 @@ class _LoginScreenState extends State<LoginScreen> {
           }
         },
         builder: (context, state) {
-          return Directionality(
-            textDirection: TextDirection.rtl,
-            child: Scaffold(
-              backgroundColor: AppColors.white,
-              body: SafeArea(
-                child: Padding(
-                  padding: AppSpacing.pageHorizontal,
-                  child: Column(
-                    children: [
-                      const SizedBox(height: AppSpacing.md),
-                      CustomAppBar(
-                        showLogo: false,
-                        showBackButton: widget.isNavigateWithEntryPage,
-                      ),
-                      SizedBox(height: 64.sp),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          child: Padding(
-                            padding: EdgeInsets.only(top: 80.sp),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SectionHeaderWidget(
-                                  title: "اهلاً بعودتك إلى منظومة ",
-                                  subtitle:
-                                      "يرجى إدخال بيانات الدخول للوصول إلى حسابك المهني",
-                                  showLogo: false,
-                                ),
+          return Scaffold(
+            backgroundColor: AppColors.white,
+            body: SafeArea(
+              child: Padding(
+                padding: AppSpacing.pageHorizontal,
+                child: Column(
+                  children: [
+                    const SizedBox(height: AppSpacing.md),
+                    CustomAppBar(
+                      showLogo: false,
+                      showBackButton: widget.isNavigateWithEntryPage,
+                    ),
+                    SizedBox(height: 64.sp),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.only(top: 80.sp),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SectionHeaderWidget(
+                                title: "اهلاً بعودتك إلى منظومة ",
+                                subtitle:
+                                    "يرجى إدخال بيانات الدخول للوصول إلى حسابك المهني",
+                                showLogo: false,
+                              ),
 
-                                const SizedBox(height: AppSpacing.xxl),
-                                CustomTextFormField(
-                                  controller: _identifierController,
-                                  label: 'رقم الهوية الوطنية / الإقامة',
-                                  hint: 'رقم الهوية الوطنية / الإقامة',
+                              const SizedBox(height: AppSpacing.xxl),
+                              CustomTextFormField(
+                                controller: _identifierController,
+                                label: 'رقم الهوية الوطنية / الإقامة',
+                                hint: 'رقم الهوية الوطنية / الإقامة',
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              CustomTextFormField(
+                                controller: _passwordController,
+                                label: 'كلمة المرور',
+                                hint: 'كلمة المرور',
+                                obscureText: _obscurePassword,
+                                errorText: _loginError,
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
+                                    color: AppColors.gray4,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _obscurePassword = !_obscurePassword;
+                                    });
+                                  },
                                 ),
-                                const SizedBox(height: AppSpacing.md),
-                                CustomTextFormField(
-                                  controller: _passwordController,
-                                  label: 'كلمة المرور',
-                                  hint: 'كلمة المرور',
-                                  obscureText: _obscurePassword,
-                                  errorText: _loginError,
-                                  suffixIcon: IconButton(
-                                    icon: Icon(
-                                      _obscurePassword
-                                          ? Icons.visibility_off_outlined
-                                          : Icons.visibility_outlined,
-                                      color: AppColors.gray4,
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        _obscurePassword = !_obscurePassword;
-                                      });
-                                    },
+                              ),
+                              SizedBox(height: 45.sp),
+                              Align(
+                                alignment: AlignmentDirectional.topStart,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      AppRoutes.forgotPassword,
+                                    );
+                                  },
+                                  child: Text(
+                                    'هل نسيت كلمة المرور؟',
+                                    style: AppTextStyles.semiBold13(
+                                      context,
+                                    ).copyWith(color: AppColors.primary),
                                   ),
                                 ),
-                                SizedBox(height: 45.sp),
-                                Align(
-                                  alignment: Alignment.topRight,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      Navigator.pushNamed(
-                                        context,
-                                        AppRoutes.forgotPassword,
-                                      );
-                                    },
-                                    child: Text(
-                                      'هل نسيت كلمة المرور؟',
-                                      style: AppTextStyles.semiBold13(
-                                        context,
-                                      ).copyWith(color: AppColors.primary),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: AppSpacing.lg),
-                              ],
-                            ),
+                              ),
+                              const SizedBox(height: AppSpacing.lg),
+                            ],
                           ),
                         ),
                       ),
-                      Column(
-                        children: [
-                          CustomButton(
-                            onPressed:
-                                _isFormValid &&
-                                    state.status != AuthStatus.loading
-                                ? () {
-                                    _authCubit.login(
-                                      nationalId: _identifierController.text
-                                          .trim(),
-                                      password: _passwordController.text,
-                                    );
-                                  }
-                                : () {},
-                            text: state.status == AuthStatus.loading
-                                ? AppStrings.loading
-                                : 'تسجيل دخول',
-                            backgroundColor: _isFormValid
-                                ? AppColors.primary
-                                : AppColors.gray2,
-                            textColor: _isFormValid
-                                ? AppColors.white
-                                : AppColors.gray4,
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const SizedBox(width: AppSpacing.xs),
-                              Text(
-                                'ليس لديك حساب؟  ',
+                    ),
+                    Column(
+                      children: [
+                        CustomButton(
+                          onPressed:
+                              _isFormValid &&
+                                  state.status != AuthStatus.loading
+                              ? () {
+                                  _authCubit.login(
+                                    nationalId: _identifierController.text
+                                        .trim(),
+                                    password: _passwordController.text,
+                                  );
+                                }
+                              : () {},
+                          text: state.status == AuthStatus.loading
+                              ? AppStrings.loading
+                              : 'تسجيل دخول',
+                          backgroundColor: _isFormValid
+                              ? AppColors.primary
+                              : AppColors.gray2,
+                          textColor: _isFormValid
+                              ? AppColors.white
+                              : AppColors.gray4,
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const SizedBox(width: AppSpacing.xs),
+                            Text(
+                              'ليس لديك حساب؟  ',
+                              style: AppTextStyles.semiBold13(
+                                context,
+                              ).copyWith(color: AppColors.darkBlack),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.register,
+                                );
+                              },
+                              child: Text(
+                                ' أنشئ حسابك الآن',
                                 style: AppTextStyles.semiBold13(
                                   context,
-                                ).copyWith(color: AppColors.darkBlack),
+                                ).copyWith(color: AppColors.primary),
                               ),
-                              GestureDetector(
-                                onTap: () {
-                                  Navigator.pushNamed(
-                                    context,
-                                    AppRoutes.register,
-                                  );
-                                },
-                                child: Text(
-                                  ' أنشئ حسابك الآن',
-                                  style: AppTextStyles.semiBold13(
-                                    context,
-                                  ).copyWith(color: AppColors.primary),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.xxl),
-                        ],
-                      ),
-                    ],
-                  ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xxl),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),

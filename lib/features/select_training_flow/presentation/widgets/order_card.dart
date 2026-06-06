@@ -48,7 +48,6 @@ class OrderCard extends StatelessWidget {
           ),
         ),
         child: Row(
-          textDirection: TextDirection.rtl,
           crossAxisAlignment:
               CrossAxisAlignment.start, // avatar top-aligns with the column
           children: [
@@ -85,7 +84,7 @@ class OrderCard extends StatelessWidget {
                 children: [
                   if (statusLabel != null) ...[
                     Align(
-                      alignment: Alignment.topLeft,
+                      alignment: AlignmentDirectional.topEnd,
                       child: CustomTextChip(
                         label: statusLabel!,
                         backgroundColor: (statusColor ?? AppColors.gray1)
@@ -97,12 +96,12 @@ class OrderCard extends StatelessWidget {
                   ],
                   Text(
                     title,
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                     style: AppTextStyles.semiBold14(context),
                   ),
                   Text(
                     subtitle,
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                     style: AppTextStyles.regular12(
                       context,
                     ).copyWith(color: AppColors.gray4),
@@ -111,7 +110,7 @@ class OrderCard extends StatelessWidget {
                     SizedBox(height: 8.h),
                     Text(
                       selectedMessage ?? 'تم تحديد هذا الطلب.',
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       style: AppTextStyles.semiBold12(context).copyWith(
                         color:
                             selectedMessageColor ??

@@ -24,112 +24,109 @@ class _PrivacyAndSecurityScreenState extends State<PrivacyAndSecurityScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.gray1,
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: SafeArea(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Reusable Custom App Bar (renders centered title and RTL-aligned back button)
-                CustomAppBar(
-                  showBackButton: true,
-                  rightArrow: false, // Sits back button on right side under RTL
-                  showLogo: false,
-                  title: S.of(context).privacyAndSecurity,
-                  centerTitle: true,
-                  onBack: () => Navigator.of(context).pop(),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Reusable Custom App Bar (renders centered title and RTL-aligned back button)
+              CustomAppBar(
+                showBackButton: true,
+                rightArrow: false, // Sits back button on right side under RTL
+                showLogo: false,
+                title: S.of(context).privacyAndSecurity,
+                centerTitle: true,
+                onBack: () => Navigator.of(context).pop(),
+              ),
+
+              SizedBox(height: 32.h),
+
+              // 1. Privacy Preferences Section
+              Text(
+                S.of(context).privacyPreferences,
+                style: AppTextStyles.medium14(context).copyWith(
+                  color: AppColors.slateBlack,
+                  fontWeight: FontWeight.bold,
                 ),
+              ),
+              SizedBox(height: 12.h),
 
-                SizedBox(height: 32.h),
+              // Hide Identity Switch Card
+              CustomSwitchTile(
+                title: S.of(context).hideIdentity,
+                subtitle: S.of(context).hideIdentitySubtitle,
+                value: _hideIdentity,
+                onChanged: (value) {
+                  setState(() {
+                    _hideIdentity = value;
+                  });
+                  AppSnackBar.show(
+                    context,
+                    _hideIdentity ? S.of(context).hideIdentityEnabled : S.of(context).hideIdentityDisabled,
+                    type: AppSnackBarType.success,
+                  );
+                },
+              ),
 
-                // 1. Privacy Preferences Section
-                Text(
-                  S.of(context).privacyPreferences,
-                  style: AppTextStyles.medium14(context).copyWith(
-                    color: AppColors.slateBlack,
-                    fontWeight: FontWeight.bold,
-                  ),
+              SizedBox(height: 14.h),
+
+              // Allow Photos Switch Card
+              CustomSwitchTile(
+                title: S.of(context).allowPhotos,
+                subtitle: S.of(context).allowPhotosSubtitle,
+                value: _allowPhotos,
+                onChanged: (value) {
+                  setState(() {
+                    _allowPhotos = value;
+                  });
+                  AppSnackBar.show(
+                    context,
+                    _allowPhotos ? S.of(context).allowPhotosEnabled : S.of(context).allowPhotosDisabled,
+                    type: AppSnackBarType.success,
+                  );
+                },
+              ),
+
+              SizedBox(height: 28.h),
+
+              // 2. Manage Permissions Section
+              Text(
+                S.of(context).managePermissions,
+                style: AppTextStyles.medium14(context).copyWith(
+                  color: AppColors.slateBlack,
+                  fontWeight: FontWeight.bold,
                 ),
-                SizedBox(height: 12.h),
+              ),
+              SizedBox(height: 12.h),
 
-                // Hide Identity Switch Card
-                CustomSwitchTile(
-                  title: S.of(context).hideIdentity,
-                  subtitle: S.of(context).hideIdentitySubtitle,
-                  value: _hideIdentity,
-                  onChanged: (value) {
-                    setState(() {
-                      _hideIdentity = value;
-                    });
-                    AppSnackBar.show(
-                      context,
-                      _hideIdentity ? S.of(context).hideIdentityEnabled : S.of(context).hideIdentityDisabled,
-                      type: AppSnackBarType.success,
-                    );
-                  },
-                ),
+              // Camera Permission Card
+              PermissionTile(
+                title: S.of(context).camera,
+                subtitle: S.of(context).cameraSubtitle,
+                iconAsset: AppAssets.camera,
+              ),
 
-                SizedBox(height: 14.h),
+              SizedBox(height: 14.h),
 
-                // Allow Photos Switch Card
-                CustomSwitchTile(
-                  title: S.of(context).allowPhotos,
-                  subtitle: S.of(context).allowPhotosSubtitle,
-                  value: _allowPhotos,
-                  onChanged: (value) {
-                    setState(() {
-                      _allowPhotos = value;
-                    });
-                    AppSnackBar.show(
-                      context,
-                      _allowPhotos ? S.of(context).allowPhotosEnabled : S.of(context).allowPhotosDisabled,
-                      type: AppSnackBarType.success,
-                    );
-                  },
-                ),
+              // Photos & Gallery Permission Card
+              PermissionTile(
+                title: S.of(context).photos,
+                subtitle: S.of(context).photosSubtitle,
+                iconAsset: AppAssets.gallery,
+              ),
 
-                SizedBox(height: 28.h),
+              SizedBox(height: 14.h),
 
-                // 2. Manage Permissions Section
-                Text(
-                  S.of(context).managePermissions,
-                  style: AppTextStyles.medium14(context).copyWith(
-                    color: AppColors.slateBlack,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 12.h),
-
-                // Camera Permission Card
-                PermissionTile(
-                  title: S.of(context).camera,
-                  subtitle: S.of(context).cameraSubtitle,
-                  iconAsset: AppAssets.camera,
-                ),
-
-                SizedBox(height: 14.h),
-
-                // Photos & Gallery Permission Card
-                PermissionTile(
-                  title: S.of(context).photos,
-                  subtitle: S.of(context).photosSubtitle,
-                  iconAsset: AppAssets.gallery,
-                ),
-
-                SizedBox(height: 14.h),
-
-                // Notifications Permission Card
-                const PermissionTile(
-                  title: "الإشهارات",
-                  subtitle: "تلقّي تنبيهات Sparko",
-                  iconAsset: AppAssets.notification,
-                ),
-                SizedBox(height: 20.h),
-              ],
-            ),
+              // Notifications Permission Card
+              const PermissionTile(
+                title: "الإشهارات",
+                subtitle: "تلقّي تنبيهات Sparko",
+                iconAsset: AppAssets.notification,
+              ),
+              SizedBox(height: 20.h),
+            ],
           ),
         ),
       ),

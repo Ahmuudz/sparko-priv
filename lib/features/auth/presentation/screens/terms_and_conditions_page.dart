@@ -9,6 +9,7 @@ import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/features/auth/presentation/widgets/terms_screen_widgets.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class TermsAndConditionsPage extends StatefulWidget {
   const TermsAndConditionsPage({super.key});
@@ -36,105 +37,99 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
               ),
               SizedBox(height: 24.sp),
               Expanded(
-                child: Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: SingleChildScrollView(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.sp,
+                      vertical: 8.sp,
+                    ),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 4.sp,
-                        vertical: 8.sp,
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.sp),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
+                      padding: EdgeInsets.symmetric(horizontal: 16.sp),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                TermsAndConditionsTexts.getHeaderTitle(context),
+                                style: AppTextStyles.semiBold20(context)
+                                    .copyWith(
+                                      color: AppColors.darkBlack,
+                                      height: 1.5,
+                                    ),
+                                textAlign: TextAlign.start,
+                              ),
+                              SizedBox(width: 8.sp),
+                              SvgIcon(
+                                asset: AppAssets.logo,
+                                width: 85.9.sp,
+                                height: 40.sp,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 24.sp),
+                          Container(
+                            padding: EdgeInsets.all(8.sp),
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              border: Border.all(color: AppColors.gray2),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: TermsAndConditionsTexts.getPolicyItems(context)
+                                  .asMap()
+                                  .entries
+                                  .map((entry) {
+                                    return TermsAndConditionsPolicyItem(
+                                      number: '${entry.key + 1}',
+                                      title: entry.value['title']!,
+                                      description:
+                                          entry.value['description']!,
+                                    );
+                                  })
+                                  .toList(),
+                            ),
+                          ),
+                          SizedBox(height: 24.sp),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16.sp,
+                            ),
+                            child: Row(
                               children: [
-                                Text(
-                                  TermsAndConditionsTexts.headerTitle,
-                                  style: AppTextStyles.semiBold20(context)
-                                      .copyWith(
-                                        color: AppColors.darkBlack,
-                                        height: 1.5,
+                                SizedBox(
+                                  width: 24.sp,
+                                  height: 24.sp,
+                                  child: Checkbox(
+                                    value: _isAgreed,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _isAgreed = value ?? false;
+                                      });
+                                    },
+                                    activeColor: AppColors.primary,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        6,
                                       ),
-                                  textAlign: TextAlign.right,
+                                    ),
+                                  ),
                                 ),
-                                SizedBox(width: 8.sp),
-                                SvgIcon(
-                                  asset: AppAssets.logo,
-                                  width: 85.9.sp,
-                                  height: 40.sp,
+                                SizedBox(width: 12.sp),
+                                Expanded(
+                                  child: Text(
+                                    S.of(context).termsAgreedCheckboxLabel,
+                                    style: AppTextStyles.medium12(
+                                      context,
+                                    ).copyWith(color: AppColors.darkBlack),
+                                  ),
                                 ),
                               ],
                             ),
-                            SizedBox(height: 24.sp),
-                            Container(
-                              padding: EdgeInsets.all(8.sp),
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                border: Border.all(color: AppColors.gray2),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: TermsAndConditionsTexts.policyItems
-                                    .asMap()
-                                    .entries
-                                    .map((entry) {
-                                      return TermsAndConditionsPolicyItem(
-                                        number: '${entry.key + 1}',
-                                        title: entry.value['title']!,
-                                        description:
-                                            entry.value['description']!,
-                                      );
-                                    })
-                                    .toList(),
-                              ),
-                            ),
-                            SizedBox(height: 24.sp),
-                            Directionality(
-                              textDirection: TextDirection.rtl,
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 16.sp,
-                                ),
-                                child: Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 24.sp,
-                                      height: 24.sp,
-                                      child: Checkbox(
-                                        value: _isAgreed,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            _isAgreed = value ?? false;
-                                          });
-                                        },
-                                        activeColor: AppColors.primary,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            6,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(width: 12.sp),
-                                    Expanded(
-                                      child: Text(
-                                        'أقر بأني قرأت وأوافق على اتفاقية استخدام منظومة Sparko',
-                                        style: AppTextStyles.medium12(
-                                          context,
-                                        ).copyWith(color: AppColors.darkBlack),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -158,7 +153,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            'يرجى الموافقة على الشروط أولاً',
+                            S.of(context).termsToastMessage,
                             style: AppTextStyles.medium14(
                               context,
                             ).copyWith(color: AppColors.white),
@@ -168,7 +163,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
                       );
                     }
                   },
-                  text: 'التالي',
+                  text: S.of(context).next,
                   textStyle: AppTextStyles.semiBold16(context).copyWith(
                     color: _isAgreed ? AppColors.white : AppColors.gray4,
                   ),

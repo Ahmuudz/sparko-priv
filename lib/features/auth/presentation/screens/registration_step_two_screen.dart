@@ -81,9 +81,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
+    return Scaffold(
         backgroundColor: AppColors.white,
         body: SafeArea(
           child: SingleChildScrollView(
@@ -166,8 +164,7 @@ class _RegistrationStepTwoScreenState extends State<RegistrationStepTwoScreen> {
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 
   Widget _buildLocationFields() {

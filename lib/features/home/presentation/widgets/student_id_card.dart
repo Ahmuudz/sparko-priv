@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class StudentIdCard extends StatelessWidget {
   const StudentIdCard({
@@ -90,7 +91,7 @@ class StudentIdCard extends StatelessWidget {
                 // Left: "طالب" (Student label, last child, goes to left in RTL)
                 if (hasActiveTraining)
                   Text(
-                    "طالب",
+                    S.of(context).studentLabel,
                     style: AppTextStyles.medium12(context).copyWith(
                       color: AppColors.white,
                       fontSize: 12.sp,
@@ -102,7 +103,7 @@ class StudentIdCard extends StatelessWidget {
             if (!hasActiveTraining) ...[
               SizedBox(height: 28.h),
               Text(
-                "لا توجد بطاقة حالياً",
+                S.of(context).noCardText,
                 style: AppTextStyles.semiBold24(context).copyWith(
                   color: AppColors.white,
                   fontSize: 24.sp,
@@ -112,7 +113,7 @@ class StudentIdCard extends StatelessWidget {
               ),
               SizedBox(height: 6.h),
               Text(
-                "يتم إصدار البطاقة بعد الانضمام لبرنامج تدريب",
+                S.of(context).cardIssuedAfterJoining,
                 style: AppTextStyles.regular14(context).copyWith(
                   color: AppColors.white.withOpacity(0.8),
                   fontSize: 14.sp,
@@ -212,7 +213,7 @@ class StudentIdCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end, // mainAxisAlignment.end aligns to far-left in RTL mode
                 children: [
                   Text(
-                    "عرض البطاقة",
+                    S.of(context).showCardButtonText,
                     style: AppTextStyles.regular12(context).copyWith(
                       color: AppColors.white,
                       fontSize: 12.sp,
@@ -220,7 +221,9 @@ class StudentIdCard extends StatelessWidget {
                   ),
                   SizedBox(width: 4.w),
                   Icon(
-                    Icons.chevron_left_rounded, // chevron left is correct for RTL forward chevron pointing left (which represents > conceptually in Arabic flow)
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
                     color: AppColors.white,
                     size: 16.sp,
                   ),

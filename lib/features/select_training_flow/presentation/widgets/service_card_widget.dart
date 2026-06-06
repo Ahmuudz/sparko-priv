@@ -27,7 +27,6 @@ class ServiceCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Row(
-        textDirection: TextDirection.rtl,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
@@ -45,7 +44,6 @@ class ServiceCardWidget extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              textDirection: TextDirection.rtl,
               children: [
                 Text(
                   title,
@@ -53,7 +51,6 @@ class ServiceCardWidget extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     color: AppColors.darkBlack,
                   ),
-                  textDirection: TextDirection.rtl,
                 ),
                 SizedBox(height: 6.sp),
                 Text(
@@ -61,7 +58,6 @@ class ServiceCardWidget extends StatelessWidget {
                   style: AppTextStyles.medium12(
                     context,
                   ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
-                  textDirection: TextDirection.rtl,
                 ),
               ],
             ),

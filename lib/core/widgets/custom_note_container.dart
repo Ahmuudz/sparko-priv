@@ -20,7 +20,6 @@ class CustomNoteContainer extends StatelessWidget {
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
-        textDirection: TextDirection.rtl,
         children: [
           Container(
             padding: EdgeInsets.all(8.r),
@@ -38,7 +37,6 @@ class CustomNoteContainer extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              textAlign: TextAlign.right,
               style: AppTextStyles.semiBold12(
                 context,
               ).copyWith(color: AppColors.warning, height: 1.5),

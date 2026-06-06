@@ -23,7 +23,7 @@ class IntroScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 8.sp),
           child: SingleChildScrollView(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 const CustomAppBar(
@@ -40,12 +40,12 @@ class IntroScreen extends StatelessWidget {
                     color: AppColors.darkBlack,
                     fontWeight: FontWeight.bold,
                   ),
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                 ),
                 SizedBox(height: 16.sp),
                 Text(
                   AppStrings.selectTrainingFlowSubtitle,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   style: AppTextStyles.regular14(context).copyWith(
                     color: AppColors.darkBlack.withOpacity(0.5),
                     height: 1.6,
@@ -90,7 +90,6 @@ class IntroScreen extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     color: AppColors.darkBlack,
                   ),
-                  textDirection: TextDirection.rtl,
                 ),
                 SizedBox(height: 6.sp),
 

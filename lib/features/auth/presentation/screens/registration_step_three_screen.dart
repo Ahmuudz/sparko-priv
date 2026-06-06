@@ -158,9 +158,7 @@ class _RegistrationStepThreeScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: BlocProvider<AuthCubit>.value(
+    return BlocProvider<AuthCubit>.value(
         value: _authCubit,
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
@@ -275,7 +273,6 @@ class _RegistrationStepThreeScreenState
             );
           },
         ),
-      ),
     );
   }
 

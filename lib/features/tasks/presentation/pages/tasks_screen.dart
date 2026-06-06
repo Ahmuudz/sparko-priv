@@ -5,6 +5,7 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/constants/app_assets.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class TaskItem {
   const TaskItem({
@@ -25,46 +26,49 @@ class TaskItem {
 class TasksScreen extends StatelessWidget {
   const TasksScreen({super.key});
 
-  final List<TaskItem> _tasks = const [
-    TaskItem(
-      id: "1",
-      title: "مراجعة توثيق API الداخلي",
-      time: "10:00 ص",
-      category: "خفيفة",
-      isCompleted: true,
-    ),
-    TaskItem(
-      id: "2",
-      title: "تصميم واجهة Mock لطلب خدمة رقمية",
-      time: "11:00 ص",
-      category: "تطبيقية",
-      isCompleted: true,
-    ),
-    TaskItem(
-      id: "3",
-      title: "تحليل تدفق خدمة رقمية واقتراح تحسين",
-      time: "02:00 م",
-      category: "تفكيرية",
-      isCompleted: true,
-    ),
-    TaskItem(
-      id: "4",
-      title: "ربط واجهة Front-End بـ API تجريبي",
-      time: "04:00 م",
-      category: "تكاملية",
-      isCompleted: false,
-    ),
-    TaskItem(
-      id: "5",
-      title: "مراجعة سياسات أمن المعلومات والامتثال التقني.",
-      time: "05:00 م",
-      category: "معرفية",
-      isCompleted: false,
-    ),
-  ];
+  List<TaskItem> _getTasks(BuildContext context) {
+    return [
+      TaskItem(
+        id: "1",
+        title: S.of(context).task1Title,
+        time: S.of(context).task1Time,
+        category: S.of(context).task1Category,
+        isCompleted: true,
+      ),
+      TaskItem(
+        id: "2",
+        title: S.of(context).task2Title,
+        time: S.of(context).task2Time,
+        category: S.of(context).task2Category,
+        isCompleted: true,
+      ),
+      TaskItem(
+        id: "3",
+        title: S.of(context).task3Title,
+        time: S.of(context).task3Time,
+        category: S.of(context).task3Category,
+        isCompleted: true,
+      ),
+      TaskItem(
+        id: "4",
+        title: S.of(context).task4Title,
+        time: S.of(context).task4Time,
+        category: S.of(context).task4Category,
+        isCompleted: false,
+      ),
+      TaskItem(
+        id: "5",
+        title: S.of(context).task5Title,
+        time: S.of(context).task5Time,
+        category: S.of(context).task5Category,
+        isCompleted: false,
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
+    final tasks = _getTasks(context);
     return Scaffold(
       backgroundColor: AppColors.gray1,
       body: SafeArea(
@@ -77,7 +81,7 @@ class TasksScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Text(
-                "قائمة مهام اليوم",
+                S.of(context).tasksTitle,
                 style: AppTextStyles.semiBold24(context).copyWith(
                   color: const Color(0xFF0F172B),
                   fontWeight: FontWeight.bold,
@@ -97,10 +101,10 @@ class TasksScreen extends StatelessWidget {
                   bottom: 110.h, // Extra spacing to prevent floating nav bar overlay overlap
                 ),
                 physics: const BouncingScrollPhysics(),
-                itemCount: _tasks.length,
+                itemCount: tasks.length,
                 separatorBuilder: (context, index) => SizedBox(height: 12.h),
                 itemBuilder: (context, index) {
-                  final task = _tasks[index];
+                  final task = tasks[index];
                   return TaskItemTile(task: task);
                 },
               ),
@@ -262,7 +266,7 @@ class TaskItemTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(100.r),
         ),
         child: Text(
-          "مكتملة",
+          S.of(context).taskCompletedText,
           style: AppTextStyles.semiBold10(context).copyWith(
             color: const Color(0xFF059669), // Dark green text
             fontSize: 10.sp,
@@ -271,12 +275,16 @@ class TaskItemTile extends StatelessWidget {
         ),
       );
     } else {
-      // Chevron left pointing icon in grey
-      return SvgIcon(
-        asset: AppAssets.arrowLeft,
-        width: 20.w,
-        height: 20.h,
+      // SvgIcon pointing forward (left in RTL, right in LTR)
+      return Transform.scale(
+        scaleX: Directionality.of(context) == TextDirection.ltr ? -1 : 1,
+        child: SvgIcon(
+          asset: AppAssets.arrowLeft,
+          width: 20.w,
+          height: 20.h,
+        ),
       );
     }
   }
 }
+
