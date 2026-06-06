@@ -63,7 +63,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final response = await _apiClient.post(
       '$_prefix/login',
       data: <String, dynamic>{
-        'nationalId': nationalId,
+        'identifier': nationalId,
+        'loginType': 'User',
         'password': password,
         'acceptTermsAndConditions': acceptTermsAndConditions,
       },
@@ -82,7 +83,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<UserModel> register(TraineeRegistrationParams params) async {
     final response = await _apiClient.post(
-      '$_prefix/trainee-registration',
+      '/api/user/register',
       data: params.toJson(),
     );
     final wrap = ApiResponseModel.fromJsonMap(
@@ -119,7 +120,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String otp,
   }) async {
     final response = await _apiClient.post(
-      '$_prefix/verify-otp',
+      '/api/auth/otp/verify',
       data: <String, dynamic>{'identifier': nationalId, 'otp': otp},
     );
     final wrap = ApiResponseModel.fromJsonBool(

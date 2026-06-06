@@ -95,7 +95,10 @@ class ApiClient {
     if (path == '/api/auth/login') {
       final payload = data as Map<String, dynamic>? ?? <String, dynamic>{};
       final password = payload['password'] as String? ?? '';
-      final nationalId = payload['nationalId'] as String? ?? '';
+      final identifier =
+          payload['identifier'] as String? ??
+          payload['nationalId'] as String? ??
+          '';
 
       if (password != '12345678') {
         throw ServerException(AppStrings.errorInvalidLogin);
@@ -110,7 +113,7 @@ class ApiClient {
           'data': <String, dynamic>{
             'message': null,
             'isAuthenticated': true,
-            'userName': nationalId.isNotEmpty ? nationalId : '0570702600',
+            'userName': identifier.isNotEmpty ? identifier : '0570702600',
             'email': 'user22@example.com',
             'roles': <String>['Trainee'],
             'token': 'mock.access.jwt',
@@ -124,7 +127,9 @@ class ApiClient {
       );
     }
 
-    if (path == '/api/auth/trainee-registration') {
+    if (path == '/api/user/registration' ||
+        path == '/api/auth/trainee-registration' ||
+        path == '/api/user/register') {
       final payload = data as Map<String, dynamic>? ?? <String, dynamic>{};
       final email = payload['email'] as String? ?? '';
 
@@ -170,7 +175,7 @@ class ApiClient {
       );
     }
 
-    if (path == '/api/auth/verify-otp') {
+    if (path == '/api/auth/verify-otp' || path == '/api/auth/otp/verify') {
       final payload = data as Map<String, dynamic>? ?? <String, dynamic>{};
       final otp = payload['otp'] as String? ?? '';
       if (otp != '112233') {
@@ -271,9 +276,7 @@ class ApiClient {
       case DioExceptionType.connectionError:
         return NetworkException(AppStrings.errorNetworkUnavailable);
       default:
-        return AppException(
-          error.message ?? AppStrings.errorNetworkGeneric,
-        );
+        return AppException(error.message ?? AppStrings.errorNetworkGeneric);
     }
   }
 }
