@@ -8,6 +8,7 @@ import 'package:sparko/features/home/presentation/widgets/home_header.dart';
 import 'package:sparko/features/home/presentation/widgets/quick_actions_section.dart';
 import 'package:sparko/features/home/presentation/widgets/student_id_card.dart';
 import 'package:sparko/features/home/presentation/widgets/today_tasks_card.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({
@@ -30,7 +31,7 @@ class HomePage extends StatelessWidget {
             children: [
               // 1. Top Greeting Header
               HomeHeader(
-                name: "ماجد بقشان",
+                name: S.of(context).mockStudentName,
                 notificationCount: 1,
                 onNotificationPressed: () {
                   Navigator.of(context).pushNamed(AppRoutes.alerts);
@@ -41,7 +42,7 @@ class HomePage extends StatelessWidget {
 
               // 2. Today's Tasks Blue Card
               TodayTasksCard(
-                date: "الأحد، 19 مارس 2026",
+                date: S.of(context).mockDate,
                 hasActiveTraining: hasActiveTraining,
                 completionPercentage: 85,
                 totalTasks: 5,
@@ -50,7 +51,7 @@ class HomePage extends StatelessWidget {
                 onStartPressed: () {
                   AppSnackBar.show(
                     context,
-                    "جاري تشغيل وإعداد مهام اليوم الخاصة بك...",
+                    S.of(context).homeStartTasksMessage,
                     type: AppSnackBarType.success,
                   );
                 },
@@ -61,15 +62,15 @@ class HomePage extends StatelessWidget {
               // 3. Green Student ID Card
               StudentIdCard(
                 hasActiveTraining: hasActiveTraining,
-                studentName: "ماجد بقشان",
+                studentName: S.of(context).mockStudentName,
                 studentId: "SPK-U-2026-01",
-                university: "جامعة الملك سعود",
-                specialty: "شركة الاتصالات السعودية . هندسة برمجيات",
-                statusText: "نشط",
+                university: S.of(context).mockUniversity,
+                specialty: S.of(context).mockSpecialty,
+                statusText: S.of(context).activeStatusText,
                 onCardPressed: () {
                   AppSnackBar.show(
                     context,
-                    "عرض البطاقة التعريفية والرمز الرقمي الخاص بك",
+                    S.of(context).showCardMessage,
                     type: AppSnackBarType.success,
                   );
                 },
@@ -82,21 +83,21 @@ class HomePage extends StatelessWidget {
                 onTrainingPressed: () {
                   AppSnackBar.show(
                     context,
-                    "جاري فتح قسم فرص التدريب الميداني المتاحة...",
+                    S.of(context).quickActionOpportunitiesMessage,
                     type: AppSnackBarType.success,
                   );
                 },
                 onCommunityPressed: () {
                   AppSnackBar.show(
                     context,
-                    "جاري الانتقال إلى ساحات النقاش والمجتمع...",
+                    S.of(context).quickActionCommunityMessage,
                     type: AppSnackBarType.success,
                   );
                 },
                 onExcusesPressed: () {
                   AppSnackBar.show(
                     context,
-                    "جاري فتح صفحة تقديم ومراجعة طلبات الاعتذار...",
+                    S.of(context).quickActionExcusesMessage,
                     type: AppSnackBarType.success,
                   );
                 },
@@ -111,3 +112,4 @@ class HomePage extends StatelessWidget {
     );
   }
 }
+

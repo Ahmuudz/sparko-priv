@@ -6,6 +6,7 @@ import 'package:sparko/features/dashboard/presentation/widgets/custom_floating_n
 import 'package:sparko/features/home/presentation/pages/home_screen.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/profile_screen.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -17,46 +18,43 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _pages = [
-    const HomePage(),
-    const TasksScreen(),
-    const _PlaceholderScreen(title: "طلباتي"),
-    const ProfileScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final List<Widget> pages = [
+      const HomePage(),
+      const TasksScreen(),
+      _PlaceholderScreen(title: S.of(context).navRequests),
+      const ProfileScreen(),
+    ];
+
     return Scaffold(
       backgroundColor: AppColors.gray1,
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Stack(
-          children: [
-            // Current page view
-            Positioned.fill(
-              child: IndexedStack(
-                index: _selectedIndex,
-                children: _pages,
+      body: Stack(
+        children: [
+          // Current page view
+          Positioned.fill(
+            child: IndexedStack(
+              index: _selectedIndex,
+              children: pages,
+            ),
+          ),
+          
+          // Floating bottom navigation bar
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: 26.h),
+              child: CustomFloatingNavBar(
+                selectedIndex: _selectedIndex,
+                onTabSelected: (index) {
+                  setState(() {
+                    _selectedIndex = index;
+                  });
+                },
               ),
             ),
-            
-            // Floating bottom navigation bar
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: EdgeInsets.only(bottom: 26.h),
-                child: CustomFloatingNavBar(
-                  selectedIndex: _selectedIndex,
-                  onTabSelected: (index) {
-                    setState(() {
-                      _selectedIndex = index;
-                    });
-                  },
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -88,7 +86,7 @@ class _PlaceholderScreen extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              "قريباً في التحديث القادم",
+              S.of(context).navComingSoon,
               style: AppTextStyles.regular14(context).copyWith(
                 color: AppColors.gray4,
               ),

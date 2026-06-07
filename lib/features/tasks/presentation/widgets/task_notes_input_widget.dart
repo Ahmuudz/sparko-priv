@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/generated/l10n.dart';
 
 /// Reusable Task notes input field with a dynamic character count tracker (0/120).
 class TaskNotesInputWidget extends StatelessWidget {
@@ -20,7 +21,7 @@ class TaskNotesInputWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          "ملاحظات (اختياري)",
+          S.of(context).notesOptional,
           style: AppTextStyles.semiBold16(
             context,
           ).copyWith(color: AppColors.slateBlack, fontWeight: FontWeight.bold),
@@ -40,13 +41,11 @@ class TaskNotesInputWidget extends StatelessWidget {
                 controller: controller,
                 maxLines: 4,
                 maxLength: 120,
-                textDirection: TextDirection.rtl,
                 style: AppTextStyles.medium14(
                   context,
                 ).copyWith(color: AppColors.slateBlack),
                 decoration: InputDecoration(
-                  hintText: "أضف أي ملاحظات للمشرف هنا.....",
-                  hintTextDirection: TextDirection.rtl,
+                  hintText: S.of(context).notesHint,
                   hintStyle: AppTextStyles.regular14(
                     context,
                   ).copyWith(color: AppColors.gray4),
@@ -58,9 +57,9 @@ class TaskNotesInputWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 8.h),
-              // Custom character counter aligned to the bottom-left (end of Row in RTL)
+              // Custom character counter aligned to the bottom-end (left in RTL, right in LTR)
               Align(
-                alignment: Alignment.bottomLeft,
+                alignment: AlignmentDirectional.bottomEnd,
                 child: Text(
                   "$charCount/120",
                   style: AppTextStyles.regular12(

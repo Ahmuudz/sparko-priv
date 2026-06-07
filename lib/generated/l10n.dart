@@ -18,8 +18,10 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(_current != null,
-        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
     return _current!;
   }
 
@@ -41,8 +43,10 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(instance != null,
-        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
     return instance!;
   }
 
@@ -52,22 +56,12 @@ class S {
 
   /// `مرحباً`
   String get hello {
-    return Intl.message(
-      'مرحباً',
-      name: 'hello',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مرحباً', name: 'hello', desc: '', args: []);
   }
 
   /// `تسجيل الخروج`
   String get logout {
-    return Intl.message(
-      'تسجيل الخروج',
-      name: 'logout',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تسجيل الخروج', name: 'logout', desc: '', args: []);
   }
 
   /// `هل أنت متأكد من تسجيل الخروج؟`
@@ -82,42 +76,22 @@ class S {
 
   /// `نعم، سجل خروج`
   String get yes {
-    return Intl.message(
-      'نعم، سجل خروج',
-      name: 'yes',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نعم، سجل خروج', name: 'yes', desc: '', args: []);
   }
 
   /// `لا، شكرا`
   String get no {
-    return Intl.message(
-      'لا، شكرا',
-      name: 'no',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('لا، شكرا', name: 'no', desc: '', args: []);
   }
 
   /// `الإشعارات`
   String get notifications {
-    return Intl.message(
-      'الإشعارات',
-      name: 'notifications',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الإشعارات', name: 'notifications', desc: '', args: []);
   }
 
   /// `اللغة`
   String get language {
-    return Intl.message(
-      'اللغة',
-      name: 'language',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('اللغة', name: 'language', desc: '', args: []);
   }
 
   /// `الخصوصية والأمان`
@@ -132,12 +106,7 @@ class S {
 
   /// `الدعم`
   String get support {
-    return Intl.message(
-      'الدعم',
-      name: 'support',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الدعم', name: 'support', desc: '', args: []);
   }
 
   /// `محادثة الدعم`
@@ -152,12 +121,7 @@ class S {
 
   /// `رجوع`
   String get back {
-    return Intl.message(
-      'رجوع',
-      name: 'back',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('رجوع', name: 'back', desc: '', args: []);
   }
 
   /// `اكتب رسالة...`
@@ -220,10 +184,10 @@ class S {
     );
   }
 
-  /// `20 مارس`
+  /// `الأحد، 19 مارس 2026`
   String get mockDate {
     return Intl.message(
-      '20 مارس',
+      'الأحد، 19 مارس 2026',
       name: 'mockDate',
       desc: '',
       args: [],
@@ -232,42 +196,22 @@ class S {
 
   /// `نشط`
   String get active {
-    return Intl.message(
-      'نشط',
-      name: 'active',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('نشط', name: 'active', desc: '', args: []);
   }
 
   /// `الإعدادات`
   String get settings {
-    return Intl.message(
-      'الإعدادات',
-      name: 'settings',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الإعدادات', name: 'settings', desc: '', args: []);
   }
 
   /// `مفعّلة`
   String get enabled {
-    return Intl.message(
-      'مفعّلة',
-      name: 'enabled',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مفعّلة', name: 'enabled', desc: '', args: []);
   }
 
   /// `معطّلة`
   String get disabled {
-    return Intl.message(
-      'معطّلة',
-      name: 'disabled',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('معطّلة', name: 'disabled', desc: '', args: []);
   }
 
   /// `تم تفعيل الإشعارات بنجاح.`
@@ -292,12 +236,7 @@ class S {
 
   /// `الخدمات`
   String get services {
-    return Intl.message(
-      'الخدمات',
-      name: 'services',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الخدمات', name: 'services', desc: '', args: []);
   }
 
   /// `فرص التدريب الميداني`
@@ -312,12 +251,7 @@ class S {
 
   /// `للإستكشاف`
   String get toExplore {
-    return Intl.message(
-      'للإستكشاف',
-      name: 'toExplore',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('للإستكشاف', name: 'toExplore', desc: '', args: []);
   }
 
   /// `لحظات Sparko`
@@ -342,22 +276,12 @@ class S {
 
   /// `عن Sparko`
   String get aboutSparko {
-    return Intl.message(
-      'عن Sparko',
-      name: 'aboutSparko',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('عن Sparko', name: 'aboutSparko', desc: '', args: []);
   }
 
   /// `تواصل معنا`
   String get contactUs {
-    return Intl.message(
-      'تواصل معنا',
-      name: 'contactUs',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تواصل معنا', name: 'contactUs', desc: '', args: []);
   }
 
   /// `اختيار اللغة`
@@ -372,12 +296,7 @@ class S {
 
   /// `العربية`
   String get arabic {
-    return Intl.message(
-      'العربية',
-      name: 'arabic',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('العربية', name: 'arabic', desc: '', args: []);
   }
 
   /// `الافتراضي • Arabic`
@@ -402,12 +321,7 @@ class S {
 
   /// `English`
   String get english {
-    return Intl.message(
-      'English',
-      name: 'english',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('English', name: 'english', desc: '', args: []);
   }
 
   /// `الإنجليزية • قريباً`
@@ -532,12 +446,7 @@ class S {
 
   /// `الكاميرا`
   String get camera {
-    return Intl.message(
-      'الكاميرا',
-      name: 'camera',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الكاميرا', name: 'camera', desc: '', args: []);
   }
 
   /// `التقاط الصور والفيديو`
@@ -552,12 +461,7 @@ class S {
 
   /// `الصور والمعرض`
   String get photos {
-    return Intl.message(
-      'الصور والمعرض',
-      name: 'photos',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الصور والمعرض', name: 'photos', desc: '', args: []);
   }
 
   /// `الوصول لصور الجهاز`
@@ -582,22 +486,12 @@ class S {
 
   /// `مسموح`
   String get allowed {
-    return Intl.message(
-      'مسموح',
-      name: 'allowed',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مسموح', name: 'allowed', desc: '', args: []);
   }
 
   /// `محادثة مباشرة`
   String get liveChat {
-    return Intl.message(
-      'محادثة مباشرة',
-      name: 'liveChat',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('محادثة مباشرة', name: 'liveChat', desc: '', args: []);
   }
 
   /// `متاح 9 ص – 5 م`
@@ -612,12 +506,7 @@ class S {
 
   /// `فتح المحادثة`
   String get openChat {
-    return Intl.message(
-      'فتح المحادثة',
-      name: 'openChat',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('فتح المحادثة', name: 'openChat', desc: '', args: []);
   }
 
   /// `الإيميل الإلكتروني`
@@ -632,12 +521,7 @@ class S {
 
   /// `إرسال بريد`
   String get sendEmail {
-    return Intl.message(
-      'إرسال بريد',
-      name: 'sendEmail',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('إرسال بريد', name: 'sendEmail', desc: '', args: []);
   }
 
   /// `جاري فتح تطبيق البريد للإرسال إلى support@sparko.sa...`
@@ -662,12 +546,7 @@ class S {
 
   /// `اتصل الآن`
   String get callNow {
-    return Intl.message(
-      'اتصل الآن',
-      name: 'callNow',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('اتصل الآن', name: 'callNow', desc: '', args: []);
   }
 
   /// `جاري تحضير الاتصال الهاتفي بالرقم 920-XXX-XXXX...`
@@ -692,12 +571,7 @@ class S {
 
   /// `الأسم كامل`
   String get fullName {
-    return Intl.message(
-      'الأسم كامل',
-      name: 'fullName',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الأسم كامل', name: 'fullName', desc: '', args: []);
   }
 
   /// `رقم الهوية الوطنية`
@@ -712,22 +586,12 @@ class S {
 
   /// `رقم SPK`
   String get spkId {
-    return Intl.message(
-      'رقم SPK',
-      name: 'spkId',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('رقم SPK', name: 'spkId', desc: '', args: []);
   }
 
   /// `رقم الجوال`
   String get mobileNumber {
-    return Intl.message(
-      'رقم الجوال',
-      name: 'mobileNumber',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('رقم الجوال', name: 'mobileNumber', desc: '', args: []);
   }
 
   /// `الإيميل الإلكتروني`
@@ -742,12 +606,7 @@ class S {
 
   /// `الدولة`
   String get country {
-    return Intl.message(
-      'الدولة',
-      name: 'country',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الدولة', name: 'country', desc: '', args: []);
   }
 
   /// `اختر الدولة`
@@ -762,22 +621,12 @@ class S {
 
   /// `المدينة`
   String get city {
-    return Intl.message(
-      'المدينة',
-      name: 'city',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('المدينة', name: 'city', desc: '', args: []);
   }
 
   /// `اختر المدينة`
   String get selectCity {
-    return Intl.message(
-      'اختر المدينة',
-      name: 'selectCity',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('اختر المدينة', name: 'selectCity', desc: '', args: []);
   }
 
   /// `التخصص الجامعي`
@@ -832,12 +681,7 @@ class S {
 
   /// `تخصص أخر`
   String get otherMajor {
-    return Intl.message(
-      'تخصص أخر',
-      name: 'otherMajor',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تخصص أخر', name: 'otherMajor', desc: '', args: []);
   }
 
   /// `إستكشاف مجالات مختلفة`
@@ -1062,12 +906,7 @@ class S {
 
   /// `التالي`
   String get next {
-    return Intl.message(
-      'التالي',
-      name: 'next',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('التالي', name: 'next', desc: '', args: []);
   }
 
   /// `جاري المعالجة...`
@@ -1092,22 +931,12 @@ class S {
 
   /// `تسجيل الدخول`
   String get login {
-    return Intl.message(
-      'تسجيل الدخول',
-      name: 'login',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تسجيل الدخول', name: 'login', desc: '', args: []);
   }
 
   /// `تأكيد الرمز`
   String get verifyOtp {
-    return Intl.message(
-      'تأكيد الرمز',
-      name: 'verifyOtp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تأكيد الرمز', name: 'verifyOtp', desc: '', args: []);
   }
 
   /// `تم التحقق من الرمز بنجاح`
@@ -1692,12 +1521,7 @@ class S {
 
   /// `مصر`
   String get countryEgypt {
-    return Intl.message(
-      'مصر',
-      name: 'countryEgypt',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('مصر', name: 'countryEgypt', desc: '', args: []);
   }
 
   /// `الإمارات العربية المتحدة`
@@ -1712,72 +1536,37 @@ class S {
 
   /// `الكويت`
   String get countryKuwait {
-    return Intl.message(
-      'الكويت',
-      name: 'countryKuwait',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الكويت', name: 'countryKuwait', desc: '', args: []);
   }
 
   /// `قطر`
   String get countryQatar {
-    return Intl.message(
-      'قطر',
-      name: 'countryQatar',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('قطر', name: 'countryQatar', desc: '', args: []);
   }
 
   /// `عمان`
   String get countryOman {
-    return Intl.message(
-      'عمان',
-      name: 'countryOman',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('عمان', name: 'countryOman', desc: '', args: []);
   }
 
   /// `البحرين`
   String get countryBahrain {
-    return Intl.message(
-      'البحرين',
-      name: 'countryBahrain',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('البحرين', name: 'countryBahrain', desc: '', args: []);
   }
 
   /// `الأردن`
   String get countryJordan {
-    return Intl.message(
-      'الأردن',
-      name: 'countryJordan',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الأردن', name: 'countryJordan', desc: '', args: []);
   }
 
   /// `لبنان`
   String get countryLebanon {
-    return Intl.message(
-      'لبنان',
-      name: 'countryLebanon',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('لبنان', name: 'countryLebanon', desc: '', args: []);
   }
 
   /// `المغرب`
   String get countryMorocco {
-    return Intl.message(
-      'المغرب',
-      name: 'countryMorocco',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('المغرب', name: 'countryMorocco', desc: '', args: []);
   }
 
   /// `نظامك الوطني للمسارات التدريبية`
@@ -1802,22 +1591,12 @@ class S {
 
   /// `8`
   String get statsCountriesValue {
-    return Intl.message(
-      '8',
-      name: 'statsCountriesValue',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('8', name: 'statsCountriesValue', desc: '', args: []);
   }
 
   /// `دول`
   String get statsCountriesLabel {
-    return Intl.message(
-      'دول',
-      name: 'statsCountriesLabel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('دول', name: 'statsCountriesLabel', desc: '', args: []);
   }
 
   /// `+12K`
@@ -1842,12 +1621,7 @@ class S {
 
   /// `+500`
   String get statsHostsValue {
-    return Intl.message(
-      '+500',
-      name: 'statsHostsValue',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('+500', name: 'statsHostsValue', desc: '', args: []);
   }
 
   /// `جهة مستضيفة`
@@ -1862,12 +1636,7 @@ class S {
 
   /// `لماذا Sparko؟`
   String get whySparko {
-    return Intl.message(
-      'لماذا Sparko؟',
-      name: 'whySparko',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('لماذا Sparko؟', name: 'whySparko', desc: '', args: []);
   }
 
   /// `نظام وطني موثوق`
@@ -1972,12 +1741,7 @@ class S {
 
   /// `متابعة`
   String get buttonContinue {
-    return Intl.message(
-      'متابعة',
-      name: 'buttonContinue',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('متابعة', name: 'buttonContinue', desc: '', args: []);
   }
 
   /// `تفاصيل التدريب التعاوني`
@@ -2202,12 +1966,7 @@ class S {
 
   /// `إبدأ الآن`
   String get startNow {
-    return Intl.message(
-      'إبدأ الآن',
-      name: 'startNow',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('إبدأ الآن', name: 'startNow', desc: '', args: []);
   }
 
   /// `بالمتابعة، أنت توافق على `
@@ -2232,12 +1991,7 @@ class S {
 
   /// ` و `
   String get andWord {
-    return Intl.message(
-      ' و ',
-      name: 'andWord',
-      desc: '',
-      args: [],
-    );
+    return Intl.message(' و ', name: 'andWord', desc: '', args: []);
   }
 
   /// `سياسة الخصوصية`
@@ -2252,12 +2006,7 @@ class S {
 
   /// `تخطي`
   String get skip {
-    return Intl.message(
-      'تخطي',
-      name: 'skip',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تخطي', name: 'skip', desc: '', args: []);
   }
 
   /// `المدة المطلوبة`
@@ -2275,6 +2024,996 @@ class S {
     return Intl.message(
       'بيانات الحساب',
       name: 'accountDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتفاقية استخدام منظومة`
+  String get termsHeaderTitle {
+    return Intl.message(
+      'اتفاقية استخدام منظومة',
+      name: 'termsHeaderTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أقر بأني قرأت وأوافق على اتفاقية استخدام منظومة Sparko`
+  String get termsAgreedCheckboxLabel {
+    return Intl.message(
+      'أقر بأني قرأت وأوافق على اتفاقية استخدام منظومة Sparko',
+      name: 'termsAgreedCheckboxLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `يرجى الموافقة على الشروط أولاً`
+  String get termsToastMessage {
+    return Intl.message(
+      'يرجى الموافقة على الشروط أولاً',
+      name: 'termsToastMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اضغط للرفع أو السحب`
+  String get clickToUploadOrDrag {
+    return Intl.message(
+      'اضغط للرفع أو السحب',
+      name: 'clickToUploadOrDrag',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اضغط لإضافة ملف`
+  String get pressToAddFile {
+    return Intl.message(
+      'اضغط لإضافة ملف',
+      name: 'pressToAddFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نطاق الاستخدام`
+  String get policyScopeTitle {
+    return Intl.message(
+      'نطاق الاستخدام',
+      name: 'policyScopeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تُسخدم منظومة Sparko لتنظيم وإدارة المسارات التدريبية والمهنية، ومتابعة التقدم وإصدار التقارير وفق الأنظمة المعتمدة.`
+  String get policyScopeDesc {
+    return Intl.message(
+      'تُسخدم منظومة Sparko لتنظيم وإدارة المسارات التدريبية والمهنية، ومتابعة التقدم وإصدار التقارير وفق الأنظمة المعتمدة.',
+      name: 'policyScopeDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الهوية والبيانات`
+  String get policyIdentityTitle {
+    return Intl.message(
+      'الهوية والبيانات',
+      name: 'policyIdentityTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تلتزم بإدخال بيانات صحيحة ومحدثة، وتتحمل المسؤولية الكاملة عن جميع الأنشطة التي تتم عبر حسابك أو معرفك داخل المنظومة.`
+  String get policyIdentityDesc {
+    return Intl.message(
+      'تلتزم بإدخال بيانات صحيحة ومحدثة، وتتحمل المسؤولية الكاملة عن جميع الأنشطة التي تتم عبر حسابك أو معرفك داخل المنظومة.',
+      name: 'policyIdentityDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الخصوصية وحماية المعلومات`
+  String get policyPrivacyTitle {
+    return Intl.message(
+      'الخصوصية وحماية المعلومات',
+      name: 'policyPrivacyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تُستخدم بياناتك لأغراض تشغيل المنظومة وتحسين خدماتها، وتلتزم Sparko باتخاذ الإجراءات التقنية المناسبة لحماية المعلومات.`
+  String get policyPrivacyDesc {
+    return Intl.message(
+      'تُستخدم بياناتك لأغراض تشغيل المنظومة وتحسين خدماتها، وتلتزم Sparko باتخاذ الإجراءات التقنية المناسبة لحماية المعلومات.',
+      name: 'policyPrivacyDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الاستخدام المهني`
+  String get policyProfessionalTitle {
+    return Intl.message(
+      'الاستخدام المهني',
+      name: 'policyProfessionalTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تتعهد باستخدام المنظومة بشكل مسؤول، ويُمنع أي استخدام يسيء للجهات أو يؤثر على مصداقية النظام أو مستخدميه.`
+  String get policyProfessionalDesc {
+    return Intl.message(
+      'تتعهد باستخدام المنظومة بشكل مسؤول، ويُمنع أي استخدام يسيء للجهات أو يؤثر على مصداقية النظام أو مستخدميه.',
+      name: 'policyProfessionalDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الاشتراكات والخدمات`
+  String get policySubscriptionsTitle {
+    return Intl.message(
+      'الاشتراكات والخدمات',
+      name: 'policySubscriptionsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `قد تتطلب بعض خدمات Sparko اشتراكًا مدفوعًا وفق السياسات المعتمدة داخل المنظومة.`
+  String get policySubscriptionsDesc {
+    return Intl.message(
+      'قد تتطلب بعض خدمات Sparko اشتراكًا مدفوعًا وفق السياسات المعتمدة داخل المنظومة.',
+      name: 'policySubscriptionsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حدود المسؤولية`
+  String get policyLiabilityTitle {
+    return Intl.message(
+      'حدود المسؤولية',
+      name: 'policyLiabilityTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعمل Sparko كمنظومة تنظيم وإدارة رقمية، ولا تتحمل مسؤولية القرارات التي تُتخذ بناءً على مخرجات النظام خارج نطاق تشغيله.`
+  String get policyLiabilityDesc {
+    return Intl.message(
+      'تعمل Sparko كمنظومة تنظيم وإدارة رقمية، ولا تتحمل مسؤولية القرارات التي تُتخذ بناءً على مخرجات النظام خارج نطاق تشغيله.',
+      name: 'policyLiabilityDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعليق أو إنهاء الحساب`
+  String get policySuspensionTitle {
+    return Intl.message(
+      'تعليق أو إنهاء الحساب',
+      name: 'policySuspensionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `يحق لإدارة Sparko تعليق أو إيقاف حسابك في حال مخالفة الشروط أو إساءة استخدام المنظومة.`
+  String get policySuspensionDesc {
+    return Intl.message(
+      'يحق لإدارة Sparko تعليق أو إيقاف حسابك في حال مخالفة الشروط أو إساءة استخدام المنظومة.',
+      name: 'policySuspensionDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التحديثات`
+  String get policyUpdatesTitle {
+    return Intl.message(
+      'التحديثات',
+      name: 'policyUpdatesTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تحتفظ Sparko بحق تحديث هذه الاتفاقية، ويُعد استمرار استخدامك للمنظومة موافقة على التحديثات.`
+  String get policyUpdatesDesc {
+    return Intl.message(
+      'تحتفظ Sparko بحق تحديث هذه الاتفاقية، ويُعد استمرار استخدامك للمنظومة موافقة على التحديثات.',
+      name: 'policyUpdatesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ملاحظات (اختياري)`
+  String get notesOptional {
+    return Intl.message(
+      'ملاحظات (اختياري)',
+      name: 'notesOptional',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أضف أي ملاحظات للمشرف هنا.....`
+  String get notesHint {
+    return Intl.message(
+      'أضف أي ملاحظات للمشرف هنا.....',
+      name: 'notesHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الرئيسية`
+  String get navHome {
+    return Intl.message('الرئيسية', name: 'navHome', desc: '', args: []);
+  }
+
+  /// `مهامي`
+  String get navTasks {
+    return Intl.message('مهامي', name: 'navTasks', desc: '', args: []);
+  }
+
+  /// `طلباتي`
+  String get navRequests {
+    return Intl.message('طلباتي', name: 'navRequests', desc: '', args: []);
+  }
+
+  /// `حسابي`
+  String get navProfile {
+    return Intl.message('حسابي', name: 'navProfile', desc: '', args: []);
+  }
+
+  /// `قريباً في التحديث القادم`
+  String get navComingSoon {
+    return Intl.message(
+      'قريباً في التحديث القادم',
+      name: 'navComingSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مهام اليوم`
+  String get homeTodayTasks {
+    return Intl.message(
+      'مهام اليوم',
+      name: 'homeTodayTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لا توجد مهام حالياً`
+  String get homeNoTasksToday {
+    return Intl.message(
+      'لا توجد مهام حالياً',
+      name: 'homeNoTasksToday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لست ملتحق ببرنامج تدريب ميداني حالياً`
+  String get homeNotEnrolled {
+    return Intl.message(
+      'لست ملتحق ببرنامج تدريب ميداني حالياً',
+      name: 'homeNotEnrolled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المهام`
+  String get homeStatTasks {
+    return Intl.message('المهام', name: 'homeStatTasks', desc: '', args: []);
+  }
+
+  /// `قيد العمل`
+  String get homeStatInProgress {
+    return Intl.message(
+      'قيد العمل',
+      name: 'homeStatInProgress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `منجز`
+  String get homeStatCompleted {
+    return Intl.message('منجز', name: 'homeStatCompleted', desc: '', args: []);
+  }
+
+  /// `ابدأ مهام اليوم`
+  String get homeStartTasks {
+    return Intl.message(
+      'ابدأ مهام اليوم',
+      name: 'homeStartTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري تشغيل وإعداد مهام اليوم الخاصة بك...`
+  String get homeStartTasksMessage {
+    return Intl.message(
+      'جاري تشغيل وإعداد مهام اليوم الخاصة بك...',
+      name: 'homeStartTasksMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `طالب`
+  String get studentLabel {
+    return Intl.message('طالب', name: 'studentLabel', desc: '', args: []);
+  }
+
+  /// `نشط`
+  String get activeStatusText {
+    return Intl.message('نشط', name: 'activeStatusText', desc: '', args: []);
+  }
+
+  /// `لا توجد بطاقة حالياً`
+  String get noCardText {
+    return Intl.message(
+      'لا توجد بطاقة حالياً',
+      name: 'noCardText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `يتم إصدار البطاقة بعد الانضمام لبرنامج تدريب`
+  String get cardIssuedAfterJoining {
+    return Intl.message(
+      'يتم إصدار البطاقة بعد الانضمام لبرنامج تدريب',
+      name: 'cardIssuedAfterJoining',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عرض البطاقة`
+  String get showCardButtonText {
+    return Intl.message(
+      'عرض البطاقة',
+      name: 'showCardButtonText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عرض البطاقة التعريفية والرمز الرقمي الخاص بك`
+  String get showCardMessage {
+    return Intl.message(
+      'عرض البطاقة التعريفية والرمز الرقمي الخاص بك',
+      name: 'showCardMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الإجراءات السريعة`
+  String get quickActionsTitle {
+    return Intl.message(
+      'الإجراءات السريعة',
+      name: 'quickActionsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الاعتذارات`
+  String get quickActionExcuses {
+    return Intl.message(
+      'الاعتذارات',
+      name: 'quickActionExcuses',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري فتح صفحة تقديم ومراجعة طلبات الاعتذار...`
+  String get quickActionExcusesMessage {
+    return Intl.message(
+      'جاري فتح صفحة تقديم ومراجعة طلبات الاعتذار...',
+      name: 'quickActionExcusesMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المجتمع`
+  String get quickActionCommunity {
+    return Intl.message(
+      'المجتمع',
+      name: 'quickActionCommunity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري الانتقال إلى ساحات النقاش والمجتمع...`
+  String get quickActionCommunityMessage {
+    return Intl.message(
+      'جاري الانتقال إلى ساحات النقاش والمجتمع...',
+      name: 'quickActionCommunityMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فرص التدريب الميداني`
+  String get quickActionOpportunities {
+    return Intl.message(
+      'فرص التدريب الميداني',
+      name: 'quickActionOpportunities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري فتح قسم فرص التدريب الميداني المتاحة...`
+  String get quickActionOpportunitiesMessage {
+    return Intl.message(
+      'جاري فتح قسم فرص التدريب الميداني المتاحة...',
+      name: 'quickActionOpportunitiesMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ماجد بقشان`
+  String get mockStudentName {
+    return Intl.message(
+      'ماجد بقشان',
+      name: 'mockStudentName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جامعة الملك سعود`
+  String get mockUniversity {
+    return Intl.message(
+      'جامعة الملك سعود',
+      name: 'mockUniversity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شركة الاتصالات السعودية . هندسة برمجيات`
+  String get mockSpecialty {
+    return Intl.message(
+      'شركة الاتصالات السعودية . هندسة برمجيات',
+      name: 'mockSpecialty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `قائمة مهام اليوم`
+  String get tasksTitle {
+    return Intl.message(
+      'قائمة مهام اليوم',
+      name: 'tasksTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مكتملة`
+  String get taskCompletedText {
+    return Intl.message(
+      'مكتملة',
+      name: 'taskCompletedText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تفاصيل المهمة`
+  String get taskDetailsTitle {
+    return Intl.message(
+      'تفاصيل المهمة',
+      name: 'taskDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `هدف المهمة`
+  String get taskGoal {
+    return Intl.message('هدف المهمة', name: 'taskGoal', desc: '', args: []);
+  }
+
+  /// `الموعد النهائي`
+  String get taskDeadline {
+    return Intl.message(
+      'الموعد النهائي',
+      name: 'taskDeadline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الحالة`
+  String get taskStatus {
+    return Intl.message('الحالة', name: 'taskStatus', desc: '', args: []);
+  }
+
+  /// `خطوات التنفيذ`
+  String get taskSteps {
+    return Intl.message('خطوات التنفيذ', name: 'taskSteps', desc: '', args: []);
+  }
+
+  /// `المخرج المتوقع`
+  String get taskDeliverable {
+    return Intl.message(
+      'المخرج المتوقع',
+      name: 'taskDeliverable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تتبقى ساعتان فقط على موعد التسليم النهائي، يرجى الإسراع في إكمال المهمة.`
+  String get taskDeadlineWarning {
+    return Intl.message(
+      'تتبقى ساعتان فقط على موعد التسليم النهائي، يرجى الإسراع في إكمال المهمة.',
+      name: 'taskDeadlineWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رفع / تسليم المهمة`
+  String get taskSubmitButtonText {
+    return Intl.message(
+      'رفع / تسليم المهمة',
+      name: 'taskSubmitButtonText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مكتملة`
+  String get taskStatusCompleted {
+    return Intl.message(
+      'مكتملة',
+      name: 'taskStatusCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `قيد العمل`
+  String get taskStatusInProgress {
+    return Intl.message(
+      'قيد العمل',
+      name: 'taskStatusInProgress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تسليم المهمة`
+  String get taskSubmissionTitle {
+    return Intl.message(
+      'تسليم المهمة',
+      name: 'taskSubmissionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تأكيد التسليم`
+  String get confirmSubmissionButtonText {
+    return Intl.message(
+      'تأكيد التسليم',
+      name: 'confirmSubmissionButtonText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برجاء اختيار ملف تسليم المهمة أولاً للرفع.`
+  String get pleaseSelectFileFirst {
+    return Intl.message(
+      'برجاء اختيار ملف تسليم المهمة أولاً للرفع.',
+      name: 'pleaseSelectFileFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لا يمكن تسليم المهمة! يرجى تصحيح الخطأ ورفع صيغة مدعومة.`
+  String get cannotSubmitFileError {
+    return Intl.message(
+      'لا يمكن تسليم المهمة! يرجى تصحيح الخطأ ورفع صيغة مدعومة.',
+      name: 'cannotSubmitFileError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم التسليم بنجاح`
+  String get submittedSuccessfully {
+    return Intl.message(
+      'تم التسليم بنجاح',
+      name: 'submittedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم إرسال تسليم المهمة للمشرف بنجاح.`
+  String get submissionSentToSupervisor {
+    return Intl.message(
+      'تم إرسال تسليم المهمة للمشرف بنجاح.',
+      name: 'submissionSentToSupervisor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رفع ملف المهمة`
+  String get uploadTaskFileTitle {
+    return Intl.message(
+      'رفع ملف المهمة',
+      name: 'uploadTaskFileTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `يرجى اختيار ملف للمحاكاة وتجربة الحالات المطلوبة:`
+  String get simulatedFilePickerSubtitle {
+    return Intl.message(
+      'يرجى اختيار ملف للمحاكاة وتجربة الحالات المطلوبة:',
+      name: 'simulatedFilePickerSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `محاكاة صيغة ملف غير مدعوم مع تنبيه خطأ برتقالي`
+  String get simulatedCase1Subtitle {
+    return Intl.message(
+      'محاكاة صيغة ملف غير مدعوم مع تنبيه خطأ برتقالي',
+      name: 'simulatedCase1Subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `محاكاة تصميم ممركز بدون زر حذف (حالة نجاح)`
+  String get simulatedCase2Subtitle {
+    return Intl.message(
+      'محاكاة تصميم ممركز بدون زر حذف (حالة نجاح)',
+      name: 'simulatedCase2Subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقرير_التدريب_النهائي.pdf`
+  String get simulatedCase3FileName {
+    return Intl.message(
+      'تقرير_التدريب_النهائي.pdf',
+      name: 'simulatedCase3FileName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `محاكاة تصميم كامل مع زر حذف على اليسار وعلامة صح على اليمين`
+  String get simulatedCase3Subtitle {
+    return Intl.message(
+      'محاكاة تصميم كامل مع زر حذف على اليسار وعلامة صح على اليمين',
+      name: 'simulatedCase3Subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رفع الملفات`
+  String get pdfPickerTitle {
+    return Intl.message(
+      'رفع الملفات',
+      name: 'pdfPickerTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اضغط للتصفح أو اسحب الملف هنا`
+  String get pdfPickerSubtitle {
+    return Intl.message(
+      'اضغط للتصفح أو اسحب الملف هنا',
+      name: 'pdfPickerSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الملف غير مدعوم برجاء التأكد من الصيغة والمحاولة مرة أخرى.`
+  String get pdfPickerUnsupportedWarning {
+    return Intl.message(
+      'الملف غير مدعوم برجاء التأكد من الصيغة والمحاولة مرة أخرى.',
+      name: 'pdfPickerUnsupportedWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `م`
+  String get mockStudentInitials {
+    return Intl.message('م', name: 'mockStudentInitials', desc: '', args: []);
+  }
+
+  /// `إدارة كلمة المرور`
+  String get managePassword {
+    return Intl.message(
+      'إدارة كلمة المرور',
+      name: 'managePassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مراجعة توثيق API الداخلي`
+  String get task1Title {
+    return Intl.message(
+      'مراجعة توثيق API الداخلي',
+      name: 'task1Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `10:00 ص`
+  String get task1Time {
+    return Intl.message('10:00 ص', name: 'task1Time', desc: '', args: []);
+  }
+
+  /// `خفيفة`
+  String get task1Category {
+    return Intl.message('خفيفة', name: 'task1Category', desc: '', args: []);
+  }
+
+  /// `تصميم واجهة Mock لطلب خدمة رقمية`
+  String get task2Title {
+    return Intl.message(
+      'تصميم واجهة Mock لطلب خدمة رقمية',
+      name: 'task2Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `11:00 ص`
+  String get task2Time {
+    return Intl.message('11:00 ص', name: 'task2Time', desc: '', args: []);
+  }
+
+  /// `تطبيقية`
+  String get task2Category {
+    return Intl.message('تطبيقية', name: 'task2Category', desc: '', args: []);
+  }
+
+  /// `تحليل تدفق خدمة رقمية واقتراح تحسين`
+  String get task3Title {
+    return Intl.message(
+      'تحليل تدفق خدمة رقمية واقتراح تحسين',
+      name: 'task3Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `02:00 م`
+  String get task3Time {
+    return Intl.message('02:00 م', name: 'task3Time', desc: '', args: []);
+  }
+
+  /// `تفكيرية`
+  String get task3Category {
+    return Intl.message('تفكيرية', name: 'task3Category', desc: '', args: []);
+  }
+
+  /// `ربط واجهة Front-End بـ API تجريبي`
+  String get task4Title {
+    return Intl.message(
+      'ربط واجهة Front-End بـ API تجريبي',
+      name: 'task4Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `04:00 م`
+  String get task4Time {
+    return Intl.message('04:00 م', name: 'task4Time', desc: '', args: []);
+  }
+
+  /// `تكاملية`
+  String get task4Category {
+    return Intl.message('تكاملية', name: 'task4Category', desc: '', args: []);
+  }
+
+  /// `مراجعة سياسات أمن المعلومات والامتثال التقني.`
+  String get task5Title {
+    return Intl.message(
+      'مراجعة سياسات أمن المعلومات والامتثال التقني.',
+      name: 'task5Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `05:00 م`
+  String get task5Time {
+    return Intl.message('05:00 م', name: 'task5Time', desc: '', args: []);
+  }
+
+  /// `معرفية`
+  String get task5Category {
+    return Intl.message('معرفية', name: 'task5Category', desc: '', args: []);
+  }
+
+  /// `إنشاء نموذج تصميمي بسيط لخدمة طلب رقمي داخلي يعكس فهمك لتجربة المستخدم في البيئة الداخلية.`
+  String get task2DetailsGoal {
+    return Intl.message(
+      'إنشاء نموذج تصميمي بسيط لخدمة طلب رقمي داخلي يعكس فهمك لتجربة المستخدم في البيئة الداخلية.',
+      name: 'task2DetailsGoal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1. تحديد خدمة رقمية داخلية مناسبة للتصميم.`
+  String get task2DetailsStep1 {
+    return Intl.message(
+      '1. تحديد خدمة رقمية داخلية مناسبة للتصميم.',
+      name: 'task2DetailsStep1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2. رسم مخطط تدفق المستخدم (User Flow) يدوياً أو رقمياً.`
+  String get task2DetailsStep2 {
+    return Intl.message(
+      '2. رسم مخطط تدفق المستخدم (User Flow) يدوياً أو رقمياً.',
+      name: 'task2DetailsStep2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3. إنشاء wireframe للشاشات الرئيسية (3-5 شاشات).`
+  String get task2DetailsStep3 {
+    return Intl.message(
+      '3. إنشاء wireframe للشاشات الرئيسية (3-5 شاشات).',
+      name: 'task2DetailsStep3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4. إضافة تعليقات توضيحية على التصميم.`
+  String get task2DetailsStep4 {
+    return Intl.message(
+      '4. إضافة تعليقات توضيحية على التصميم.',
+      name: 'task2DetailsStep4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `5. مشاركة التصميم مع المشرف للحصول على ملاحظات.`
+  String get task2DetailsStep5 {
+    return Intl.message(
+      '5. مشاركة التصميم مع المشرف للحصول على ملاحظات.',
+      name: 'task2DetailsStep5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ملفات wireframe (PDF أو Figma) مع ملاحظات توضيحية لكل شاشة.`
+  String get task2DetailsDeliverable {
+    return Intl.message(
+      'ملفات wireframe (PDF أو Figma) مع ملاحظات توضيحية لكل شاشة.',
+      name: 'task2DetailsDeliverable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إنجاز العمل المطلوب وتوثيقه بشكل تفصيلي للرجوع إليه عند الحاجة وضمان الجودة والامتثال.`
+  String get defaultTaskGoal {
+    return Intl.message(
+      'إنجاز العمل المطلوب وتوثيقه بشكل تفصيلي للرجوع إليه عند الحاجة وضمان الجودة والامتثال.',
+      name: 'defaultTaskGoal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1. مراجعة المتمتطلبات الأساسية والمراجع الفنية.`
+  String get defaultTaskStep1 {
+    return Intl.message(
+      '1. مراجعة المتمتطلبات الأساسية والمراجع الفنية.',
+      name: 'defaultTaskStep1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2. إعداد خطة العمل المبدئية وتحديد الأولويات.`
+  String get defaultTaskStep2 {
+    return Intl.message(
+      '2. إعداد خطة العمل المبدئية وتحديد الأولويات.',
+      name: 'defaultTaskStep2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3. البدء في التنفيذ والتحقق من صحة النتائج تدريجياً.`
+  String get defaultTaskStep3 {
+    return Intl.message(
+      '3. البدء في التنفيذ والتحقق من صحة النتائج تدريجياً.',
+      name: 'defaultTaskStep3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4. مراجعة وتدقيق العمل مع زملاء الفريق أو المشرف.`
+  String get defaultTaskStep4 {
+    return Intl.message(
+      '4. مراجعة وتدقيق العمل مع زملاء الفريق أو المشرف.',
+      name: 'defaultTaskStep4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `5. تقديم التقرير النهائي أو المخرج المطلوب بصورته النهائية.`
+  String get defaultTaskStep5 {
+    return Intl.message(
+      '5. تقديم التقرير النهائي أو المخرج المطلوب بصورته النهائية.',
+      name: 'defaultTaskStep5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقرير فني تفصيلي أو المخرج النهائي المطلوب بصيغة رقمية مناسبة.`
+  String get defaultTaskDeliverable {
+    return Intl.message(
+      'تقرير فني تفصيلي أو المخرج النهائي المطلوب بصيغة رقمية مناسبة.',
+      name: 'defaultTaskDeliverable',
       desc: '',
       args: [],
     );

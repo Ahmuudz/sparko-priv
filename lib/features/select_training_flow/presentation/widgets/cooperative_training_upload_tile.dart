@@ -3,23 +3,25 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class CooperativeTrainingUploadTile extends StatelessWidget {
   const CooperativeTrainingUploadTile({
     super.key,
     required this.title,
-    this.subtitle = 'اضغط لإضافة ملف',
+    this.subtitle,
     this.onTap,
     required this.icon,
   });
 
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final VoidCallback? onTap;
   final String icon;
 
   @override
   Widget build(BuildContext context) {
+    final effectiveSubtitle = subtitle ?? S.of(context).pressToAddFile;
     return Material(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(16.r),
@@ -33,7 +35,6 @@ class CooperativeTrainingUploadTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(16.r),
           ),
           child: Row(
-            textDirection: TextDirection.rtl,
             children: [
               Container(
                 width: 42.sp,
@@ -54,15 +55,15 @@ class CooperativeTrainingUploadTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       style: AppTextStyles.semiBold14(
                         context,
                       ).copyWith(color: AppColors.darkBlack),
                     ),
                     SizedBox(height: 4.sp),
                     Text(
-                      subtitle,
-                      textAlign: TextAlign.right,
+                      effectiveSubtitle,
+                      textAlign: TextAlign.start,
                       style: AppTextStyles.regular12(
                         context,
                       ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),

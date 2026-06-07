@@ -41,67 +41,64 @@ class OrdersTrackingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<OrdersTrackingCubit>(
       create: (_) => OrdersTrackingCubit(),
-      child: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Scaffold(
-          backgroundColor: AppColors.gray1,
-          body: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(height: 8.h),
-                  Center(
-                    child: Text(
-                      'متابعة الطلبات',
-                      style: AppTextStyles.semiBold20(context),
-                    ),
+      child: Scaffold(
+        backgroundColor: AppColors.gray1,
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: 8.h),
+                Center(
+                  child: Text(
+                    'متابعة الطلبات',
+                    style: AppTextStyles.semiBold20(context),
                   ),
-                  SizedBox(height: 18.h),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      'حالة طلباتك',
-                      style: AppTextStyles.semiBold14(context),
-                    ),
+                ),
+                SizedBox(height: 18.h),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    'حالة طلباتك',
+                    style: AppTextStyles.semiBold14(context),
                   ),
-                  SizedBox(height: 12.h),
-                  Expanded(
-                    child:
-                        BlocBuilder<OrdersTrackingCubit, OrdersTrackingState>(
-                          builder:
-                              (
-                                BuildContext context,
-                                OrdersTrackingState state,
-                              ) {
-                                return ListView(
-                                  children: List.generate(_orders.length, (
-                                    index,
-                                  ) {
-                                    final _OrderData order = _orders[index];
-                                    return OrderCard(
-                                      title: order.title,
-                                      subtitle: order.subtitle,
-                                      initials: order.initials,
-                                      statusLabel: order.statusLabel,
-                                      statusColor: order.statusColor,
-                                      isSelected:
-                                          state.selectedCardIndex == index,
-                                      selectedMessage: order.selectedMessage,
-                                      selectedMessageColor: order.statusColor,
-                                      onTap: () => context
-                                          .read<OrdersTrackingCubit>()
-                                          .selectCard(index),
-                                      onDetails: () {},
-                                    );
-                                  }),
-                                );
-                              },
-                        ),
-                  ),
-                ],
-              ),
+                ),
+                SizedBox(height: 12.h),
+                Expanded(
+                  child:
+                      BlocBuilder<OrdersTrackingCubit, OrdersTrackingState>(
+                        builder:
+                            (
+                              BuildContext context,
+                              OrdersTrackingState state,
+                            ) {
+                              return ListView(
+                                children: List.generate(_orders.length, (
+                                  index,
+                                ) {
+                                  final _OrderData order = _orders[index];
+                                  return OrderCard(
+                                    title: order.title,
+                                    subtitle: order.subtitle,
+                                    initials: order.initials,
+                                    statusLabel: order.statusLabel,
+                                    statusColor: order.statusColor,
+                                    isSelected:
+                                        state.selectedCardIndex == index,
+                                    selectedMessage: order.selectedMessage,
+                                    selectedMessageColor: order.statusColor,
+                                    onTap: () => context
+                                        .read<OrdersTrackingCubit>()
+                                        .selectCard(index),
+                                    onDetails: () {},
+                                  );
+                                }),
+                              );
+                            },
+                      ),
+                ),
+              ],
             ),
           ),
         ),

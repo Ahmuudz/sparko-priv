@@ -4,6 +4,7 @@ import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class QuickActionsSection extends StatelessWidget {
   const QuickActionsSection({
@@ -35,7 +36,7 @@ class QuickActionsSection extends StatelessWidget {
         children: [
           // Section Title (RTL Right-aligned)
           Text(
-            "الإجراءات السريعة",
+            S.of(context).quickActionsTitle,
             style: AppTextStyles.semiBold14(context).copyWith(
               color: AppColors.darkBlack,
               fontSize: 14.sp,
@@ -52,7 +53,7 @@ class QuickActionsSection extends StatelessWidget {
               Expanded(
                 child: _buildActionItem(
                   context: context,
-                  label: "الاعتذارات",
+                  label: S.of(context).quickActionExcuses,
                   asset: AppAssets.calender,
                   onPressed: onExcusesPressed,
                 ),
@@ -63,7 +64,7 @@ class QuickActionsSection extends StatelessWidget {
               Expanded(
                 child: _buildActionItem(
                   context: context,
-                  label: "المجتمع",
+                  label: S.of(context).quickActionCommunity,
                   asset: AppAssets.profile2user,
                   onPressed: onCommunityPressed,
                 ),
@@ -74,7 +75,7 @@ class QuickActionsSection extends StatelessWidget {
               Expanded(
                 child: _buildActionItem(
                   context: context,
-                  label: "فرص التدريب الميداني",
+                  label: S.of(context).quickActionOpportunities,
                   asset: AppAssets.work,
                   onPressed: onTrainingPressed,
                 ),

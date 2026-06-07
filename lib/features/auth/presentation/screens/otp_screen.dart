@@ -143,9 +143,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: BlocProvider<AuthCubit>.value(
+    return BlocProvider<AuthCubit>.value(
         value: _authCubit,
         child: BlocBuilder<AuthCubit, AuthState>(
           builder: (context, state) {
@@ -285,7 +283,6 @@ class _OtpScreenState extends State<OtpScreen> {
             );
           },
         ),
-      ),
     );
   }
 }

@@ -7,8 +7,7 @@ import 'package:sparko/core/widgets/svg_icon.dart';
 
 /// App header: optional back control + centered logo.
 ///
-/// When [showBackButton] is false, the logo is horizontally centered using two
-/// [SizedBox] placeholders (width **52**) so layout stays symmetric.
+/// Automatically handles RTL/LTR placement based on the active locale.
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({
     super.key,
@@ -36,7 +35,6 @@ class CustomAppBar extends StatelessWidget {
   Widget _back(BuildContext context) {
     return ArrowBackButton(
       onTap: onBack ?? () => Navigator.pop(context),
-      iconOnRight: rightArrow,
     );
   }
 
@@ -44,23 +42,18 @@ class CustomAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final double balance = _balanceWidth(context);
 
-    final Widget startSide = showBackButton && !rightArrow
+    // The back button is naturally placed on the start side (right in RTL, left in LTR)
+    // The trailing action is naturally placed on the end side (left in RTL, right in LTR)
+    final Widget startSide = showBackButton
         ? _back(context)
-        : trailingAction != null && rightArrow
-            ? SizedBox(
-                width: balance,
-                child: Center(child: trailingAction!),
-              )
-            : SizedBox(width: balance);
+        : SizedBox(width: balance);
 
-    final Widget endSide = showBackButton && rightArrow
-        ? _back(context)
-        : trailingAction != null && !rightArrow
-            ? SizedBox(
-                width: balance,
-                child: Center(child: trailingAction!),
-              )
-            : SizedBox(width: balance);
+    final Widget endSide = trailingAction != null
+        ? SizedBox(
+            width: balance,
+            child: Center(child: trailingAction!),
+          )
+        : SizedBox(width: balance);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -78,16 +71,16 @@ class CustomAppBar extends StatelessWidget {
                 )
               : title != null && title!.isNotEmpty
               ? Padding(
-                  padding: EdgeInsets.only(right: centerTitle ? 0.0 : 16.0),
+                  padding: EdgeInsetsDirectional.only(start: centerTitle ? 0.0 : 16.sp),
                   child: Align(
-                    alignment: centerTitle ? Alignment.center : Alignment.centerRight,
+                    alignment: centerTitle ? Alignment.center : AlignmentDirectional.centerStart,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: centerTitle ? MainAxisAlignment.center : MainAxisAlignment.start,
                       children: [
                         if (prefixTitleIcon != null) ...[
                           prefixTitleIcon!,
-                          const SizedBox(width: 8),
+                          SizedBox(width: 8.sp),
                         ],
                         Text(
                           title!,

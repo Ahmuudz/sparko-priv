@@ -6,7 +6,7 @@ import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/routes/app_routes.dart';
-import 'package:sparko/core/widgets/arrow_back_button.dart';
+import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
 import 'package:sparko/generated/l10n.dart';
@@ -73,50 +73,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   // Header with skip option
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 16.sp),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            _goToFirstPage();
-                            Navigator.pushNamed(context, AppRoutes.entry);
-                          },
-                          child: Text(
-                            S.of(context).skip,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(
-                                  color: AppColors.gray4,
-                                  fontSize: 12,
-                                ),
-                          ),
+                    child: CustomAppBar(
+                      showBackButton: _currentPage != 0,
+                      showLogo: true,
+                      onBack: _goToPreviousPage,
+                      trailingAction: GestureDetector(
+                        onTap: () {
+                          _goToFirstPage();
+                          Navigator.pushNamed(context, AppRoutes.entry);
+                        },
+                        child: Text(
+                          S.of(context).skip,
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: AppColors.gray4,
+                                fontSize: 12,
+                              ),
                         ),
-
-                        Center(
-                          child: SvgPicture.asset(
-                            AppAssets.logo,
-                            height: 43.3.sp,
-                            width: 100.sp,
-                            color: AppColors.primary,
-                          ),
-                        ),
-
-                        if (currentPageData != onboardingPages.first) ...[
-                          ArrowBackButton(
-                            iconOnRight: true,
-                            onTap: _goToPreviousPage,
-                          ),
-                        ] else ...[
-                          SizedBox(width: 52.sp), // Placeholder for spacing
-                        ],
-                      ],
+                      ),
                     ),
                   ),
                   SizedBox(height: 32.sp),
                   const Spacer(),
-                  // Progress Indicator
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    textDirection: TextDirection.rtl,
                     children: List.generate(
                       onboardingPages.length + 1,
                       (index) => Container(
@@ -143,7 +122,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           currentPageData['title']!,
                           textAlign: TextAlign.center,
-                          textDirection: TextDirection.rtl,
                           softWrap: true,
                           style: AppTextStyles.semiBold20(
                             context,
@@ -153,7 +131,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           currentPageData['description']!,
                           textAlign: TextAlign.center,
-                          textDirection: TextDirection.rtl,
                           softWrap: true,
                           style: AppTextStyles.regular13(context).copyWith(
                             color: AppColors.darkBlack.withOpacity(0.5),

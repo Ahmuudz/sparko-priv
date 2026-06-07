@@ -123,81 +123,78 @@ class _AlertsPageState extends State<AlertsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.gray1,
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 12),
-              // Custom App Bar (centered title, back button on the right)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: CustomAppBar(
-                  showBackButton: true,
-                  rightArrow: false, // In RTL, rightArrow = false places back button on the right
-                  showLogo: false,
-                  title: "التنبيهات",
-                  centerTitle: true,
-                  onBack: () => Navigator.of(context).pop(),
-                ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 12),
+            // Custom App Bar (centered title, back button on the right)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: CustomAppBar(
+                showBackButton: true,
+                rightArrow: false, // In RTL, rightArrow = false places back button on the right
+                showLogo: false,
+                title: "التنبيهات",
+                centerTitle: true,
+                onBack: () => Navigator.of(context).pop(),
               ),
-  
-              SizedBox(height: 24.h),
-  
-              // Filters Bar
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: AlertsFilterBar(
-                  totalCount: _totalCount,
-                  unreadCount: _unreadCount,
-                  showUnreadOnly: _showUnreadOnly,
-                  onFilterChanged: (unreadOnly) {
-                    setState(() {
-                      _showUnreadOnly = unreadOnly;
-                    });
-                  },
-                  onMarkAllRead: _markAllAsRead,
-                ),
+            ),
+
+            SizedBox(height: 24.h),
+
+            // Filters Bar
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: AlertsFilterBar(
+                totalCount: _totalCount,
+                unreadCount: _unreadCount,
+                showUnreadOnly: _showUnreadOnly,
+                onFilterChanged: (unreadOnly) {
+                  setState(() {
+                    _showUnreadOnly = unreadOnly;
+                  });
+                },
+                onMarkAllRead: _markAllAsRead,
               ),
-  
-              SizedBox(height: 16.h),
-  
-              // Scrollable List of Alerts
-              Expanded(
-                child: _filteredAlerts.isEmpty
-                    ? Center(
-                        child: Text(
-                          "لا توجد تنبيهات جديدة",
-                          style: AppTextStyles.regular16(context).copyWith(
-                            color: AppColors.gray4,
-                          ),
+            ),
+
+            SizedBox(height: 16.h),
+
+            // Scrollable List of Alerts
+            Expanded(
+              child: _filteredAlerts.isEmpty
+                  ? Center(
+                      child: Text(
+                        "لا توجد تنبيهات جديدة",
+                        style: AppTextStyles.regular16(context).copyWith(
+                          color: AppColors.gray4,
                         ),
-                      )
-                    : ListView.separated(
-                        padding: EdgeInsets.only(
-                          left: 16.w, 
-                          right: 16.w, 
-                          bottom: 32.h,
-                        ),
-                        physics: const BouncingScrollPhysics(),
-                        itemCount: _filteredAlerts.length,
-                        separatorBuilder: (context, index) => SizedBox(height: 12.h),
-                        itemBuilder: (context, index) {
-                          final alert = _filteredAlerts[index];
-                          return AlertItemTile(
-                            title: alert.title,
-                            body: alert.body,
-                            time: alert.time,
-                            icon: alert.icon,
-                            isRead: alert.isRead,
-                            isSuccessStyle: alert.isSuccessStyle,
-                            onTap: () => _toggleReadStatus(alert),
-                          );
-                        },
                       ),
-              ),
-            ],
-          ),
+                    )
+                  : ListView.separated(
+                      padding: EdgeInsets.only(
+                        left: 16.w, 
+                        right: 16.w, 
+                        bottom: 32.h,
+                      ),
+                      physics: const BouncingScrollPhysics(),
+                      itemCount: _filteredAlerts.length,
+                      separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                      itemBuilder: (context, index) {
+                        final alert = _filteredAlerts[index];
+                        return AlertItemTile(
+                          title: alert.title,
+                          body: alert.body,
+                          time: alert.time,
+                          icon: alert.icon,
+                          isRead: alert.isRead,
+                          isSuccessStyle: alert.isSuccessStyle,
+                          onTap: () => _toggleReadStatus(alert),
+                        );
+                      },
+                    ),
+            ),
+          ],
         ),
       ),
     );

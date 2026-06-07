@@ -48,7 +48,7 @@ class TermsAndConditionsPolicyItem extends StatelessWidget {
                   style: AppTextStyles.semiBold14(
                     context,
                   ).copyWith(color: AppColors.darkBlack),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                 ),
                 SizedBox(height: 4.sp),
                 Text(
@@ -56,7 +56,7 @@ class TermsAndConditionsPolicyItem extends StatelessWidget {
                   style: AppTextStyles.regular12(
                     context,
                   ).copyWith(color: AppColors.darkBlack, height: 1.5),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                 ),
               ],
             ),

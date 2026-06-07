@@ -4,6 +4,7 @@ import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class CustomFloatingNavBar extends StatelessWidget {
   const CustomFloatingNavBar({
@@ -43,14 +44,13 @@ class CustomFloatingNavBar extends StatelessWidget {
         ],
       ),
       child: Row(
-        textDirection: TextDirection.rtl,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Index 0: الرئيسية (Home) - Rendered on the right side in RTL
           _buildNavItem(
             context: context,
             index: 0,
-            label: "الرئيسية",
+            label: S.of(context).navHome,
             asset: AppAssets.home,
           ),
           
@@ -58,7 +58,7 @@ class CustomFloatingNavBar extends StatelessWidget {
           _buildNavItem(
             context: context,
             index: 1,
-            label: "مهامي",
+            label: S.of(context).navTasks,
             asset: AppAssets.tasks,
           ),
           
@@ -66,7 +66,7 @@ class CustomFloatingNavBar extends StatelessWidget {
           _buildNavItem(
             context: context,
             index: 2,
-            label: "طلباتي",
+            label: S.of(context).navRequests,
             asset: AppAssets.favorite,
           ),
           
@@ -74,7 +74,7 @@ class CustomFloatingNavBar extends StatelessWidget {
           _buildNavItem(
             context: context,
             index: 3,
-            label: "حسابي",
+            label: S.of(context).navProfile,
             asset: AppAssets.profile,
           ),
         ],

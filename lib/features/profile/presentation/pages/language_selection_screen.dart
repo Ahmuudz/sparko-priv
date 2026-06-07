@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sparko/core/localization/locale_cubit.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/constants/app_assets.dart';
@@ -21,13 +23,17 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   String _selectedLanguage = 'ar';
 
   @override
+  void initState() {
+    super.initState();
+    _selectedLanguage = context.read<LocaleCubit>().state.languageCode;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.gray1,
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: SafeArea(
-          child: Padding(
+      body: SafeArea(
+        child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -46,6 +52,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                 // Arabic Option Card
                 GestureDetector(
                   onTap: () {
+                    context.read<LocaleCubit>().changeLanguage('ar');
                     setState(() {
                       _selectedLanguage = 'ar';
                     });
@@ -121,11 +128,10 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                 // English Option Card
                 GestureDetector(
                   onTap: () {
-                    AppSnackBar.show(
-                      context,
-                      S.of(context).englishComingSoon,
-                      type: AppSnackBarType.success,
-                    );
+                    context.read<LocaleCubit>().changeLanguage('en');
+                    setState(() {
+                      _selectedLanguage = 'en';
+                    });
                   },
                   child: Container(
                     padding: EdgeInsets.all(16.w),
@@ -201,7 +207,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
             ),
           ),
         ),
-      ),
-    );
+      );
+    }
   }
-}

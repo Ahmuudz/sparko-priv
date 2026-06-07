@@ -1,40 +1,46 @@
+import 'package:flutter/material.dart';
+import 'package:sparko/generated/l10n.dart';
+
 class TermsAndConditionsTexts {
   TermsAndConditionsTexts._();
 
-  static const String headerTitle = 'اتفاقية استخدام منظومة';
+  static String getHeaderTitle(BuildContext context) => S.of(context).termsHeaderTitle;
   
-  static const List<Map<String, String>> policyItems = [
-    {
-      'title': 'نطاق الاستخدام',
-      'description': 'تُستخدم منظومة Sparko لتنظيم وإدارة المسارات التدريبية والمهنية، ومتابعة التقدم وإصدار التقارير وفق الأنظمة المعتمدة.',
-    },
-    {
-      'title': 'الهوية والبيانات',
-      'description': 'تلتزم بإدخال بيانات صحيحة ومحدثة، وتتحمل المسؤولية الكاملة عن جميع الأنشطة التي تتم عبر حسابك أو معرفك داخل المنظومة.',
-    },
-    {
-      'title': 'الخصوصية وحماية المعلومات',
-      'description': 'تُستخدم بياناتك لأغراض تشغيل المنظومة وتحسين خدماتها، وتلتزم Sparko باتخاذ الإجراءات التقنية المناسبة لحماية المعلومات.',
-    },
-    {
-      'title': 'الاستخدام المهني',
-      'description': 'تتعهد باستخدام المنظومة بشكل مسؤول، ويُمنع أي استخدام يسيء للجهات أو يؤثر على مصداقية النظام أو مستخدميه.',
-    },
-    {
-      'title': 'الاشتراكات والخدمات',
-      'description': 'قد تتطلب بعض خدمات Sparko اشتراكًا مدفوعًا وفق السياسات المعتمدة داخل المنظومة.',
-    },
-    {
-      'title': 'حدود المسؤولية',
-      'description': 'تعمل Sparko كمنظومة تنظيم وإدارة رقمية، ولا تتحمل مسؤولية القرارات التي تُتخذ بناءً على مخرجات النظام خارج نطاق تشغيله.',
-    },
-    {
-      'title': 'تعليق أو إنهاء الحساب',
-      'description': 'يحق لإدارة Sparko تعليق أو إيقاف حسابك في حال مخالفة الشروط أو إساءة استخدام المنظومة.',
-    },
-    {
-      'title': 'التحديثات',
-      'description': 'تحتفظ Sparko بحق تحديث هذه الاتفاقية، ويُعد استمرار استخدامك للمنظومة موافقة على التحديثات.',
-    },
-  ];
+  static List<Map<String, String>> getPolicyItems(BuildContext context) {
+    final s = S.of(context);
+    return [
+      {
+        'title': s.policyScopeTitle,
+        'description': s.policyScopeDesc,
+      },
+      {
+        'title': s.policyIdentityTitle,
+        'description': s.policyIdentityDesc,
+      },
+      {
+        'title': s.policyPrivacyTitle,
+        'description': s.policyPrivacyDesc,
+      },
+      {
+        'title': s.policyProfessionalTitle,
+        'description': s.policyProfessionalDesc,
+      },
+      {
+        'title': s.policySubscriptionsTitle,
+        'description': s.policySubscriptionsDesc,
+      },
+      {
+        'title': s.policyLiabilityTitle,
+        'description': s.policyLiabilityDesc,
+      },
+      {
+        'title': s.policySuspensionTitle,
+        'description': s.policySuspensionDesc,
+      },
+      {
+        'title': s.policyUpdatesTitle,
+        'description': s.policyUpdatesDesc,
+      },
+    ];
+  }
 }

@@ -16,89 +16,86 @@ class SupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.gray1,
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Reusable Custom App Bar (renders centered title, support icon, and RTL-aligned back button)
-                CustomAppBar(
-                  showBackButton: true,
-                  rightArrow: false, // Sits back button on right side under RTL
-                  showLogo: false,
-                  title: S.of(context).support,
-                  centerTitle: true,
-                  prefixTitleIcon: SvgIcon(
-                    asset: AppAssets.support,
-                    color: AppColors.darkBlack,
-                    width: 24.w,
-                    height: 24.h,
-                  ),
-                  onBack: () => Navigator.of(context).pop(),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Reusable Custom App Bar (renders centered title, support icon, and RTL-aligned back button)
+              CustomAppBar(
+                showBackButton: true,
+                rightArrow: false, // Sits back button on right side under RTL
+                showLogo: false,
+                title: S.of(context).support,
+                centerTitle: true,
+                prefixTitleIcon: SvgIcon(
+                  asset: AppAssets.support,
+                  color: AppColors.darkBlack,
+                  width: 24.w,
+                  height: 24.h,
                 ),
+                onBack: () => Navigator.of(context).pop(),
+              ),
 
-                SizedBox(height: 32.h),
+              SizedBox(height: 32.h),
 
-                // Section Label
-                Text(
-                  S.of(context).contactUs,
-                  style: AppTextStyles.medium14(context).copyWith(
-                    color: AppColors.slateBlack,
-                    fontWeight: FontWeight.bold,
-                  ),
+              // Section Label
+              Text(
+                S.of(context).contactUs,
+                style: AppTextStyles.medium14(context).copyWith(
+                  color: AppColors.slateBlack,
+                  fontWeight: FontWeight.bold,
                 ),
+              ),
 
-                SizedBox(height: 12.h),
+              SizedBox(height: 12.h),
 
-                // 1. Live Chat Card
-                SupportContactTile(
-                  title: S.of(context).liveChat,
-                  subtitle: S.of(context).liveChatHours,
-                  actionText: S.of(context).openChat,
-                  iconAsset: AppAssets.translate,
-                  onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.supportChat);
-                  },
-                ),
+              // 1. Live Chat Card
+              SupportContactTile(
+                title: S.of(context).liveChat,
+                subtitle: S.of(context).liveChatHours,
+                actionText: S.of(context).openChat,
+                iconAsset: AppAssets.translate,
+                onTap: () {
+                  Navigator.pushNamed(context, AppRoutes.supportChat);
+                },
+              ),
 
-                SizedBox(height: 14.h),
+              SizedBox(height: 14.h),
 
-                // 2. Email Support Card
-                SupportContactTile(
-                  title: S.of(context).emailSupport,
-                  subtitle: "support@sparko.sa",
-                  actionText: S.of(context).sendEmail,
-                  iconAsset: AppAssets.notification,
-                  onTap: () {
-                    AppSnackBar.show(
-                      context,
-                      S.of(context).openingEmailApp,
-                      type: AppSnackBarType.success,
-                    );
-                  },
-                ),
+              // 2. Email Support Card
+              SupportContactTile(
+                title: S.of(context).emailSupport,
+                subtitle: "support@sparko.sa",
+                actionText: S.of(context).sendEmail,
+                iconAsset: AppAssets.notification,
+                onTap: () {
+                  AppSnackBar.show(
+                    context,
+                    S.of(context).openingEmailApp,
+                    type: AppSnackBarType.success,
+                  );
+                },
+              ),
 
-                SizedBox(height: 14.h),
+              SizedBox(height: 14.h),
 
-                // 3. Phone Support Card
-                SupportContactTile(
-                  title: S.of(context).phoneSupport,
-                  subtitle: "920-XXX-XXXX",
-                  actionText: S.of(context).callNow,
-                  iconAsset: AppAssets.call,
-                  onTap: () {
-                    AppSnackBar.show(
-                      context,
-                      S.of(context).preparingPhoneCall,
-                      type: AppSnackBarType.success,
-                    );
-                  },
-                ),
-              ],
-            ),
+              // 3. Phone Support Card
+              SupportContactTile(
+                title: S.of(context).phoneSupport,
+                subtitle: "920-XXX-XXXX",
+                actionText: S.of(context).callNow,
+                iconAsset: AppAssets.call,
+                onTap: () {
+                  AppSnackBar.show(
+                    context,
+                    S.of(context).preparingPhoneCall,
+                    type: AppSnackBarType.success,
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),

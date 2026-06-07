@@ -9,6 +9,7 @@ import 'package:sparko/core/widgets/app_dialog_helper.dart';
 import 'package:sparko/core/widgets/pdf_picker_widget.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/tasks/presentation/widgets/task_notes_input_widget.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class TaskSubmissionScreen extends StatefulWidget {
   const TaskSubmissionScreen({super.key, required this.task});
@@ -55,42 +56,40 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
       ),
       backgroundColor: AppColors.white,
       builder: (BuildContext context) {
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Modal Handle Bar
-                Center(
-                  child: Container(
-                    width: 48.w,
-                    height: 4.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.gray3,
-                      borderRadius: BorderRadius.circular(2.r),
-                    ),
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Modal Handle Bar
+              Center(
+                child: Container(
+                  width: 48.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: AppColors.gray3,
+                    borderRadius: BorderRadius.circular(2.r),
                   ),
                 ),
-                SizedBox(height: 20.h),
-                Text(
-                  "رفع ملف المهمة",
-                  textAlign: TextAlign.right,
-                  style: AppTextStyles.semiBold18(context).copyWith(
-                    color: AppColors.slateBlack,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              SizedBox(height: 20.h),
+              Text(
+                S.of(context).uploadTaskFileTitle,
+                textAlign: TextAlign.start,
+                style: AppTextStyles.semiBold18(context).copyWith(
+                  color: AppColors.slateBlack,
+                  fontWeight: FontWeight.bold,
                 ),
-                SizedBox(height: 6.h),
-                Text(
-                  "يرجى اختيار ملف للمحاكاة وتجربة الحالات المطلوبة:",
-                  style: AppTextStyles.regular12(
-                    context,
-                  ).copyWith(color: AppColors.gray4),
-                ),
-                SizedBox(height: 20.h),
+              ),
+              SizedBox(height: 6.h),
+              Text(
+                S.of(context).simulatedFilePickerSubtitle,
+                style: AppTextStyles.regular12(
+                  context,
+                ).copyWith(color: AppColors.gray4),
+              ),
+              SizedBox(height: 20.h),
 
                 // Case 1: Unsupported File (Error Simulation - xlms.analysis_v1)
                 ListTile(
@@ -122,7 +121,7 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
                     ),
                   ),
                   subtitle: Text(
-                    "محاكاة صيغة ملف غير مدعوم مع تنبيه خطأ برتقالي",
+                    S.of(context).simulatedCase1Subtitle,
                     style: AppTextStyles.regular11(
                       context,
                     ).copyWith(color: AppColors.error),
@@ -167,7 +166,7 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
                     ),
                   ),
                   subtitle: Text(
-                    "محاكاة تصميم ممركز بدون زر حذف (حالة نجاح)",
+                    S.of(context).simulatedCase2Subtitle,
                     style: AppTextStyles.regular11(
                       context,
                     ).copyWith(color: AppColors.successGreen),
@@ -182,7 +181,7 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
                 ),
                 SizedBox(height: 12.h),
 
-                // Case 3: Supported PDF File (Full Row with Delete - تقرير_التدريب_النهائي.pdf)
+                // Case 3: Supported PDF File (Full Row with Delete - simulatedCase3FileName)
                 ListTile(
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 12.w,
@@ -205,29 +204,28 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
                     ),
                   ),
                   title: Text(
-                    "تقرير_التدريب_النهائي.pdf",
+                    S.of(context).simulatedCase3FileName,
                     style: AppTextStyles.semiBold14(context).copyWith(
                       color: AppColors.slateBlack,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   subtitle: Text(
-                    "محاكاة تصميم كامل مع زر حذف على اليسار وعلامة صح على اليمين",
+                    S.of(context).simulatedCase3Subtitle,
                     style: AppTextStyles.regular11(
                       context,
                     ).copyWith(color: AppColors.successGreen),
                   ),
                   onTap: () {
                     setState(() {
-                      _uploadedFileName = "تقرير_التدريب_النهائي.pdf";
+                      _uploadedFileName = S.of(context).simulatedCase3FileName;
                       _isFileError = false;
                     });
                     Navigator.pop(context);
                   },
                 ),
                 SizedBox(height: 16.h),
-              ],
-            ),
+            ],
           ),
         );
       },
@@ -245,7 +243,7 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
     if (_uploadedFileName == null) {
       AppSnackBar.show(
         context,
-        "برجاء اختيار ملف تسليم المهمة أولاً للرفع.",
+        S.of(context).pleaseSelectFileFirst,
         type: AppSnackBarType.error,
       );
       return;
@@ -254,7 +252,7 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
     if (_isFileError) {
       AppSnackBar.show(
         context,
-        "لا يمكن تسليم المهمة! يرجى تصحيح الخطأ ورفع صيغة مدعومة.",
+        S.of(context).cannotSubmitFileError,
         type: AppSnackBarType.error,
       );
       return;
@@ -263,14 +261,14 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
     // Success Case - Trigger Premium Dialog Helper
     AppDialogHelper.showSuccessDialog(
       context: context,
-      message: "تم التسليم بنجاح",
+      message: S.of(context).submittedSuccessfully,
       onDismiss: () {
         // Automatically pop back to the dashboard/tasks list screen
         Navigator.of(context).pop(); // Back to Task Details
         Navigator.of(context).pop(); // Back to Daily Tasks List
         AppSnackBar.show(
           context,
-          "تم إرسال تسليم المهمة للمشرف بنجاح.",
+          S.of(context).submissionSentToSupervisor,
           type: AppSnackBarType.success,
         );
       },
@@ -281,55 +279,53 @@ class _TaskSubmissionScreenState extends State<TaskSubmissionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.gray1,
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // App Bar (RTL aligned, right back button)
-                CustomAppBar(
-                  showBackButton: true,
-                  rightArrow: false, // Placed on right under RTL
-                  showLogo: false,
-                  title: "تسليم المهمة",
-                  centerTitle: true,
-                  onBack: () => Navigator.of(context).pop(),
-                ),
-                SizedBox(height: 24.h),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // App Bar (RTL aligned, right back button)
+              CustomAppBar(
+                showBackButton: true,
+                rightArrow: false, // Placed on right under RTL
+                showLogo: false,
+                title: S.of(context).taskSubmissionTitle,
+                centerTitle: true,
+                onBack: () => Navigator.of(context).pop(),
+              ),
+              SizedBox(height: 24.h),
 
-                PdfPickerWidget(
-                  onTap: _showFilePickerDialog,
-                  onClear: _clearUploadedFile,
-                  uploadedFileName: _uploadedFileName,
-                  isFileError: _isFileError,
-                ),
+              PdfPickerWidget(
+                onTap: _showFilePickerDialog,
+                onClear: _clearUploadedFile,
+                uploadedFileName: _uploadedFileName,
+                isFileError: _isFileError,
+              ),
 
-                SizedBox(height: 24.h),
+              SizedBox(height: 24.h),
 
-                // Reusable modular Notes Input Widget
-                TaskNotesInputWidget(
-                  controller: _notesController,
-                  charCount: _charCount,
-                ),
+              // Reusable modular Notes Input Widget
+              TaskNotesInputWidget(
+                controller: _notesController,
+                charCount: _charCount,
+              ),
 
-                Spacer(),
-                // Submit Button
-                CustomButton(
-                  onPressed: _onSubmit,
-                  text: "تأكيد التسليم",
-                  backgroundColor: AppColors.primary,
-                  borderRadius: 16.r,
-                  height: 56.h,
-                ),
-                SizedBox(height: 16.h),
-              ],
-            ),
+              Spacer(),
+              // Submit Button
+              CustomButton(
+                onPressed: _onSubmit,
+                text: S.of(context).confirmSubmissionButtonText,
+                backgroundColor: AppColors.primary,
+                borderRadius: 16.r,
+                height: 56.h,
+              ),
+              SizedBox(height: 16.h),
+            ],
           ),
         ),
       ),
     );
   }
 }
+

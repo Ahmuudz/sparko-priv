@@ -80,7 +80,9 @@ class ProfileMenuTile extends StatelessWidget {
 
             // 3. Trailing Control (on the far-left under RTL)
             trailing ?? Icon(
-              Icons.arrow_back_ios_new_rounded,
+              Directionality.of(context) == TextDirection.rtl
+                  ? Icons.arrow_back_ios_new_rounded
+                  : Icons.arrow_forward_ios_rounded,
               size: 14.sp,
               color: AppColors.gray4.withOpacity(0.5),
             ),

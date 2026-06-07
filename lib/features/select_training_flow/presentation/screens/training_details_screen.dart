@@ -12,7 +12,6 @@ class TrainingDetailsScreen extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.sp),
       child: Row(
-        textDirection: TextDirection.rtl,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -20,7 +19,7 @@ class TrainingDetailsScreen extends StatelessWidget {
             width: 140.sp,
             child: Text(
               title,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.start,
               style: AppTextStyles.semiBold14(
                 context,
               ).copyWith(color: AppColors.gray4, fontWeight: FontWeight.w600),
@@ -30,7 +29,7 @@ class TrainingDetailsScreen extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              textAlign: TextAlign.left,
+              textAlign: TextAlign.end,
               style: AppTextStyles.regular14(
                 context,
               ).copyWith(color: AppColors.gray4),
@@ -56,10 +55,10 @@ class TrainingDetailsScreen extends StatelessWidget {
         border: Border.all(color: AppColors.gray3),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               header,
               style: AppTextStyles.semiBold16(
@@ -76,179 +75,175 @@ class TrainingDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: AppColors.gray1,
-        body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.sp),
-            child: Column(
-              children: [
-                const CustomAppBar(showLogo: false, title: 'تفاصيل التدريب'),
-                SizedBox(height: 16.sp),
+    return Scaffold(
+      backgroundColor: AppColors.gray1,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.sp),
+          child: Column(
+            children: [
+              const CustomAppBar(showLogo: false, title: 'تفاصيل التدريب'),
+              SizedBox(height: 16.sp),
 
-                // Top company card
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.all(16.sp),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16.sp),
-                    gradient: LinearGradient(
-                      begin: Alignment.topRight,
-                      end: Alignment.bottomLeft,
-                      colors: [AppColors.accent, const Color(0xFF17B89C)],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.accent.withOpacity(.12),
-                        blurRadius: 12,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
+              // Top company card
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(16.sp),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16.sp),
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
+                    colors: [AppColors.accent, const Color(0xFF17B89C)],
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      // STC badge — explicit left side (we control position ourselves)
-                      Container(
-                        width: 64.sp,
-                        height: 64.sp,
-                        decoration: BoxDecoration(
-                          color: AppColors.white.withOpacity(.14),
-                          borderRadius: BorderRadius.circular(12.sp),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          'STC',
-                          style: AppTextStyles.semiBold16(
-                            context,
-                          ).copyWith(color: AppColors.white),
-                        ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.accent.withOpacity(.12),
+                      blurRadius: 12,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    // STC badge — explicit left side
+                    Container(
+                      width: 64.sp,
+                      height: 64.sp,
+                      decoration: BoxDecoration(
+                        color: AppColors.white.withOpacity(.14),
+                        borderRadius: BorderRadius.circular(12.sp),
                       ),
-                      SizedBox(width: 12.sp),
-                      // Text column — takes remaining space, text aligned right
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Align(
-                              alignment: Alignment.centerRight,
+                      alignment: Alignment.center,
+                      child: Text(
+                        'STC',
+                        style: AppTextStyles.semiBold16(
+                          context,
+                        ).copyWith(color: AppColors.white),
+                      ),
+                    ),
+                    SizedBox(width: 12.sp),
+                    // Text column
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              'شركة الاتصالات السعودية (stc)',
+                              textAlign: TextAlign.start,
+                              style: AppTextStyles.semiBold16(
+                                context,
+                              ).copyWith(color: AppColors.white),
+                            ),
+                          ),
+                          SizedBox(height: 6.sp),
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              'إدارة هندسة البرمجيات',
+                              textAlign: TextAlign.start,
+                              style: AppTextStyles.regular13(context)
+                                  .copyWith(
+                                    color: AppColors.white.withOpacity(.9),
+                                  ),
+                            ),
+                          ),
+                          SizedBox(height: 8.sp),
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.sp,
+                                vertical: 6.sp,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(.16),
+                                borderRadius: BorderRadius.circular(20.sp),
+                              ),
                               child: Text(
-                                'شركة الاتصالات السعودية (stc)',
-                                textAlign: TextAlign.right,
-                                style: AppTextStyles.semiBold16(
+                                'مقبول',
+                                style: AppTextStyles.medium12(
                                   context,
                                 ).copyWith(color: AppColors.white),
                               ),
                             ),
-                            SizedBox(height: 6.sp),
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: Text(
-                                'إدارة هندسة البرمجيات',
-                                textAlign: TextAlign.right,
-                                style: AppTextStyles.regular13(context)
-                                    .copyWith(
-                                      color: AppColors.white.withOpacity(.9),
-                                    ),
-                              ),
-                            ),
-                            SizedBox(height: 8.sp),
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 10.sp,
-                                  vertical: 6.sp,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(.16),
-                                  borderRadius: BorderRadius.circular(20.sp),
-                                ),
-                                child: Text(
-                                  'مقبول',
-                                  style: AppTextStyles.medium12(
-                                    context,
-                                  ).copyWith(color: AppColors.white),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 16.sp),
-
-                // Info cards
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        _infoCard(context, 'المعلومات الأساسية', [
-                          MapEntry('نوع البرنامج', 'تدريب تعاوني'),
-                          MapEntry('الجهة الأساسية', 'جامعة الملك سعود'),
-                          MapEntry(
-                            'الجهة المستضيفة',
-                            'شركة الاتصالات السعودية',
                           ),
-                          MapEntry('اسم البرنامج', 'هندسة برمجيات'),
-                        ]),
-                        _infoCard(context, 'تفاصيل التوقيت', [
-                          MapEntry('تاريخ بدء التدريب', '01/03/2026'),
-                          MapEntry('تاريخ الانتهاء', '01/06/2026'),
-                          MapEntry('المدة الإجمالية', '3 أشهر'),
-                        ]),
-                        _infoCard(context, 'الموقع والمشرف', [
-                          MapEntry(
-                            'الدولة / المدينة',
-                            'المملكة العربية السعودية / الرياض',
-                          ),
-                          MapEntry(
-                            'العنوان',
-                            'برج المملكة، طريق الملك فهد، الرياض',
-                          ),
-                          MapEntry('المشرف المباشر', 'م. خالد الشمري'),
-                        ]),
-                        SizedBox(height: 80.sp),
-                      ],
-                    ),
-                  ),
-                ),
-
-                // Bottom actions — primary "أكمل الدفع" on the right in RTL
-                Row(
-                  textDirection: TextDirection.rtl,
-                  children: [
-                    Expanded(
-                      child: CustomButton(
-                        onPressed: () {},
-                        text: 'أكمل الدفع',
-                        backgroundColor: AppColors.primary,
-                        textColor: AppColors.white,
-                        borderRadius: 12.sp,
-                        height: 52.sp,
-                      ),
-                    ),
-                    SizedBox(width: 12.sp),
-                    Expanded(
-                      child: CustomButton(
-                        onPressed: () {},
-                        text: 'إلغاء القبول',
-                        backgroundColor: AppColors.white,
-                        textColor: AppColors.neutralBlack,
-                        borderRadius: 12.sp,
-                        height: 52.sp,
+                        ],
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 8.sp),
-              ],
-            ),
+              ),
+              SizedBox(height: 16.sp),
+
+              // Info cards
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      _infoCard(context, 'المعلومات الأساسية', [
+                        MapEntry('نوع البرنامج', 'تدريب تعاوني'),
+                        MapEntry('الجهة الأساسية', 'جامعة الملك سعود'),
+                        MapEntry(
+                          'الجهة المستضيفة',
+                          'شركة الاتصالات السعودية',
+                        ),
+                        MapEntry('اسم البرنامج', 'هندسة برمجيات'),
+                      ]),
+                      _infoCard(context, 'تفاصيل التوقيت', [
+                        MapEntry('تاريخ بدء التدريب', '01/03/2026'),
+                        MapEntry('تاريخ الانتهاء', '01/06/2026'),
+                        MapEntry('المدة الإجمالية', '3 أشهر'),
+                      ]),
+                      _infoCard(context, 'الموقع والمشرف', [
+                        MapEntry(
+                          'الدولة / المدينة',
+                          'المملكة العربية السعودية / الرياض',
+                        ),
+                        MapEntry(
+                          'العنوان',
+                          'برج المملكة، طريق الملك فهد، الرياض',
+                        ),
+                        MapEntry('المشرف المباشر', 'م. خالد الشمري'),
+                      ]),
+                      SizedBox(height: 80.sp),
+                    ],
+                  ),
+                ),
+              ),
+
+              // Bottom actions
+              Row(
+                children: [
+                  Expanded(
+                    child: CustomButton(
+                      onPressed: () {},
+                      text: 'أكمل الدفع',
+                      backgroundColor: AppColors.primary,
+                      textColor: AppColors.white,
+                      borderRadius: 12.sp,
+                      height: 52.sp,
+                    ),
+                  ),
+                  SizedBox(width: 12.sp),
+                  Expanded(
+                    child: CustomButton(
+                      onPressed: () {},
+                      text: 'إلغاء القبول',
+                      backgroundColor: AppColors.white,
+                      textColor: AppColors.neutralBlack,
+                      borderRadius: 12.sp,
+                      height: 52.sp,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 8.sp),
+            ],
           ),
         ),
       ),

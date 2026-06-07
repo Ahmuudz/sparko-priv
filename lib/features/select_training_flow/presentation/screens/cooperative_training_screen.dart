@@ -12,6 +12,7 @@ import 'package:sparko/features/select_training_flow/presentation/cubit/cooperat
 import 'package:sparko/features/select_training_flow/presentation/widgets/cooperative_training_duration_selector.dart';
 import 'package:sparko/features/select_training_flow/presentation/widgets/cooperative_training_input_field.dart';
 import 'package:sparko/features/select_training_flow/presentation/widgets/cooperative_training_upload_tile.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class CooperativeTrainingScreen extends StatefulWidget {
   const CooperativeTrainingScreen({super.key, this.title});
@@ -118,7 +119,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
               children: [
                 Text(
                   title,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: AppTextStyles.semiBold18(
                     context,
                   ).copyWith(color: AppColors.darkBlack),
@@ -149,7 +150,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                         ),
                         child: Text(
                           option,
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.start,
                           style: AppTextStyles.medium14(
                             context,
                           ).copyWith(color: AppColors.darkBlack),
@@ -178,11 +179,9 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
 
     return BlocProvider<CooperativeTrainingCubit>.value(
       value: _cubit,
-      child: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Scaffold(
-          backgroundColor: AppColors.gray1,
-          body: SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.gray1,
+        body: SafeArea(
             child:
                 BlocBuilder<CooperativeTrainingCubit, CooperativeTrainingState>(
                   builder: (context, state) {
@@ -228,7 +227,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
 
                           Text(
                             AppStrings.cooperativeTrainingDurationLabel,
-                            textAlign: TextAlign.right,
+                            textAlign: TextAlign.start,
                             style: AppTextStyles.semiBold13(
                               context,
                             ).copyWith(color: AppColors.darkBlack),
@@ -259,7 +258,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
 
                           Text(
                             AppStrings.cooperativeTrainingDocumentsLabel,
-                            textAlign: TextAlign.right,
+                            textAlign: TextAlign.start,
                             style: AppTextStyles.semiBold13(
                               context,
                             ).copyWith(color: AppColors.darkBlack),
@@ -270,7 +269,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                           CooperativeTrainingUploadTile(
                             title: AppStrings.cooperativeTrainingDocumentOne,
                             subtitle:
-                                state.documentOneName ?? 'اضغط للرفع أو السحب',
+                                state.documentOneName ?? S.of(context).clickToUploadOrDrag,
                             onTap: () => _pickDocument(1),
                             icon: 'assets/icons/export.svg',
                           ),
@@ -280,7 +279,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                           CooperativeTrainingUploadTile(
                             title: AppStrings.cooperativeTrainingDocumentTwo,
                             subtitle:
-                                state.documentTwoName ?? 'اضغط للرفع أو السحب',
+                                state.documentTwoName ?? S.of(context).clickToUploadOrDrag,
                             onTap: () => _pickDocument(2),
                             icon: 'assets/icons/export.svg',
                           ),
@@ -291,7 +290,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                             title: AppStrings.cooperativeTrainingDocumentThree,
                             subtitle:
                                 state.documentThreeName ??
-                                'اضغط للرفع أو السحب',
+                                S.of(context).clickToUploadOrDrag,
                             onTap: () => _pickDocument(3),
                             icon: 'assets/icons/export.svg',
                           ),
@@ -317,7 +316,6 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                 ),
           ),
         ),
-      ),
-    );
+      );
   }
 }

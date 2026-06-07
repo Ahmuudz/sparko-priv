@@ -4,6 +4,7 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/generated/l10n.dart';
 
 /// Reusable and customizable PDF/File Picker container card.
 /// Renders the upload container, selected file chips, dynamic styles (centered vs full row),
@@ -161,55 +162,55 @@ class PdfPickerWidget extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 16.h),
-            Text(
-              "رفع الملفات",
-              style: AppTextStyles.semiBold16(context).copyWith(
-                color: AppColors.slateBlack,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 8.h),
-            Text(
-              "اضغط للتصفح أو اسحب الملف هنا",
-              style: AppTextStyles.regular12(context).copyWith(
-                color: AppColors.gray4,
-              ),
-            ),
-
-            // Render selected file chip if uploaded
-            if (uploadedFileName != null) ...[
-              SizedBox(height: 20.h),
-              _buildFileChip(context),
-            ],
-
-            // Render unsupported warning alert banner if file format has error
-            if (isFileError) ...[
-              SizedBox(height: 16.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Orange text warning
-                  Expanded(
-                    child: Text(
-                      "الملف غير مدعوم برجاء التأكد من الصيغة والمحاولة مرة أخرى.",
-                      textAlign: TextAlign.right,
-                      style: AppTextStyles.medium12(context).copyWith(
-                        color: const Color(0xFFEA580C), // Orange text
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                  // Orange triangle warning icon
-                  Icon(
-                    Icons.warning_amber_rounded,
-                    color: const Color(0xFFEA580C),
-                    size: 20.sp,
-                  ),
-                ],
-              ),
-            ],
+             SizedBox(height: 16.h),
+             Text(
+               S.of(context).pdfPickerTitle,
+               style: AppTextStyles.semiBold16(context).copyWith(
+                 color: AppColors.slateBlack,
+                 fontWeight: FontWeight.bold,
+               ),
+             ),
+             SizedBox(height: 8.h),
+             Text(
+               S.of(context).pdfPickerSubtitle,
+               style: AppTextStyles.regular12(context).copyWith(
+                 color: AppColors.gray4,
+               ),
+             ),
+ 
+             // Render selected file chip if uploaded
+             if (uploadedFileName != null) ...[
+               SizedBox(height: 20.h),
+               _buildFileChip(context),
+             ],
+ 
+             // Render unsupported warning alert banner if file format has error
+             if (isFileError) ...[
+               SizedBox(height: 16.h),
+               Row(
+                 mainAxisAlignment: MainAxisAlignment.center,
+                 children: [
+                   // Orange text warning
+                   Expanded(
+                     child: Text(
+                       S.of(context).pdfPickerUnsupportedWarning,
+                       textAlign: TextAlign.start,
+                       style: AppTextStyles.medium12(context).copyWith(
+                         color: const Color(0xFFEA580C), // Orange text
+                         fontWeight: FontWeight.w500,
+                       ),
+                     ),
+                   ),
+                   SizedBox(width: 8.w),
+                   // Orange triangle warning icon
+                   Icon(
+                     Icons.warning_amber_rounded,
+                     color: const Color(0xFFEA580C),
+                     size: 20.sp,
+                   ),
+                 ],
+               ),
+             ],
           ],
         ),
       ),

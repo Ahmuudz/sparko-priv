@@ -13,53 +13,50 @@ class SuccessView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: AppColors.white,
-        body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 8.sp),
-                child: SvgIcon(
-                  asset: AppAssets.logo,
-                  height: 40.sp,
-                  width: 84.56.sp,
-                  color: AppColors.primary,
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 8.sp),
+              child: SvgIcon(
+                asset: AppAssets.logo,
+                height: 40.sp,
+                width: 84.56.sp,
+                color: AppColors.primary,
+              ),
+            ),
+            Expanded(
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      AppAssets.success,
+                      height: 200.sp,
+                      width: 200.sp,
+                    ),
+                    SizedBox(height: 16.sp),
+                    Text(
+                      title,
+                      style: AppTextStyles.semiBold24(
+                        context,
+                      ).copyWith(color: AppColors.darkBlack),
+                    ),
+                    SizedBox(height: 10.sp),
+                    Text(
+                      subtitle,
+                      style: AppTextStyles.regular14(
+                        context,
+                      ).copyWith(color: AppColors.gray4),
+                    ),
+                  ],
                 ),
               ),
-              Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        AppAssets.success,
-                        height: 200.sp,
-                        width: 200.sp,
-                      ),
-                      SizedBox(height: 16.sp),
-                      Text(
-                        title,
-                        style: AppTextStyles.semiBold24(
-                          context,
-                        ).copyWith(color: AppColors.darkBlack),
-                      ),
-                      SizedBox(height: 10.sp),
-                      Text(
-                        subtitle,
-                        style: AppTextStyles.regular14(
-                          context,
-                        ).copyWith(color: AppColors.gray4),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

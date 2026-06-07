@@ -2,7 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sparko/core/auth/registration_flow_cache.dart';
+import 'package:sparko/core/localization/locale_cubit.dart';
 import 'package:sparko/core/network/network_info.dart';
 import 'package:sparko/core/utils/constants.dart';
 import 'package:sparko/features/auth/data/datasource/auth_remote_data_source.dart';
@@ -25,6 +27,11 @@ final GetIt sl = GetIt.instance;
 /// Registers app-wide dependencies.
 Future<void> configureDependencies() async {
   // Core
+  final sharedPreferences = await SharedPreferences.getInstance();
+  sl.registerSingleton<SharedPreferences>(sharedPreferences);
+
+  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl<SharedPreferences>()));
+
   sl.registerLazySingleton<RegistrationFlowCache>(
     () => RegistrationFlowCache(),
   );

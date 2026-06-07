@@ -62,15 +62,14 @@ class TrainingProgramOptionCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
-                textDirection: TextDirection.rtl,
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
                     width: 48.sp,
                     height: 48.sp,
                     decoration: BoxDecoration(
-                      color: AppColors.offWhite,
-                      borderRadius: BorderRadius.circular(12.r),
+                       color: AppColors.offWhite,
+                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     alignment: Alignment.center,
                     child: Text(
@@ -82,14 +81,14 @@ class TrainingProgramOptionCard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 12.sp),
-                  // Title and subtitle (right side)
+                  // Title and subtitle
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           option.title,
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.start,
                           style: AppTextStyles.semiBold14(context).copyWith(
                             color: AppColors.darkBlack,
                             fontWeight: FontWeight.w700,
@@ -98,7 +97,7 @@ class TrainingProgramOptionCard extends StatelessWidget {
                         SizedBox(height: 6.sp),
                         Text(
                           option.description,
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.start,
                           style: AppTextStyles.medium12(context).copyWith(
                             color: AppColors.darkBlack.withOpacity(0.55),
                           ),
@@ -110,7 +109,7 @@ class TrainingProgramOptionCard extends StatelessWidget {
                   // Avatar / company initials
                   SizedBox(width: AppSpacing.sm.sp),
 
-                  // Selection checkbox (leftmost)
+                  // Selection checkbox
                   CustomCheckRadio(
                     isSelected: isSelected,
                     size: 22,
@@ -122,7 +121,6 @@ class TrainingProgramOptionCard extends StatelessWidget {
               SizedBox(height: 12.sp),
 
               Row(
-                textDirection: TextDirection.rtl,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   if (option.chips.isNotEmpty)
@@ -136,7 +134,9 @@ class TrainingProgramOptionCard extends StatelessWidget {
                       ),
                       SizedBox(width: 6.sp),
                       Text(
-                        'الرياض، السعودية',
+                        Localizations.localeOf(context).languageCode == 'ar'
+                            ? 'الرياض، السعودية'
+                            : 'Riyadh, Saudi Arabia',
                         style: AppTextStyles.medium12(
                           context,
                         ).copyWith(color: AppColors.darkBlack.withOpacity(0.6)),

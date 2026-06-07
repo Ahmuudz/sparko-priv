@@ -89,7 +89,7 @@ class AlertItemTile extends StatelessWidget {
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                     ),
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                   ),
                   SizedBox(height: 4.h),
                   Text(
@@ -98,7 +98,7 @@ class AlertItemTile extends StatelessWidget {
                       color: AppColors.darkBlack.withOpacity(0.5),
                       fontSize: 14.sp,
                     ),
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                   ),
                   SizedBox(height: 6.h),
                   Text(
@@ -107,7 +107,7 @@ class AlertItemTile extends StatelessWidget {
                       color: AppColors.darkBlack.withOpacity(0.4),
                       fontSize: 12.sp,
                     ),
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                   ),
                 ],
               ),

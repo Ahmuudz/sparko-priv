@@ -50,7 +50,6 @@ class EntryPage extends StatelessWidget {
               Text(
                 S.of(context).entryDescription,
                 textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
                 style: AppTextStyles.regular12(context).copyWith(
                   color: AppColors.darkBlack.withOpacity(0.5),
                   fontSize: 12.sp,
@@ -60,7 +59,7 @@ class EntryPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(4, (index) {
-                  final isActive = index == 0;
+                  final isActive = index == 3;
                   return Container(
                     margin: EdgeInsets.symmetric(horizontal: 4.sp),
                     width: isActive ? 28.sp : 8.sp,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class TodayTasksCard extends StatelessWidget {
   const TodayTasksCard({
@@ -61,7 +62,7 @@ class TodayTasksCard extends StatelessWidget {
                   if (hasActiveTraining) ...[
                     SizedBox(height: 2.h),
                     Text(
-                      "مهام اليوم",
+                      S.of(context).homeTodayTasks,
                       style: AppTextStyles.semiBold20(context).copyWith(
                         color: AppColors.white,
                         fontSize: 20.sp,
@@ -105,7 +106,7 @@ class TodayTasksCard extends StatelessWidget {
           if (!hasActiveTraining) ...[
             SizedBox(height: 28.h),
             Text(
-              "لا توجد مهام حالياً",
+              S.of(context).homeNoTasksToday,
               style: AppTextStyles.semiBold24(context).copyWith(
                 color: AppColors.white,
                 fontSize: 24.sp,
@@ -115,7 +116,7 @@ class TodayTasksCard extends StatelessWidget {
             ),
             SizedBox(height: 6.h),
             Text(
-              "لست ملتحق ببرنامج تدريب ميداني حالياً",
+              S.of(context).homeNotEnrolled,
               style: AppTextStyles.regular14(context).copyWith(
                 color: AppColors.white.withOpacity(0.8),
                 fontSize: 14.sp,
@@ -134,7 +135,7 @@ class TodayTasksCard extends StatelessWidget {
                   child: _buildStatBox(
                     context: context,
                     value: totalTasks.toString(),
-                    label: "المهام",
+                    label: S.of(context).homeStatTasks,
                   ),
                 ),
                 SizedBox(width: 12.w),
@@ -144,7 +145,7 @@ class TodayTasksCard extends StatelessWidget {
                   child: _buildStatBox(
                     context: context,
                     value: inProgressTasks.toString(),
-                    label: "قيد العمل",
+                    label: S.of(context).homeStatInProgress,
                   ),
                 ),
                 SizedBox(width: 12.w),
@@ -154,7 +155,7 @@ class TodayTasksCard extends StatelessWidget {
                   child: _buildStatBox(
                     context: context,
                     value: completedTasks.toString(),
-                    label: "منجز",
+                    label: S.of(context).homeStatCompleted,
                   ),
                 ),
               ],
@@ -177,7 +178,7 @@ class TodayTasksCard extends StatelessWidget {
                   elevation: 0,
                 ),
                 child: Text(
-                  "ابدأ مهام اليوم",
+                  S.of(context).homeStartTasks,
                   style: AppTextStyles.semiBold16(context).copyWith(
                     color: AppColors.secondary,
                     fontSize: 16.sp,
