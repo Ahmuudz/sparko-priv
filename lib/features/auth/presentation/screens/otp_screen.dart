@@ -16,9 +16,6 @@ import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_state.dart';
 import 'package:sparko/features/auth/presentation/models/password_reset_flow_args.dart';
-import 'package:sparko/features/auth/presentation/screens/rejected_screen.dart';
-import 'package:sparko/features/auth/presentation/screens/registration_success_screen.dart';
-import 'package:sparko/features/auth/presentation/screens/waiting_for_approve_screen.dart';
 import 'package:sparko/features/auth/presentation/widgets/otp_input_field.dart';
 
 class OtpScreen extends StatefulWidget {
@@ -33,7 +30,6 @@ class OtpScreen extends StatefulWidget {
 class _OtpScreenState extends State<OtpScreen> {
   late final AuthCubit _authCubit;
   String _otpCode = '';
-  bool _isVerifying = false;
 
   static const int _resendDurationSeconds = 62;
   late Timer _resendTimer;
@@ -80,11 +76,6 @@ class _OtpScreenState extends State<OtpScreen> {
 
   Future<void> _onResend() async {
     if (!_canResend) return;
-    if (mounted) {
-      setState(() {
-        _isVerifying = false;
-      });
-    }
     if (_identifier.isEmpty) {
       AppSnackBar.show(
         context,
@@ -116,10 +107,6 @@ class _OtpScreenState extends State<OtpScreen> {
       return;
     }
 
-    setState(() {
-      _isVerifying = true;
-    });
-
     if (_isResetFlow) {
       Navigator.of(context).pushReplacementNamed(
         AppRoutes.resetPassword,
@@ -145,20 +132,33 @@ class _OtpScreenState extends State<OtpScreen> {
   Widget build(BuildContext context) {
     return BlocProvider<AuthCubit>.value(
         value: _authCubit,
-        child: BlocBuilder<AuthCubit, AuthState>(
+        child: BlocConsumer<AuthCubit, AuthState>(
+          listener: (context, state) {
+            if (state.status == AuthStatus.error) {
+              AppSnackBar.show(
+                context,
+                state.message ?? AppStrings.genericError,
+                type: AppSnackBarType.error,
+              );
+            }
+            if (state.status == AuthStatus.success) {
+              if (!_isResetFlow) {
+                AppSnackBar.show(
+                  context,
+                  AppStrings.otpSuccessMessage,
+                  type: AppSnackBarType.success,
+                  duration: const Duration(seconds: 2),
+                );
+                Future<void>.delayed(const Duration(milliseconds: 480), () {
+                  if (!context.mounted) return;
+                  Navigator.of(context).pushReplacementNamed(
+                    AppRoutes.waitingForApproveScreen,
+                  );
+                });
+              }
+            }
+          },
           builder: (context, state) {
-            if (_isVerifying && state.status == AuthStatus.loading) {
-              return const WaitingForApproveScreen();
-            }
-
-            if (_isVerifying && state.status == AuthStatus.success) {
-              return const RegistrationSuccessScreen();
-            }
-
-            if (_isVerifying && state.status == AuthStatus.error) {
-              return const RejectedScreen();
-            }
-
             return Scaffold(
               backgroundColor: AppColors.white,
               body: SafeArea(
