@@ -6,6 +6,8 @@ import 'package:sparko/features/auth/presentation/screens/login_success_screen.d
 import 'package:sparko/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_step_three_screen.dart';
 import 'package:sparko/features/auth/presentation/screens/registration_success_screen.dart';
+import 'package:sparko/features/auth/presentation/screens/rejected_screen.dart';
+import 'package:sparko/features/auth/presentation/screens/waiting_for_approve_screen.dart';
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/training_details_screen.dart';
@@ -66,6 +68,8 @@ class AppRoutes {
   static const String support = '/support';
   static const String privacyAndSecurity = '/privacy-and-security';
   static const String supportChat = '/support-chat';
+  static const String waitingForApproveScreen = '/waiting-for-approve';
+  static const String rejectedScreen = '/rejected';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -137,24 +141,18 @@ class AppRoutes {
           builder: (_) => const LoginSuccessScreen(),
         );
       case dashboard:
-        return MaterialPageRoute<void>(
-          builder: (_) => const DashboardScreen(),
-        );
+        return MaterialPageRoute<void>(builder: (_) => const DashboardScreen());
       case alerts:
-        return MaterialPageRoute<void>(
-          builder: (_) => const AlertsPage(),
-        );
+        return MaterialPageRoute<void>(builder: (_) => const AlertsPage());
       case taskDetails:
         return MaterialPageRoute<void>(
-          builder: (_) => TaskDetailsScreen(
-            task: settings.arguments as TaskItem,
-          ),
+          builder: (_) =>
+              TaskDetailsScreen(task: settings.arguments as TaskItem),
         );
       case taskSubmission:
         return MaterialPageRoute<void>(
-          builder: (_) => TaskSubmissionScreen(
-            task: settings.arguments as TaskItem,
-          ),
+          builder: (_) =>
+              TaskSubmissionScreen(task: settings.arguments as TaskItem),
         );
       case accountDetails:
         return MaterialPageRoute<void>(
@@ -165,9 +163,7 @@ class AppRoutes {
           builder: (_) => const LanguageSelectionScreen(),
         );
       case support:
-        return MaterialPageRoute<void>(
-          builder: (_) => const SupportScreen(),
-        );
+        return MaterialPageRoute<void>(builder: (_) => const SupportScreen());
       case privacyAndSecurity:
         return MaterialPageRoute<void>(
           builder: (_) => const PrivacyAndSecurityScreen(),
@@ -188,6 +184,13 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           builder: (_) => const TrainingDetailsScreen(),
         );
+      case waitingForApproveScreen:
+        return MaterialPageRoute<void>(
+          builder: (_) => const WaitingForApproveScreen(),
+        );
+      case rejectedScreen:
+        return MaterialPageRoute<void>(builder: (_) => const RejectedScreen());
+
       default:
         return MaterialPageRoute(
           builder: (_) =>
