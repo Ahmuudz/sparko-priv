@@ -290,7 +290,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Too short",
     ),
     "mobileNumberRequired": MessageLookupByLibrary.simpleMessage("Required"),
-    "mockDate": MessageLookupByLibrary.simpleMessage("Sunday, March 19, 2026"),
+    "mockDate": MessageLookupByLibrary.simpleMessage("March 20"),
+    "mockFullDate": MessageLookupByLibrary.simpleMessage(
+      "Sunday, March 19, 2026",
+    ),
     "mockSpecialty": MessageLookupByLibrary.simpleMessage(
       "STC . Software Engineering",
     ),
@@ -628,6 +631,101 @@ class MessageLookup extends MessageLookupByLibrary {
       "First reply,\nGive me a few minutes to understand your issue",
     ),
     "toExplore": MessageLookupByLibrary.simpleMessage("To Explore"),
+    "trainingDetailsAcceptStatus": MessageLookupByLibrary.simpleMessage(
+      "Accepted",
+    ),
+    "trainingDetailsAddress": MessageLookupByLibrary.simpleMessage("Address"),
+    "trainingDetailsAddressValue": MessageLookupByLibrary.simpleMessage(
+      "Kingdom Tower, King Fahd Road, Riyadh",
+    ),
+    "trainingDetailsBackToHome": MessageLookupByLibrary.simpleMessage(
+      "Back to Home",
+    ),
+    "trainingDetailsBasicInfo": MessageLookupByLibrary.simpleMessage(
+      "Basic Information",
+    ),
+    "trainingDetailsCancelAcceptance": MessageLookupByLibrary.simpleMessage(
+      "Cancel Acceptance",
+    ),
+    "trainingDetailsCancellationMessage": MessageLookupByLibrary.simpleMessage(
+      "Your acceptance has been cancelled as requested",
+    ),
+    "trainingDetailsCompanyStc": MessageLookupByLibrary.simpleMessage(
+      "Saudi Telecom Company (stc)",
+    ),
+    "trainingDetailsContinuePayment": MessageLookupByLibrary.simpleMessage(
+      "Continue Payment",
+    ),
+    "trainingDetailsCooperative": MessageLookupByLibrary.simpleMessage(
+      "Cooperative Training",
+    ),
+    "trainingDetailsCountryCity": MessageLookupByLibrary.simpleMessage(
+      "Country / City",
+    ),
+    "trainingDetailsCountryValue": MessageLookupByLibrary.simpleMessage(
+      "Saudi Arabia / Riyadh",
+    ),
+    "trainingDetailsDuration": MessageLookupByLibrary.simpleMessage(
+      "Total Duration",
+    ),
+    "trainingDetailsDurationValue": MessageLookupByLibrary.simpleMessage(
+      "3 months",
+    ),
+    "trainingDetailsEndDate": MessageLookupByLibrary.simpleMessage("End Date"),
+    "trainingDetailsEndDateValue": MessageLookupByLibrary.simpleMessage(
+      "01/06/2026",
+    ),
+    "trainingDetailsEngineeringDept": MessageLookupByLibrary.simpleMessage(
+      "Software Engineering Department",
+    ),
+    "trainingDetailsHostingOrg": MessageLookupByLibrary.simpleMessage(
+      "Hosting Organization",
+    ),
+    "trainingDetailsKingSaud": MessageLookupByLibrary.simpleMessage(
+      "King Saud University",
+    ),
+    "trainingDetailsLocation": MessageLookupByLibrary.simpleMessage(
+      "Training Location",
+    ),
+    "trainingDetailsLocationSupervisor": MessageLookupByLibrary.simpleMessage(
+      "Location and Supervisor",
+    ),
+    "trainingDetailsPrimaryOrg": MessageLookupByLibrary.simpleMessage(
+      "Primary Organization",
+    ),
+    "trainingDetailsProgramName": MessageLookupByLibrary.simpleMessage(
+      "Program Name",
+    ),
+    "trainingDetailsProgramType": MessageLookupByLibrary.simpleMessage(
+      "Program Type",
+    ),
+    "trainingDetailsSaudiTelecom": MessageLookupByLibrary.simpleMessage(
+      "Saudi Telecom Company",
+    ),
+    "trainingDetailsSoftwareEng": MessageLookupByLibrary.simpleMessage(
+      "Software Engineering",
+    ),
+    "trainingDetailsStartDate": MessageLookupByLibrary.simpleMessage(
+      "Training Start Date",
+    ),
+    "trainingDetailsStartDateValue": MessageLookupByLibrary.simpleMessage(
+      "01/03/2026",
+    ),
+    "trainingDetailsSupervisor": MessageLookupByLibrary.simpleMessage(
+      "Direct Supervisor",
+    ),
+    "trainingDetailsSupervisorValue": MessageLookupByLibrary.simpleMessage(
+      "Eng. Khaled Al-Shammari",
+    ),
+    "trainingDetailsTapToAccess": MessageLookupByLibrary.simpleMessage(
+      "Tap to Access",
+    ),
+    "trainingDetailsTimingDetails": MessageLookupByLibrary.simpleMessage(
+      "Timing Details",
+    ),
+    "trainingDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Training Details",
+    ),
     "trainingFocus": MessageLookupByLibrary.simpleMessage(
       "Training focuses on",
     ),

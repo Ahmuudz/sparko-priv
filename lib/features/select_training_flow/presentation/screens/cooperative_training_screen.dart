@@ -182,140 +182,130 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
       child: Scaffold(
         backgroundColor: AppColors.gray1,
         body: SafeArea(
-            child:
-                BlocBuilder<CooperativeTrainingCubit, CooperativeTrainingState>(
-                  builder: (context, state) {
-                    return SingleChildScrollView(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: AppSpacing.lg.sp,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SizedBox(height: 8.sp),
+          child:
+              BlocBuilder<CooperativeTrainingCubit, CooperativeTrainingState>(
+                builder: (context, state) {
+                  return SingleChildScrollView(
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg.sp),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(height: 8.sp),
 
-                          CustomAppBar(
-                            showBackButton: true,
-                            rightArrow: false,
-                            showLogo: false,
-                            title: appBarTitle,
-                          ),
+                        CustomAppBar(
+                          showBackButton: true,
+                          rightArrow: false,
+                          showLogo: false,
+                          title: appBarTitle,
+                        ),
 
-                          SizedBox(height: 28.sp),
+                        SizedBox(height: 28.sp),
 
-                          CooperativeTrainingInputField(
-                            label: AppStrings
-                                .cooperativeTrainingSpecializationLabel,
-                            hint: AppStrings
-                                .cooperativeTrainingSpecializationHint,
-                            value: state.selectedSpecialization,
-                            onTap: _pickSpecialization,
-                            icon: Icons.arrow_drop_down_sharp,
-                          ),
+                        CooperativeTrainingInputField(
+                          label:
+                              AppStrings.cooperativeTrainingSpecializationLabel,
+                          hint:
+                              AppStrings.cooperativeTrainingSpecializationHint,
+                          value: state.selectedSpecialization,
+                          onTap: _pickSpecialization,
+                          icon: Icons.arrow_drop_down_sharp,
+                        ),
 
-                          SizedBox(height: 16.sp),
+                        SizedBox(height: 16.sp),
 
-                          CooperativeTrainingInputField(
-                            label: AppStrings.cooperativeTrainingScopeLabel,
-                            hint: AppStrings.cooperativeTrainingScopeHint,
-                            value: state.selectedScope,
-                            onTap: _pickScope,
-                            icon: Icons.arrow_drop_down_sharp,
-                          ),
+                        CooperativeTrainingInputField(
+                          label: AppStrings.cooperativeTrainingScopeLabel,
+                          hint: AppStrings.cooperativeTrainingScopeHint,
+                          value: state.selectedScope,
+                          onTap: _pickScope,
+                          icon: Icons.arrow_drop_down_sharp,
+                        ),
 
-                          SizedBox(height: 16.sp),
+                        SizedBox(height: 16.sp),
 
-                          Text(
-                            AppStrings.cooperativeTrainingDurationLabel,
-                            textAlign: TextAlign.start,
-                            style: AppTextStyles.semiBold13(
+                        Text(
+                          AppStrings.cooperativeTrainingDurationLabel,
+                          textAlign: TextAlign.start,
+                          style: AppTextStyles.semiBold13(
+                            context,
+                          ).copyWith(color: AppColors.darkBlack),
+                        ),
+
+                        SizedBox(height: AppSpacing.xs.sp),
+
+                        CooperativeTrainingDurationSelector(
+                          options:
+                              AppStrings.cooperativeTrainingDurationOptions,
+                          selectedIndex: state.selectedDurationIndex,
+                          onChanged: _cubit.selectDuration,
+                        ),
+
+                        SizedBox(height: 16.sp),
+
+                        Text(
+                          AppStrings.cooperativeTrainingDocumentsLabel,
+                          textAlign: TextAlign.start,
+                          style: AppTextStyles.semiBold13(
+                            context,
+                          ).copyWith(color: AppColors.darkBlack),
+                        ),
+
+                        SizedBox(height: AppSpacing.xs.sp),
+
+                        CooperativeTrainingUploadTile(
+                          title: AppStrings.cooperativeTrainingDocumentOne,
+                          subtitle:
+                              state.documentOneName ??
+                              S.of(context).clickToUploadOrDrag,
+                          onTap: () => _pickDocument(1),
+                          icon: 'assets/icons/export.svg',
+                        ),
+
+                        SizedBox(height: 12.sp),
+
+                        CooperativeTrainingUploadTile(
+                          title: AppStrings.cooperativeTrainingDocumentTwo,
+                          subtitle:
+                              state.documentTwoName ??
+                              S.of(context).clickToUploadOrDrag,
+                          onTap: () => _pickDocument(2),
+                          icon: 'assets/icons/export.svg',
+                        ),
+
+                        SizedBox(height: 12.sp),
+
+                        CooperativeTrainingUploadTile(
+                          title: AppStrings.cooperativeTrainingDocumentThree,
+                          subtitle:
+                              state.documentThreeName ??
+                              S.of(context).clickToUploadOrDrag,
+                          onTap: () => _pickDocument(3),
+                          icon: 'assets/icons/export.svg',
+                        ),
+
+                        SizedBox(height: 185.sp),
+
+                        CustomButton(   
+                          height: 48.sp,
+                          backgroundColor: AppColors.primary,
+                          onPressed: () {
+                            _showPlaceholderMessage('تم حفظ البيانات');
+                            Navigator.of(
                               context,
-                            ).copyWith(color: AppColors.darkBlack),
-                          ),
-
-                          SizedBox(height: AppSpacing.xs.sp),
-
-                          CooperativeTrainingDurationSelector(
-                            options:
-                                AppStrings.cooperativeTrainingDurationOptions,
-                            selectedIndex: state.selectedDurationIndex,
-                            onChanged: _cubit.selectDuration,
-                          ),
-
-                          SizedBox(height: 16.sp),
-
-                          CooperativeTrainingInputField(
-                            label: AppStrings.cooperativeTrainingStartDateLabel,
-                            hint: AppStrings.cooperativeTrainingStartDateHint,
-                            value: state.selectedStartDate == null
-                                ? null
-                                : _selectedStartDateLabel(state),
-                            icon: Icons.calendar_month_outlined,
-                            onTap: _pickStartDate,
-                          ),
-
-                          SizedBox(height: 16.sp),
-
-                          Text(
-                            AppStrings.cooperativeTrainingDocumentsLabel,
-                            textAlign: TextAlign.start,
-                            style: AppTextStyles.semiBold13(
-                              context,
-                            ).copyWith(color: AppColors.darkBlack),
-                          ),
-
-                          SizedBox(height: AppSpacing.xs.sp),
-
-                          CooperativeTrainingUploadTile(
-                            title: AppStrings.cooperativeTrainingDocumentOne,
-                            subtitle:
-                                state.documentOneName ?? S.of(context).clickToUploadOrDrag,
-                            onTap: () => _pickDocument(1),
-                            icon: 'assets/icons/export.svg',
-                          ),
-
-                          SizedBox(height: 12.sp),
-
-                          CooperativeTrainingUploadTile(
-                            title: AppStrings.cooperativeTrainingDocumentTwo,
-                            subtitle:
-                                state.documentTwoName ?? S.of(context).clickToUploadOrDrag,
-                            onTap: () => _pickDocument(2),
-                            icon: 'assets/icons/export.svg',
-                          ),
-
-                          SizedBox(height: 12.sp),
-
-                          CooperativeTrainingUploadTile(
-                            title: AppStrings.cooperativeTrainingDocumentThree,
-                            subtitle:
-                                state.documentThreeName ??
-                                S.of(context).clickToUploadOrDrag,
-                            onTap: () => _pickDocument(3),
-                            icon: 'assets/icons/export.svg',
-                          ),
-
-                          SizedBox(height: 100.sp),
-
-                          CustomButton(
-                            height: 48.sp,
-                            backgroundColor: AppColors.primary,
-                            onPressed: () {
-                              _showPlaceholderMessage('تم حفظ البيانات');
-                              Navigator.of(context).pushNamed('/field-training-opportunities');
-                            },
-                            text: AppStrings.buttonSaveAndContinue,
-                            textStyle: AppTextStyles.semiBold16(
-                              context,
-                            ).copyWith(color: AppColors.white),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-          ),
+                            ).pushNamed('/field-training-opportunities');
+                          },
+                          text: AppStrings.buttonSaveAndContinue,
+                          textStyle: AppTextStyles.semiBold16(
+                            context,
+                          ).copyWith(color: AppColors.white),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
         ),
-      );
+      ),
+    );
   }
 }

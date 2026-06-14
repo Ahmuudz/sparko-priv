@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/svg_icon.dart';
 
 class NumberedSelectionCard extends StatelessWidget {
   const NumberedSelectionCard({
@@ -29,21 +30,32 @@ class NumberedSelectionCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(14.r),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // drag handle
             Container(
-              margin: EdgeInsets.only(right: 12.sp),
-              child: Icon(
-                Icons.drag_handle,
-                color: AppColors.gray4,
-                size: 18.sp,
+              width: 36.sp,
+              height: 36.sp,
+              decoration: BoxDecoration(
+                color: AppColors.gray3,
+                borderRadius: BorderRadius.circular(18.r),
+                border: Border.all(color: AppColors.gray3, width: 1),
+              ),
+              child: Center(
+                child: Text(
+                  index.toString(),
+                  style: AppTextStyles.semiBold13(
+                    context,
+                  ).copyWith(color: AppColors.darkBlack),
+                ),
               ),
             ),
+
             // main texts (RTL-aligned)
+            SizedBox(width: 12.sp),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
@@ -66,23 +78,14 @@ class NumberedSelectionCard extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(width: 12.sp),
-            // numbered badge
+
             Container(
-              width: 36.sp,
-              height: 36.sp,
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(18.r),
-                border: Border.all(color: AppColors.gray3, width: 1),
-              ),
-              child: Center(
-                child: Text(
-                  index.toString(),
-                  style: AppTextStyles.semiBold13(
-                    context,
-                  ).copyWith(color: AppColors.darkBlack),
-                ),
+              margin: EdgeInsets.only(right: 12.sp),
+              child: SvgIcon(
+                asset: 'assets/icons/sort.svg',
+                height: 20.sp,
+                width: 20.sp,
+                color: AppColors.gray4,
               ),
             ),
           ],

@@ -53,58 +53,76 @@ class _SelectYourTrainingProgramScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: AppColors.white,
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg.sp),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(height: AppSpacing.lg.sp),
-                CustomAppBar(
-                  showBackButton: true,
-                  rightArrow: false,
-                  showLogo: false,
-                  title: AppStrings.customAppBarStartChoosingTitle,
-                ),
-                SizedBox(height: 28.sp),
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.xxl.sp),
+          child: Center(
+            child: SizedBox(
+              width: 398.sp,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(height: AppSpacing.xxl.sp),
 
-                Column(
-                  children: [
-                    for (int index = 0; index < _options.length; index++) ...[
-                      TrainingProgramOptionCard(
-                        option: _options[index],
-                        isSelected: _selectedIndex == index,
-                        onTap: () {
-                          setState(() {
-                            _selectedIndex = index;
-                          });
-                        },
-                      ),
-                      if (index != _options.length - 1) SizedBox(height: 16.sp),
+                  // Page title (matches Figma frame)
+                  Text(
+                    'اختر مسارك التدريبي',
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.semiBold20(context).copyWith(
+                      color: AppColors.darkBlack,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 16.sp),
+
+                  // Options list
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (int index = 0; index < _options.length; index++) ...[
+                        TrainingProgramOptionCard(
+                          option: _options[index],
+                          isSelected: _selectedIndex == index,
+                          onTap: () {
+                            setState(() {
+                              _selectedIndex = index;
+                            });
+                          },
+                        ),
+                        if (index != _options.length - 1) SizedBox(height: 16.sp),
+                      ],
                     ],
-                  ],
-                ),
-                SizedBox(height: 28.sp),
-                CustomButton(
-                  height: 48.sp,
-                  backgroundColor: AppColors.primary,
-                  onPressed: () {
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.cooperativeTrainingRoute,
-                      arguments: _options[_selectedIndex].title,
-                    );
-                  },
-                  text: AppStrings.buttonContinue,
-                  textStyle: AppTextStyles.semiBold16(
-                    context,
-                  ).copyWith(color: AppColors.white),
-                ),
-                SizedBox(height: 20.sp),
-              ],
+                  ),
+
+                  SizedBox(height: 28.sp),
+
+                  // Primary action button (matches Figma color/size)
+                  CustomButton(
+                    height: 48.sp,
+                    backgroundColor: AppColors.primary,
+                    borderRadius: 12.sp,
+                    onPressed: () {
+                      Navigator.of(context).pushNamed(
+                        AppRoutes.cooperativeTrainingRoute,
+                        arguments: _options[_selectedIndex].title,
+                      );
+                    },
+                    text: AppStrings.buttonContinue,
+                    textStyle: AppTextStyles.semiBold16(
+                      context,
+                    ).copyWith(color: AppColors.white),
+                    icon: Icons.arrow_forward,
+                    iconSize: 20.sp,
+                  ),
+
+                  SizedBox(height: 20.sp),
+                ],
+              ),
             ),
           ),
         ),
-      );
+      ),
+    );
   }
 }

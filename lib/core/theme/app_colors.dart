@@ -13,7 +13,7 @@ class AppColors {
 
   // Dark colors
   static const Color darkBlack = Color(0xFF121212);
-  static const Color neutralBlack = Color(0xFF292D32);
+  static const Color neutralBlack = Color(0xff121212);
 
   // Grey scale
   static const Color white = Color(0xFFFFFFFF);

@@ -19,6 +19,7 @@ class CustomButton extends StatelessWidget {
     this.iconGap,
     this.borderColor,
     this.borderWidth,
+    this.icon,
   });
 
   final VoidCallback onPressed;
@@ -34,6 +35,7 @@ class CustomButton extends StatelessWidget {
   final double? iconGap;
   final Color? borderColor;
   final double? borderWidth;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -73,12 +75,22 @@ class CustomButton extends StatelessWidget {
             ],
             Text(
               text,
-              style: AppTextStyles.medium14(context).copyWith(
-                fontSize: 16.sp,
-                height: 1.5,
-                color: textColor ?? AppColors.white,
-              ).merge(textStyle),
+              style: AppTextStyles.medium14(context)
+                  .copyWith(
+                    fontSize: 16.sp,
+                    height: 1.5,
+                    color: textColor ?? AppColors.white,
+                  )
+                  .merge(textStyle),
             ),
+            if (icon != null) ...[
+              SizedBox(width: iconGap ?? 12),
+              Icon(
+                icon,
+                size: iconSize ?? 20,
+                color: iconColor ?? textColor ?? AppColors.white,
+              ),
+            ],
           ],
         ),
       ),

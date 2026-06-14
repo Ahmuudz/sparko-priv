@@ -4,77 +4,29 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/features/select_training_flow/presentation/widgets/training_details_cancellation_dialog.dart';
+import 'package:sparko/features/select_training_flow/presentation/widgets/training_details_info_card.dart';
+import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/features/select_training_flow/presentation/widgets/training_details_info_row.dart';
+import 'package:sparko/generated/l10n.dart';
 
 class TrainingDetailsScreen extends StatelessWidget {
   const TrainingDetailsScreen({super.key});
 
-  Widget _infoRow(BuildContext context, String title, String value) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.sp),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 140.sp,
-            child: Text(
-              title,
-              textAlign: TextAlign.start,
-              style: AppTextStyles.semiBold14(
-                context,
-              ).copyWith(color: AppColors.gray4, fontWeight: FontWeight.w600),
-            ),
-          ),
-          SizedBox(width: 12.sp),
-          Expanded(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: AppTextStyles.regular14(
-                context,
-              ).copyWith(color: AppColors.gray4),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _infoCard(
-    BuildContext context,
-    String header,
-    List<MapEntry<String, String>> rows,
-  ) {
-    return Container(
-      width: double.infinity,
-      margin: EdgeInsets.only(bottom: 16.sp),
-      padding: EdgeInsets.all(16.sp),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(12.sp),
-        border: Border.all(color: AppColors.gray3),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              header,
-              style: AppTextStyles.semiBold16(
-                context,
-              ).copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
-          const SizedBox(height: 8),
-          for (var entry in rows) _infoRow(context, entry.key, entry.value),
-        ],
+  void _showCancellationDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const TrainingDetailsCancellationDialog(
+        actionRoute: '/',
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = S.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.gray1,
       body: SafeArea(
@@ -82,97 +34,96 @@ class TrainingDetailsScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 12.sp),
           child: Column(
             children: [
-              const CustomAppBar(showLogo: false, title: 'تفاصيل التدريب'),
+              CustomAppBar(showLogo: false, title: l10n.trainingDetailsTitle),
               SizedBox(height: 16.sp),
 
               // Top company card
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(16.sp),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 16.sp,
+                  vertical: 20.sp,
+                ),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16.sp),
-                  gradient: LinearGradient(
-                    begin: AlignmentDirectional.topStart,
-                    end: AlignmentDirectional.bottomEnd,
-                    colors: [AppColors.accent, const Color(0xFF17B89C)],
+                  borderRadius: BorderRadius.circular(30.sp),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.accent, AppColors.gradientTealEnd],
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.accent.withOpacity(.12),
-                      blurRadius: 12,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // STC badge — explicit left side
                     Container(
-                      width: 64.sp,
-                      height: 64.sp,
+                      width: 84.sp,
+                      height: 84.sp,
                       decoration: BoxDecoration(
-                        color: AppColors.white.withOpacity(.14),
-                        borderRadius: BorderRadius.circular(12.sp),
+                        color: AppColors.white.withOpacity(.08),
+                        borderRadius: BorderRadius.circular(24.sp),
+                        border: Border.all(
+                          color: AppColors.white.withOpacity(.22),
+                          width: 1,
+                        ),
                       ),
                       alignment: Alignment.center,
                       child: Text(
                         'STC',
-                        style: AppTextStyles.semiBold16(
-                          context,
-                        ).copyWith(color: AppColors.white),
+                        style: AppTextStyles.semiBold16(context).copyWith(
+                          color: AppColors.white,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
+
                     SizedBox(width: 12.sp),
                     // Text column
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Text(
-                              'شركة الاتصالات السعودية (stc)',
-                              textAlign: TextAlign.start,
-                              style: AppTextStyles.semiBold16(
-                                context,
-                              ).copyWith(color: AppColors.white),
+                          Text(
+                            l10n.trainingDetailsCompanyStc,
+                            textAlign: TextAlign.start,
+                            style: AppTextStyles.semiBold16(context).copyWith(
+                              color: AppColors.white,
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           SizedBox(height: 6.sp),
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Text(
-                              'إدارة هندسة البرمجيات',
-                              textAlign: TextAlign.start,
-                              style: AppTextStyles.regular13(context)
-                                  .copyWith(
-                                    color: AppColors.white.withOpacity(.9),
-                                  ),
-                            ),
-                          ),
-                          SizedBox(height: 8.sp),
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10.sp,
-                                vertical: 6.sp,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(.16),
-                                borderRadius: BorderRadius.circular(20.sp),
-                              ),
-                              child: Text(
-                                'مقبول',
-                                style: AppTextStyles.medium12(
-                                  context,
-                                ).copyWith(color: AppColors.white),
-                              ),
+                          Text(
+                            l10n.trainingDetailsEngineeringDept,
+                            textAlign: TextAlign.start,
+                            style: AppTextStyles.regular13(context).copyWith(
+                              color: AppColors.white.withOpacity(.95),
+                              fontSize: 14.sp,
                             ),
                           ),
                         ],
+                      ),
+                    ),
+
+                    SizedBox(width: 12.sp),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.sp,
+                        vertical: 8.sp,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(999.sp),
+                      ),
+                      child: Text(
+                        l10n.trainingDetailsAcceptStatus,
+                        style: AppTextStyles.semiBold16(context).copyWith(
+                          color: AppColors.white,
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
@@ -185,31 +136,127 @@ class TrainingDetailsScreen extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      _infoCard(context, 'المعلومات الأساسية', [
-                        MapEntry('نوع البرنامج', 'تدريب تعاوني'),
-                        MapEntry('الجهة الأساسية', 'جامعة الملك سعود'),
-                        MapEntry(
-                          'الجهة المستضيفة',
-                          'شركة الاتصالات السعودية',
+                      TrainingDetailsInfoCard(
+                        header: l10n.trainingDetailsBasicInfo,
+                        rows: [
+                          MapEntry(
+                            l10n.trainingDetailsProgramName,
+                            l10n.trainingDetailsSoftwareEng,
+                          ),
+                          MapEntry(
+                            l10n.trainingDetailsProgramType,
+                            l10n.trainingDetailsCooperative,
+                          ),
+                          MapEntry(
+                            l10n.trainingDetailsHostingOrg,
+                            l10n.trainingDetailsSaudiTelecom,
+                          ),
+                          MapEntry(
+                            l10n.trainingDetailsPrimaryOrg,
+                            l10n.trainingDetailsKingSaud,
+                          ),
+                        ],
+                      ),
+                      TrainingDetailsInfoCard(
+                        header: l10n.trainingDetailsTimingDetails,
+                        rows: [
+                          MapEntry(
+                            l10n.trainingDetailsStartDate,
+                            l10n.trainingDetailsStartDateValue,
+                          ),
+                          MapEntry(
+                            l10n.trainingDetailsEndDate,
+                            l10n.trainingDetailsEndDateValue,
+                          ),
+                          MapEntry(
+                            l10n.trainingDetailsDuration,
+                            l10n.trainingDetailsDurationValue,
+                          ),
+                        ],
+                      ),
+                      Container(
+                        width: double.infinity,
+                        margin: EdgeInsets.only(bottom: 16.sp),
+                        padding: EdgeInsets.all(16.sp),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(24.sp),
+                          border: Border.all(color: AppColors.gray3),
                         ),
-                        MapEntry('اسم البرنامج', 'هندسة برمجيات'),
-                      ]),
-                      _infoCard(context, 'تفاصيل التوقيت', [
-                        MapEntry('تاريخ بدء التدريب', '01/03/2026'),
-                        MapEntry('تاريخ الانتهاء', '01/06/2026'),
-                        MapEntry('المدة الإجمالية', '3 أشهر'),
-                      ]),
-                      _infoCard(context, 'الموقع والمشرف', [
-                        MapEntry(
-                          'الدولة / المدينة',
-                          'المملكة العربية السعودية / الرياض',
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                l10n.trainingDetailsLocationSupervisor,
+                                style: AppTextStyles.semiBold16(
+                                  context,
+                                ).copyWith(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            TrainingDetailsInfoRow(
+                              title: l10n.trainingDetailsCountryCity,
+                              value: l10n.trainingDetailsCountryValue,
+                            ),
+                            TrainingDetailsInfoRow(
+                              title: l10n.trainingDetailsAddress,
+                              value: l10n.trainingDetailsAddressValue,
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8.sp),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    width: 140.sp,
+                                    child: Text(
+                                      l10n.trainingDetailsLocation,
+                                      textAlign: TextAlign.start,
+                                      style: AppTextStyles.semiBold14(context)
+                                          .copyWith(
+                                            color: AppColors.gray4,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ),
+                                  SizedBox(width: 12.sp),
+                                  Expanded(
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        SizedBox(width: 4.sp),
+                                        Text(
+                                          l10n.trainingDetailsTapToAccess,
+                                          textAlign: TextAlign.end,
+                                          style: AppTextStyles.medium12(context)
+                                              .copyWith(
+                                                color: AppColors.secondary,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                        ),
+                                        Icon(
+                                          Icons.open_in_new,
+                                          size: 17.sp,
+                                          color: AppColors.secondary,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            TrainingDetailsInfoRow(
+                              title: l10n.trainingDetailsSupervisor,
+                              value: l10n.trainingDetailsSupervisorValue,
+                            ),
+                          ],
                         ),
-                        MapEntry(
-                          'العنوان',
-                          'برج المملكة، طريق الملك فهد، الرياض',
-                        ),
-                        MapEntry('المشرف المباشر', 'م. خالد الشمري'),
-                      ]),
+                      ),
                       SizedBox(height: 80.sp),
                     ],
                   ),
@@ -221,8 +268,15 @@ class TrainingDetailsScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: CustomButton(
-                      onPressed: () {},
-                      text: 'أكمل الدفع',
+                      onPressed: () {
+                        Navigator.of(context).pushNamed(AppRoutes.paymentDetails);
+                      },
+                      text: l10n.trainingDetailsContinuePayment,
+                      textStyle: AppTextStyles.semiBold16(context).copyWith(
+                        color: AppColors.white,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
                       backgroundColor: AppColors.primary,
                       textColor: AppColors.white,
                       borderRadius: 12.sp,
@@ -232,9 +286,14 @@ class TrainingDetailsScreen extends StatelessWidget {
                   SizedBox(width: 12.sp),
                   Expanded(
                     child: CustomButton(
-                      onPressed: () {},
-                      text: 'إلغاء القبول',
-                      backgroundColor: AppColors.white,
+                      onPressed: () => _showCancellationDialog(context),
+                      text: l10n.trainingDetailsCancelAcceptance,
+                      textStyle: AppTextStyles.medium14(context).copyWith(
+                        color: AppColors.gray4,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      backgroundColor: AppColors.gray2,
                       textColor: AppColors.neutralBlack,
                       borderRadius: 12.sp,
                       height: 52.sp,

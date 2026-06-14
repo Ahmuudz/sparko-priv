@@ -18,6 +18,7 @@ class AppAssets {
   static const String checkEmpty = 'assets/icons/check_empty.svg';
   static const String checkSelected = 'assets/icons/check_selected.svg';
   static const String closeCircle = 'assets/icons/close-circle.svg';
+  static const String creditCard = 'assets/icons/credit_card.svg';
   static const String danger = 'assets/icons/danger.svg';
   static const String edit = 'assets/icons/edit.svg';
   static const String export = 'assets/icons/export.svg';
@@ -35,12 +36,15 @@ class AppAssets {
   static const String notificationSolid = 'assets/icons/notification_solid.svg';
   static const String profile2user = 'assets/icons/profile-2user.svg';
   static const String profile = 'assets/icons/profile.svg';
+  static const String receiptItem = 'assets/icons/receipt_item.svg';
   static const String setting3 = 'assets/icons/setting-3.svg';
+  static const String sort = 'assets/icons/sort.svg';
   static const String favorite = 'assets/icons/star.svg';
   static const String stethoscope = 'assets/icons/stethoscope 1.svg';
   static const String successIcon = 'assets/icons/success_icon.svg';
   static const String tasks = 'assets/icons/task-square.svg';
   static const String tickCircle = 'assets/icons/tick-circle.svg';
+  static const String ticketDiscount = 'assets/icons/ticket_discount.svg';
   static const String translate = 'assets/icons/translate.svg';
   static const String english = 'assets/icons/🇬🇧.svg';
   static const String saudiArabia = 'assets/icons/🇸🇦.svg';

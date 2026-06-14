@@ -288,7 +288,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "قصير جداً",
     ),
     "mobileNumberRequired": MessageLookupByLibrary.simpleMessage("مطلوب"),
-    "mockDate": MessageLookupByLibrary.simpleMessage("الأحد، 19 مارس 2026"),
+    "mockDate": MessageLookupByLibrary.simpleMessage("20 مارس"),
+    "mockFullDate": MessageLookupByLibrary.simpleMessage("الأحد، 19 مارس 2026"),
     "mockSpecialty": MessageLookupByLibrary.simpleMessage(
       "شركة الاتصالات السعودية . هندسة برمجيات",
     ),
@@ -614,6 +615,103 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرد الاول ،\nأمهلني بضع دقائق لفهم مشكلتك",
     ),
     "toExplore": MessageLookupByLibrary.simpleMessage("للإستكشاف"),
+    "trainingDetailsAcceptStatus": MessageLookupByLibrary.simpleMessage(
+      "مقبول",
+    ),
+    "trainingDetailsAddress": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "trainingDetailsAddressValue": MessageLookupByLibrary.simpleMessage(
+      "برج المملكة، طريق الملك فهد، الرياض",
+    ),
+    "trainingDetailsBackToHome": MessageLookupByLibrary.simpleMessage(
+      "العودة إلى الرئيسية",
+    ),
+    "trainingDetailsBasicInfo": MessageLookupByLibrary.simpleMessage(
+      "المعلومات الأساسية",
+    ),
+    "trainingDetailsCancelAcceptance": MessageLookupByLibrary.simpleMessage(
+      "إلغاء القبول",
+    ),
+    "trainingDetailsCancellationMessage": MessageLookupByLibrary.simpleMessage(
+      "تم الغاء قبولك بناء على رغبتك",
+    ),
+    "trainingDetailsCompanyStc": MessageLookupByLibrary.simpleMessage(
+      "شركة الاتصالات السعودية (stc)",
+    ),
+    "trainingDetailsContinuePayment": MessageLookupByLibrary.simpleMessage(
+      "أكمل الدفع",
+    ),
+    "trainingDetailsCooperative": MessageLookupByLibrary.simpleMessage(
+      "تدريب تعاوني",
+    ),
+    "trainingDetailsCountryCity": MessageLookupByLibrary.simpleMessage(
+      "الدولة / المدينة",
+    ),
+    "trainingDetailsCountryValue": MessageLookupByLibrary.simpleMessage(
+      "المملكة العربية السعودية / الرياض",
+    ),
+    "trainingDetailsDuration": MessageLookupByLibrary.simpleMessage(
+      "المدة الإجمالية",
+    ),
+    "trainingDetailsDurationValue": MessageLookupByLibrary.simpleMessage(
+      "3 أشهر",
+    ),
+    "trainingDetailsEndDate": MessageLookupByLibrary.simpleMessage(
+      "تاريخ الانتهاء",
+    ),
+    "trainingDetailsEndDateValue": MessageLookupByLibrary.simpleMessage(
+      "01/06/2026",
+    ),
+    "trainingDetailsEngineeringDept": MessageLookupByLibrary.simpleMessage(
+      "إدارة هندسة البرمجيات",
+    ),
+    "trainingDetailsHostingOrg": MessageLookupByLibrary.simpleMessage(
+      "الجهة المستضيفة",
+    ),
+    "trainingDetailsKingSaud": MessageLookupByLibrary.simpleMessage(
+      "جامعة الملك سعود",
+    ),
+    "trainingDetailsLocation": MessageLookupByLibrary.simpleMessage(
+      "موقع التدريب",
+    ),
+    "trainingDetailsLocationSupervisor": MessageLookupByLibrary.simpleMessage(
+      "الموقع والمشرف",
+    ),
+    "trainingDetailsPrimaryOrg": MessageLookupByLibrary.simpleMessage(
+      "الجهة الأساسية",
+    ),
+    "trainingDetailsProgramName": MessageLookupByLibrary.simpleMessage(
+      "اسم البرنامج",
+    ),
+    "trainingDetailsProgramType": MessageLookupByLibrary.simpleMessage(
+      "نوع البرنامج",
+    ),
+    "trainingDetailsSaudiTelecom": MessageLookupByLibrary.simpleMessage(
+      "شركة الاتصالات السعودية",
+    ),
+    "trainingDetailsSoftwareEng": MessageLookupByLibrary.simpleMessage(
+      "هندسة برمجيات",
+    ),
+    "trainingDetailsStartDate": MessageLookupByLibrary.simpleMessage(
+      "تاريخ بدء التدريب",
+    ),
+    "trainingDetailsStartDateValue": MessageLookupByLibrary.simpleMessage(
+      "01/03/2026",
+    ),
+    "trainingDetailsSupervisor": MessageLookupByLibrary.simpleMessage(
+      "مشرف مباشر",
+    ),
+    "trainingDetailsSupervisorValue": MessageLookupByLibrary.simpleMessage(
+      "م. خالد الشمري",
+    ),
+    "trainingDetailsTapToAccess": MessageLookupByLibrary.simpleMessage(
+      "اضغط للوصول",
+    ),
+    "trainingDetailsTimingDetails": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل التوقيت",
+    ),
+    "trainingDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل التدريب",
+    ),
     "trainingFocus": MessageLookupByLibrary.simpleMessage("يُركّز التدريب على"),
     "trainingOptionCooperativeDescription": MessageLookupByLibrary.simpleMessage(
       "تدريب ميداني لطلاب وطالبات الجامعات قبل التخرج، يهدف إلى ربط الدراسة الأكاديمية بالتطبيق العملي داخل الجهات المشاركة، مع توثيق واحتساب الخبرة المهنية بتقارير معتمدة عبر منظومة Sparko.",

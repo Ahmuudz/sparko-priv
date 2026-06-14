@@ -11,6 +11,8 @@ import 'package:sparko/features/auth/presentation/screens/waiting_for_approve_sc
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/training_details_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/payment_details_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/payment_succesfull_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -59,6 +61,8 @@ class AppRoutes {
   static const String loginSuccess = '/loginsuccess';
   static const String ordersTracking = '/orders-tracking';
   static const String trainingdetails = '/training-details';
+  static const String paymentDetails = '/payment-details';
+  static const String paymentSuccesfull = '/payment-succesfull';
   static const String dashboard = '/dashboard';
   static const String alerts = '/alerts';
   static const String taskDetails = '/task-details';
@@ -183,6 +187,14 @@ class AppRoutes {
       case trainingdetails:
         return MaterialPageRoute<void>(
           builder: (_) => const TrainingDetailsScreen(),
+        );
+      case paymentDetails:
+        return MaterialPageRoute<void>(
+          builder: (_) => const PaymentDetailsScreen(),
+        );
+      case paymentSuccesfull:
+        return MaterialPageRoute<void>(
+          builder: (_) => const PaymentSuccesfullScreen(),
         );
       case waitingForApproveScreen:
         return MaterialPageRoute<void>(
