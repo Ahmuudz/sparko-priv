@@ -176,13 +176,13 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
                                 width: 16.w,
                                 height: 16.h,
                               ),
+                              SizedBox(width: 4.w),
                               Text(
                                 'السعر شامل ضريبة القيمة المضافة VAT',
                                 style: AppTextStyles.medium12(context).copyWith(
                                   color: AppColors.darkBlack.withOpacity(0.5),
                                 ),
                               ),
-                              SizedBox(width: 4.w),
                             ],
                           ),
 
@@ -203,10 +203,10 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
                               ),
                             ),
                             child: Align(
-                              alignment: Alignment.centerRight,
+                              alignment: AlignmentDirectional.centerStart,
                               child: Text(
                                 'طرق الدفع المتاحة:\nApple Pay - Visa - مدى',
-                                textAlign: TextAlign.right,
+                                textAlign: TextAlign.start,
                                 style: AppTextStyles.medium14(context).copyWith(
                                   color: AppColors.darkBlack,
                                   height: 1.6,
@@ -227,13 +227,13 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
                                 width: 16.w,
                                 height: 16.h,
                               ),
+                              SizedBox(width: 4.w),
                               Text(
                                 'سيتم تحويلك إلى صفحة دفع آمنة لإتمام العملية 🔐',
                                 style: AppTextStyles.medium12(context).copyWith(
                                   color: AppColors.darkBlack.withOpacity(0.5),
                                 ),
                               ),
-                              SizedBox(width: 4.w),
                             ],
                           ),
 

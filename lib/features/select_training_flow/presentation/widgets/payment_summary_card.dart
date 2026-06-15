@@ -33,24 +33,23 @@ class PaymentSummaryCard extends StatelessWidget {
         children: [
           // Header Row
           Row(
-            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Expanded(
-                child: Text(
-                  'تفاصيل الدفع',
-                  textAlign: TextAlign.right,
-                  style: AppTextStyles.semiBold18(context).copyWith(
-                    color: AppColors.darkBlack,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              SizedBox(width: 12.w),
               SvgIcon(
                 asset: AppAssets.receiptItem,
                 width: 24.w,
                 height: 24.h,
                 color: AppColors.darkBlack,
+              ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Text(
+                  'تفاصيل الدفع',
+                  textAlign: TextAlign.start,
+                  style: AppTextStyles.semiBold18(context).copyWith(
+                    color: AppColors.darkBlack,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
@@ -117,25 +116,12 @@ class PaymentSummaryCard extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Row(
-                    children: [
-                      Text(
-                        finalAmount.toStringAsFixed(1),
-                        style: AppTextStyles.semiBold14(context).copyWith(
-                          color: AppColors.darkBlack,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(width: 4.sp),
-
-                      Text(
-                        '﷼',
-                        style: AppTextStyles.semiBold14(context).copyWith(
-                          color: AppColors.darkBlack,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
+                  Text(
+                    '${finalAmount.toStringAsFixed(1)} ﷼',
+                    style: AppTextStyles.semiBold14(context).copyWith(
+                      color: AppColors.darkBlack,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),

@@ -43,7 +43,7 @@ class PaymentCouponField extends StatelessWidget {
               child: TextFormField(
                 controller: controller,
                 onChanged: onChanged,
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.start,
                 style: AppTextStyles.medium14(context).copyWith(
                   color: AppColors.darkBlack,
                   fontWeight: FontWeight.w500,
