@@ -13,6 +13,7 @@ import 'package:sparko/features/select_training_flow/presentation/screens/orders
 import 'package:sparko/features/select_training_flow/presentation/screens/training_details_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/payment_details_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/payment_succesfull_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/virtual_card_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -23,6 +24,7 @@ import '../../features/select_training_flow/presentation/screens/intro_screen.da
 import '../../features/select_training_flow/presentation/screens/select_your_training_program_screen.dart';
 import '../../features/select_training_flow/presentation/screens/cooperative_training_screen.dart';
 import '../../features/select_training_flow/presentation/screens/sort_preferences_screen.dart';
+import '../../features/select_training_flow/presentation/screens/field_training_opportunities_screen.dart';
 import 'package:sparko/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:sparko/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
@@ -63,6 +65,7 @@ class AppRoutes {
   static const String trainingdetails = '/training-details';
   static const String paymentDetails = '/payment-details';
   static const String paymentSuccesfull = '/payment-succesfull';
+  static const String virtualCard = '/virtual-card';
   static const String dashboard = '/dashboard';
   static const String alerts = '/alerts';
   static const String taskDetails = '/task-details';
@@ -94,6 +97,10 @@ class AppRoutes {
       case sortPreferences:
         return MaterialPageRoute<void>(
           builder: (_) => const SortPreferencesScreen(),
+        );
+      case fieldTrainingOpportunities:
+        return MaterialPageRoute<void>(
+          builder: (_) => const FieldTrainingOpportunitiesScreen(),
         );
       case onboarding:
         return MaterialPageRoute<void>(
@@ -195,6 +202,10 @@ class AppRoutes {
       case paymentSuccesfull:
         return MaterialPageRoute<void>(
           builder: (_) => const PaymentSuccesfullScreen(),
+        );
+      case virtualCard:
+        return MaterialPageRoute<void>(
+          builder: (_) => const VirtualCardScreen(),
         );
       case waitingForApproveScreen:
         return MaterialPageRoute<void>(

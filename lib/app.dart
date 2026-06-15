@@ -37,7 +37,7 @@ class SparkoApp extends StatelessWidget {
               ],
               supportedLocales: S.delegate.supportedLocales,
               locale: localeState,
-              initialRoute: AppRoutes.paymentDetails,
+              initialRoute: AppRoutes.dashboard,
               onGenerateRoute: AppRoutes.onGenerateRoute,
             );
           },

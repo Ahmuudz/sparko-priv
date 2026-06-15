@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_check_radio.dart';
 import 'package:sparko/core/widgets/custom_text_chip.dart';
+import 'package:sparko/core/widgets/svg_icon.dart';
 
 class TrainingProgramOption {
   const TrainingProgramOption({
@@ -34,120 +34,103 @@ class TrainingProgramOptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color borderColor = isSelected ? AppColors.primary : AppColors.gray3;
-
-    String _initials(String text) {
-      final List<String> parts = text.trim().split(RegExp(r'\s+'));
-      if (parts.isEmpty) return '';
-      if (parts.length == 1)
-        return parts.first.characters.take(2).toString().toUpperCase();
-      return (parts[0].characters.first + parts[1].characters.first)
-          .toUpperCase();
-    }
+    final Color borderColor = isSelected ? AppColors.primary : AppColors.offWhite;
 
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(24.r),
         onTap: onTap,
         child: Container(
-          padding: EdgeInsets.all(14.sp),
+          padding: EdgeInsets.all(13.sp),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: borderColor, width: isSelected ? 2 : 1),
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(24.r),
+            border: Border.all(
+              color: borderColor,
+              width: 1.sp,
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Top Row: Checkmark (left/end), Title (middle), Icon Box (right/start)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
-                    width: 48.sp,
-                    height: 48.sp,
+                    width: 40.sp,
+                    height: 40.sp,
                     decoration: BoxDecoration(
-                       color: AppColors.offWhite,
-                       borderRadius: BorderRadius.circular(12.r),
+                      color: AppColors.primary.withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(12.r),
                     ),
                     alignment: Alignment.center,
+                    child: SvgIcon(
+                      asset: option.icon,
+                      width: 20.sp,
+                      height: 20.sp,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  SizedBox(width: 12.sp),
+                  Expanded(
                     child: Text(
-                      _initials(option.title),
+                      option.title,
+                      textAlign: TextAlign.start,
                       style: AppTextStyles.semiBold14(context).copyWith(
                         color: AppColors.darkBlack,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                   SizedBox(width: 12.sp),
-                  // Title and subtitle
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          option.title,
-                          textAlign: TextAlign.start,
-                          style: AppTextStyles.semiBold14(context).copyWith(
-                            color: AppColors.darkBlack,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        SizedBox(height: 6.sp),
-                        Text(
-                          option.description,
-                          textAlign: TextAlign.start,
-                          style: AppTextStyles.medium12(context).copyWith(
-                            color: AppColors.darkBlack.withOpacity(0.55),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Avatar / company initials
-                  SizedBox(width: AppSpacing.sm.sp),
-
-                  // Selection checkbox
                   CustomCheckRadio(
                     isSelected: isSelected,
-                    size: 22,
+                    size: 24,
                     selectedColor: AppColors.primary,
+                    unselectedColor: AppColors.gray3,
                   ),
                 ],
               ),
-
-              SizedBox(height: 12.sp),
-
+              SizedBox(height: 8.sp),
+              // Middle: Description
+              Text(
+                option.description,
+                textAlign: TextAlign.start,
+                style: AppTextStyles.medium12(context).copyWith(
+                  color: AppColors.darkBlack.withOpacity(0.5),
+                  height: 1.5,
+                ),
+              ),
+              SizedBox(height: 8.sp),
+              // Bottom Row: Chips
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  if (option.chips.isNotEmpty)
-                    CustomTextChip(label: option.chips.first),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.location_on_outlined,
-                        size: 16.sp,
-                        color: AppColors.gray4,
-                      ),
-                      SizedBox(width: 6.sp),
-                      Text(
-                        Localizations.localeOf(context).languageCode == 'ar'
-                            ? 'الرياض، السعودية'
-                            : 'Riyadh, Saudi Arabia',
-                        style: AppTextStyles.medium12(
-                          context,
-                        ).copyWith(color: AppColors.darkBlack.withOpacity(0.6)),
-                      ),
-                    ],
-                  ),
-                ],
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: _buildChips(context),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  List<Widget> _buildChips(BuildContext context) {
+    final List<Widget> widgets = [];
+    for (int i = 0; i < option.chips.length; i++) {
+      widgets.add(
+        CustomTextChip(
+          label: option.chips[i],
+          backgroundColor: AppColors.darkBlack.withOpacity(0.05),
+          textColor: AppColors.darkBlack.withOpacity(0.5),
+          padding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 4.sp),
+        ),
+      );
+      if (i < option.chips.length - 1) {
+        widgets.add(SizedBox(width: 12.sp));
+      }
+    }
+    return widgets;
   }
 }

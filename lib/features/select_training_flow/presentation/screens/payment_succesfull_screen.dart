@@ -260,11 +260,11 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
           SizedBox(height: 44.h),
           CustomButton(
             onPressed: () {
-              Navigator.of(
-                context,
-              ).pushNamedAndRemoveUntil(AppRoutes.dashboard, (route) => false);
+              Navigator.of(context).pushReplacementNamed(
+                AppRoutes.virtualCard,
+              );
             },
-            text: 'الذهاب للرئيسية',
+            text: 'عرض بطاقة الطالب',
             backgroundColor: AppColors.primary,
             borderRadius: 12.r,
             height: 48.h,

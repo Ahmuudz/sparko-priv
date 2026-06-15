@@ -9,16 +9,18 @@ class CustomTextChip extends StatelessWidget {
     required this.label,
     this.backgroundColor = const Color.fromARGB(168, 242, 244, 247),
     this.textColor = AppColors.gray4,
+    this.padding,
   });
 
   final String label;
   final Color backgroundColor;
   final Color textColor;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 8.sp),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: 16.sp, vertical: 8.sp),
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(999),
