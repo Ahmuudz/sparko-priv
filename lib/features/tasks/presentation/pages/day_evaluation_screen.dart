@@ -9,10 +9,12 @@ class DayEvaluationScreen extends StatelessWidget {
     super.key,
     required this.dayName,
     required this.date,
+    this.isEvaluated = false,
   });
 
   final String dayName;
   final String date;
+  final bool isEvaluated;
 
   List<Map<String, dynamic>> _getTasksEvaluationData(BuildContext context) {
     return [
@@ -121,11 +123,7 @@ class DayEvaluationScreen extends StatelessWidget {
             Expanded(
               child: ListView(
                 physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.only(
-                  left: 16.w,
-                  right: 16.w,
-                  bottom: 24.h,
-                ),
+                padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 24.h),
                 children: [
                   // List of evaluated task items
                   ...evaluationData.map((data) {
@@ -134,8 +132,9 @@ class DayEvaluationScreen extends StatelessWidget {
                       child: _buildEvaluationTaskTile(
                         context,
                         title: data['title'] as String,
-                        stars: data['stars'] as int,
-                        ratingText: data['ratingText'] as String,
+                        stars: isEvaluated ? (data['stars'] as int) : 3,
+                        ratingText: isEvaluated ? (data['ratingText'] as String) : "",
+                        isEvaluated: isEvaluated,
                       ),
                     );
                   }),
@@ -146,7 +145,10 @@ class DayEvaluationScreen extends StatelessWidget {
                   Container(
                     width: double.infinity,
                     height: 104.h,
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 13.h,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       borderRadius: BorderRadius.circular(16.r),
@@ -205,10 +207,13 @@ class DayEvaluationScreen extends StatelessWidget {
                               alignment: Alignment.centerRight,
                               child: Text(
                                 S.of(context).directSupervisor,
-                                style: AppTextStyles.regular14(context).copyWith(
-                                  color: AppColors.darkBlack.withOpacity(0.4),
-                                  fontSize: 14.sp,
-                                ),
+                                style: AppTextStyles.regular14(context)
+                                    .copyWith(
+                                      color: AppColors.darkBlack.withOpacity(
+                                        0.4,
+                                      ),
+                                      fontSize: 14.sp,
+                                    ),
                               ),
                             ),
                           ],
@@ -245,10 +250,13 @@ class DayEvaluationScreen extends StatelessWidget {
                               alignment: Alignment.centerRight,
                               child: Text(
                                 S.of(context).evaluationParticipant,
-                                style: AppTextStyles.regular14(context).copyWith(
-                                  color: AppColors.darkBlack.withOpacity(0.4),
-                                  fontSize: 14.sp,
-                                ),
+                                style: AppTextStyles.regular14(context)
+                                    .copyWith(
+                                      color: AppColors.darkBlack.withOpacity(
+                                        0.4,
+                                      ),
+                                      fontSize: 14.sp,
+                                    ),
                               ),
                             ),
                           ],
@@ -270,6 +278,7 @@ class DayEvaluationScreen extends StatelessWidget {
     required String title,
     required int stars,
     required String ratingText,
+    required bool isEvaluated,
   }) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 17.h),
@@ -280,42 +289,6 @@ class DayEvaluationScreen extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Left side: Rating description and stars (in RTL, this shows on the left/end)
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Stars (Rendered to the left of the text label)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: List.generate(
-                  stars,
-                  (index) => Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 2.w),
-                    child: Icon(
-                      Icons.star_rounded,
-                      color: const Color(0xFFFCD34D),
-                      size: 20.sp,
-                    ),
-                  ),
-                ),
-              ),
-
-              SizedBox(width: 8.w),
-
-              // Rating verbal label (e.g. "ممتاز", "جيد")
-              Text(
-                ratingText,
-                style: AppTextStyles.regular14(context).copyWith(
-                  color: AppColors.darkBlack.withOpacity(0.5),
-                  fontSize: 14.sp,
-                ),
-              ),
-            ],
-          ),
-
-          SizedBox(width: 12.w),
-
-          // Right side: Task title (in RTL, this shows on the right/start)
           Expanded(
             child: Text(
               title,
@@ -326,6 +299,39 @@ class DayEvaluationScreen extends StatelessWidget {
               ),
               textAlign: TextAlign.start,
             ),
+          ),
+          // Left side: Rating description and stars (in RTL, this shows on the left/end)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (ratingText.isNotEmpty) ...[
+                Text(
+                  ratingText,
+                  style: AppTextStyles.regular14(context).copyWith(
+                    color: AppColors.darkBlack.withOpacity(0.5),
+                    fontSize: 14.sp,
+                  ),
+                ),
+                SizedBox(width: 8.w),
+              ],
+
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: List.generate(
+                  stars,
+                  (index) => Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 2.w),
+                    child: Icon(
+                      Icons.star_rounded,
+                      color: isEvaluated
+                          ? const Color(0xFFFCD34D)
+                          : const Color(0xFFA8B0BA),
+                      size: 20.sp,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

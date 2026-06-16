@@ -55,4 +55,5 @@ class AppAssets {
   static const String translate = 'assets/icons/translate.svg';
   static const String english = 'assets/icons/🇬🇧.svg';
   static const String saudiArabia = 'assets/icons/🇸🇦.svg';
+  static const String paper = 'assets/icons/paper.svg';
 }

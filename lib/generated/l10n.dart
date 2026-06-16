@@ -2602,7 +2602,7 @@ class S {
   /// `الموعد النهائي`
   String get taskDeadline {
     return Intl.message(
-      'الموعد النهائي',
+      'لموعد التسليم',
       name: 'taskDeadline',
       desc: '',
       args: [],

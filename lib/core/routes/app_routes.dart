@@ -192,6 +192,7 @@ class AppRoutes {
           builder: (_) => DayEvaluationScreen(
             dayName: args['dayName'] as String,
             date: args['date'] as String,
+            isEvaluated: args['isEvaluated'] as bool? ?? false,
           ),
         );
       case accountDetails:

@@ -169,18 +169,17 @@ class DayTasksScreen extends StatelessWidget {
 
                       // Today's Rating Banner (تقييم اليوم)
                       GestureDetector(
-                        onTap: isEvaluated
-                            ? () {
-                                Navigator.pushNamed(
-                                  context,
-                                  AppRoutes.dayEvaluation,
-                                  arguments: {
-                                    'dayName': dayName,
-                                    'date': date,
-                                  },
-                                );
-                              }
-                            : null,
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.dayEvaluation,
+                            arguments: {
+                              'dayName': dayName,
+                              'date': date,
+                              'isEvaluated': isEvaluated,
+                            },
+                          );
+                        },
                         child: _buildRatingBanner(context),
                       ),
                     ],
