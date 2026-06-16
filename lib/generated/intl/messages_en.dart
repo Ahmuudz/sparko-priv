@@ -440,6 +440,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "quickActionCommunityMessage": MessageLookupByLibrary.simpleMessage(
       "Going to discussions and community...",
     ),
+    "quickActionCreateCv": MessageLookupByLibrary.simpleMessage("Create CV"),
+    "quickActionCreateCvMessage": MessageLookupByLibrary.simpleMessage(
+      "Opening CV builder...",
+    ),
+    "quickActionDevelopmentPrograms": MessageLookupByLibrary.simpleMessage(
+      "Development Programs",
+    ),
+    "quickActionDevelopmentProgramsMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "Navigating to supporting development programs...",
+        ),
     "quickActionExcuses": MessageLookupByLibrary.simpleMessage("Apologies"),
     "quickActionExcusesMessage": MessageLookupByLibrary.simpleMessage(
       "Opening excuse requests...",
@@ -502,6 +513,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Wide Network of Partners",
     ),
     "services": MessageLookupByLibrary.simpleMessage("Services"),
+    "servicesAndFeatures": MessageLookupByLibrary.simpleMessage(
+      "Services & Features",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "showCardButtonText": MessageLookupByLibrary.simpleMessage("Show Card"),
     "showCardMessage": MessageLookupByLibrary.simpleMessage(

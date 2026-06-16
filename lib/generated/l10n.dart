@@ -2474,6 +2474,56 @@ class S {
     );
   }
 
+  /// `إنشاء السيرة الذاتية`
+  String get quickActionCreateCv {
+    return Intl.message(
+      'إنشاء السيرة الذاتية',
+      name: 'quickActionCreateCv',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري فتح أداة إنشاء السيرة الذاتية...`
+  String get quickActionCreateCvMessage {
+    return Intl.message(
+      'جاري فتح أداة إنشاء السيرة الذاتية...',
+      name: 'quickActionCreateCvMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `برامج التطوير المساندة`
+  String get quickActionDevelopmentPrograms {
+    return Intl.message(
+      'برامج التطوير المساندة',
+      name: 'quickActionDevelopmentPrograms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري الانتقال إلى برامج التطوير المساندة...`
+  String get quickActionDevelopmentProgramsMessage {
+    return Intl.message(
+      'جاري الانتقال إلى برامج التطوير المساندة...',
+      name: 'quickActionDevelopmentProgramsMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خدمات و مميزات`
+  String get servicesAndFeatures {
+    return Intl.message(
+      'خدمات و مميزات',
+      name: 'servicesAndFeatures',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `ماجد بقشان`
   String get mockStudentName {
     return Intl.message(

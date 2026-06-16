@@ -117,7 +117,7 @@ class _FieldTrainingOpportunitiesScreenState
               child: const CustomAppBar(
                 showBackButton: true,
                 showLogo: false,
-                title: 'فرص التدريب الميداني',
+                title: 'اختر فرص التدريب الميداني',
                 centerTitle: true,
               ),
             ),
@@ -155,9 +155,9 @@ class _FieldTrainingOpportunitiesScreenState
                             SizedBox(width: 4.sp),
                             Text(
                               'تم اختيار :',
-                              style: AppTextStyles.medium16(context).copyWith(
-                                color: AppColors.darkBlack,
-                              ),
+                              style: AppTextStyles.medium16(
+                                context,
+                              ).copyWith(color: AppColors.darkBlack),
                             ),
                           ],
                         ),
@@ -169,7 +169,9 @@ class _FieldTrainingOpportunitiesScreenState
                             for (final opportunity in filteredList) ...[
                               FieldTrainingOpportunityCard(
                                 opportunity: opportunity,
-                                isSelected: _selectedOpportunityIds.contains(opportunity.id),
+                                isSelected: _selectedOpportunityIds.contains(
+                                  opportunity.id,
+                                ),
                                 onTap: () => _toggleSelection(opportunity.id),
                               ),
                               SizedBox(height: 12.sp),
@@ -186,7 +188,9 @@ class _FieldTrainingOpportunitiesScreenState
                           backgroundColor: AppColors.primary,
                           borderRadius: 12.sp,
                           onPressed: () {
-                            Navigator.of(context).pushNamed(AppRoutes.sortPreferences);
+                            Navigator.of(
+                              context,
+                            ).pushNamed(AppRoutes.sortPreferences);
                           },
                           text: 'حفظ و متابعة',
                           textStyle: AppTextStyles.semiBold16(context).copyWith(

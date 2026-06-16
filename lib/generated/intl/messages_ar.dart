@@ -430,6 +430,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "quickActionCommunityMessage": MessageLookupByLibrary.simpleMessage(
       "جاري الانتقال إلى ساحات النقاش والمجتمع...",
     ),
+    "quickActionCreateCv": MessageLookupByLibrary.simpleMessage(
+      "إنشاء السيرة الذاتية",
+    ),
+    "quickActionCreateCvMessage": MessageLookupByLibrary.simpleMessage(
+      "جاري فتح أداة إنشاء السيرة الذاتية...",
+    ),
+    "quickActionDevelopmentPrograms": MessageLookupByLibrary.simpleMessage(
+      "برامج التطوير المساندة",
+    ),
+    "quickActionDevelopmentProgramsMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "جاري الانتقال إلى برامج التطوير المساندة...",
+        ),
     "quickActionExcuses": MessageLookupByLibrary.simpleMessage("الاعتذارات"),
     "quickActionExcusesMessage": MessageLookupByLibrary.simpleMessage(
       "جاري فتح صفحة تقديم ومراجعة طلبات الاعتذار...",
@@ -488,6 +501,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "service4Title": MessageLookupByLibrary.simpleMessage("شبكة جهات واسعة"),
     "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
+    "servicesAndFeatures": MessageLookupByLibrary.simpleMessage(
+      "خدمات و مميزات",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "showCardButtonText": MessageLookupByLibrary.simpleMessage("عرض البطاقة"),
     "showCardMessage": MessageLookupByLibrary.simpleMessage(

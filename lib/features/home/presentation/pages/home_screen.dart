@@ -101,6 +101,20 @@ class HomePage extends StatelessWidget {
                     type: AppSnackBarType.success,
                   );
                 },
+                onCvPressed: () {
+                  AppSnackBar.show(
+                    context,
+                    S.of(context).quickActionCreateCvMessage,
+                    type: AppSnackBarType.success,
+                  );
+                },
+                onDevelopmentProgramsPressed: () {
+                  AppSnackBar.show(
+                    context,
+                    S.of(context).quickActionDevelopmentProgramsMessage,
+                    type: AppSnackBarType.success,
+                  );
+                },
               ),
               
               // Extra space to prevent bottom navigation bar overlay overlap

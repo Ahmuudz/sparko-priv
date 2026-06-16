@@ -45,11 +45,7 @@ class FieldTrainingOpportunityCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
         ),
         alignment: Alignment.center,
-        child: Icon(
-          Icons.check,
-          color: AppColors.white,
-          size: 16.sp,
-        ),
+        child: Icon(Icons.check, color: AppColors.white, size: 16.sp),
       );
     } else {
       return Container(
@@ -58,10 +54,7 @@ class FieldTrainingOpportunityCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(
-            color: AppColors.offWhite,
-            width: 1.sp,
-          ),
+          border: Border.all(color: AppColors.offWhite, width: 1.sp),
         ),
       );
     }
@@ -69,9 +62,11 @@ class FieldTrainingOpportunityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color borderColor = isSelected ? AppColors.primary : AppColors.offWhite;
-    final Color backgroundColor = isSelected 
-        ? AppColors.primary.withOpacity(0.08) 
+    final Color borderColor = isSelected
+        ? AppColors.primary
+        : AppColors.offWhite;
+    final Color backgroundColor = isSelected
+        ? AppColors.primary.withOpacity(0.08)
         : AppColors.white;
 
     return Material(
@@ -84,10 +79,7 @@ class FieldTrainingOpportunityCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: backgroundColor,
             borderRadius: BorderRadius.circular(24.r),
-            border: Border.all(
-              color: borderColor,
-              width: 1.sp,
-            ),
+            border: Border.all(color: borderColor, width: 1.sp),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -100,12 +92,12 @@ class FieldTrainingOpportunityCard extends StatelessWidget {
                     width: 40.sp,
                     height: 40.sp,
                     decoration: BoxDecoration(
-                      color: isSelected 
+                      color: isSelected
                           ? AppColors.primary.withOpacity(0.12)
                           : AppColors.offWhite.withOpacity(0.5),
                       borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
-                        color: isSelected 
+                        color: isSelected
                             ? AppColors.primary.withOpacity(0.4)
                             : AppColors.gray3,
                         width: 1.sp,
@@ -115,7 +107,9 @@ class FieldTrainingOpportunityCard extends StatelessWidget {
                     child: Text(
                       opportunity.initials,
                       style: AppTextStyles.semiBold14(context).copyWith(
-                        color: isSelected ? AppColors.primary : AppColors.darkBlack,
+                        color: isSelected
+                            ? AppColors.primary
+                            : AppColors.darkBlack,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -156,27 +150,28 @@ class FieldTrainingOpportunityCard extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                       SvgIcon(
+                      SvgIcon(
                         asset: AppAssets.location,
                         width: 20.sp,
                         height: 20.sp,
                         color: AppColors.darkBlack.withOpacity(0.5),
                       ),
-                       SizedBox(width: 4.sp),
+                      SizedBox(width: 4.sp),
                       Text(
                         opportunity.location,
-                        style: AppTextStyles.medium14(context).copyWith(
-                          color: AppColors.darkBlack.withOpacity(0.5),
-                        ),
+                        style: AppTextStyles.medium14(
+                          context,
+                        ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                       ),
-                     
-                     
                     ],
                   ),
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 4.sp),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.sp,
+                      vertical: 4.sp,
+                    ),
                     decoration: BoxDecoration(
-                      color: AppColors.secondary.withOpacity(0.08),
+                      color: AppColors.secondary.withOpacity(0.03),
                       borderRadius: BorderRadius.circular(100.r),
                       border: Border.all(
                         color: const Color(0xFFBFDBFE),

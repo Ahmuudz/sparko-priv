@@ -12,11 +12,15 @@ class QuickActionsSection extends StatelessWidget {
     required this.onTrainingPressed,
     required this.onCommunityPressed,
     required this.onExcusesPressed,
+    required this.onCvPressed,
+    required this.onDevelopmentProgramsPressed,
   });
 
   final VoidCallback onTrainingPressed;
   final VoidCallback onCommunityPressed;
   final VoidCallback onExcusesPressed;
+  final VoidCallback onCvPressed;
+  final VoidCallback onDevelopmentProgramsPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -32,24 +36,47 @@ class QuickActionsSection extends StatelessWidget {
         ),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Section Title (RTL Right-aligned)
-          Text(
-            S.of(context).quickActionsTitle,
-            style: AppTextStyles.semiBold14(context).copyWith(
-              color: AppColors.darkBlack,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.bold,
-            ),
+          // Section Title (RTL Right-aligned / LTR Left-aligned)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                S.of(context).servicesAndFeatures,
+                style: AppTextStyles.semiBold14(context).copyWith(
+                  color: AppColors.darkBlack,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(width: 4.w),
+              Text(
+                "Sparko.",
+                style: TextStyle(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14.sp,
+                ),
+              ),
+            ],
           ),
           
           SizedBox(height: 12.h),
 
-          // Action Items Row (RTL: right-to-left)
+          // Action Item 1 (Full Width Top Card): Opportunities
+          _buildActionItem(
+            context: context,
+            label: S.of(context).quickActionOpportunities,
+            asset: AppAssets.work,
+            onPressed: onTrainingPressed,
+          ),
+          SizedBox(height: 12.h),
+
+          // Row 2: "الاعتذارات" (Right) & "إنشاء السيرة الذاتية" (Left)
           Row(
             children: [
-              // Right Item: الاعتذارات (Excuses/Absences, first child, goes to right in RTL)
               Expanded(
                 child: _buildActionItem(
                   context: context,
@@ -58,9 +85,22 @@ class QuickActionsSection extends StatelessWidget {
                   onPressed: onExcusesPressed,
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: _buildActionItem(
+                  context: context,
+                  label: S.of(context).quickActionCreateCv,
+                  asset: AppAssets.academiconsCv,
+                  onPressed: onCvPressed,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 12.h),
 
-              // Middle Item: المجتمع (Community)
+          // Row 3: "المجتمع" (Right) & "برامج التطوير المساندة" (Left)
+          Row(
+            children: [
               Expanded(
                 child: _buildActionItem(
                   context: context,
@@ -69,15 +109,13 @@ class QuickActionsSection extends StatelessWidget {
                   onPressed: onCommunityPressed,
                 ),
               ),
-              SizedBox(width: 10.w),
-
-              // Left Item: فرص التدريب الميداني (Field Training, last child, goes to left in RTL)
+              SizedBox(width: 12.w),
               Expanded(
                 child: _buildActionItem(
                   context: context,
-                  label: S.of(context).quickActionOpportunities,
-                  asset: AppAssets.work,
-                  onPressed: onTrainingPressed,
+                  label: S.of(context).quickActionDevelopmentPrograms,
+                  asset: AppAssets.lineiconsHandshake,
+                  onPressed: onDevelopmentProgramsPressed,
                 ),
               ),
             ],
@@ -97,7 +135,7 @@ class QuickActionsSection extends StatelessWidget {
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 12.h),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16.r),
@@ -134,7 +172,7 @@ class QuickActionsSection extends StatelessWidget {
               label,
               style: AppTextStyles.medium12(context).copyWith(
                 color: AppColors.darkBlack,
-                fontSize: 11.sp,
+                fontSize: 12.sp,
               ),
               textAlign: TextAlign.center,
               maxLines: 2,

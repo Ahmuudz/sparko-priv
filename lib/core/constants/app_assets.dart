@@ -4,11 +4,14 @@ class AppAssets {
 
   static const String logo = 'assets/images/Group.svg';
   static const String success = 'assets/images/SparkoBrand.png';
+  static const String majedPic = 'assets/images/majed_pic.png';
   static const String onboardingSvg = 'assets/images/onboarding.svg';
   static const String onboarding = 'assets/images/onboardingimage.png';
   static const String support = 'assets/icons/Component 2.svg';
   static const String sparkoBrand = 'assets/icons/Sparko Brand 1.png';
   static const String vector = 'assets/icons/Vector.svg';
+  static const String vectorlocation = 'assets/icons/Vectorlocation.svg';
+  static const String academiconsCv = 'assets/icons/academicons_cv.svg';
   static const String arrowLeft = 'assets/icons/arrow-left.svg';
   static const String bookAlt = 'assets/icons/book-alt 1.svg';
   static const String briefcase = 'assets/icons/briefcase 1.svg';
@@ -27,6 +30,7 @@ class AppAssets {
   static const String global = 'assets/icons/global.svg';
   static const String graduationCap = 'assets/icons/graduation-cap 1.svg';
   static const String lightBulb = 'assets/icons/light_bulb.svg';
+  static const String lineiconsHandshake = 'assets/icons/lineicons_hand-shake.svg';
   static const String location = 'assets/icons/location.svg';
   static const String lock = 'assets/icons/lock.svg';
   static const String logout = 'assets/icons/logout.svg';
