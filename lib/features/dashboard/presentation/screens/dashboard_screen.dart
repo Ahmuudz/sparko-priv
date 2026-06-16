@@ -21,7 +21,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       const HomePage(),
-      const TasksScreen(),
+      TasksScreen(
+        onTabChanged: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
       const OrdersTrackingScreen(),
       const ProfileScreen(),
     ];

@@ -110,7 +110,10 @@ class StudentIdCard extends StatelessWidget {
                       children: [
                         const SizedBox.shrink(),
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12.w,
+                            vertical: 4.h,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.white,
                             borderRadius: BorderRadius.circular(100.r),
@@ -140,9 +143,10 @@ class StudentIdCard extends StatelessWidget {
                             Text(
                               "SPK ID",
                               style: AppTextStyles.semiBold16(context).copyWith(
-                                  color: AppColors.white,
-                                  fontSize: 16.sp,
-                                  fontWeight: FontWeight.bold),
+                                color: AppColors.white,
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             SizedBox(height: 4.h),
                             Text(
@@ -155,10 +159,7 @@ class StudentIdCard extends StatelessWidget {
                           ],
                         ),
                         // Left side: Empty placeholder matching Figma size 60x60 opacity-0
-                        const SizedBox(
-                          width: 60,
-                          height: 60,
-                        ),
+                        const SizedBox(width: 60, height: 60),
                       ],
                     ),
                     SizedBox(height: 16.h),
@@ -175,16 +176,15 @@ class StudentIdCard extends StatelessWidget {
                   children: [
                     Text(
                       S.of(context).showCardButtonText,
-                      style: AppTextStyles.regular12(context).copyWith(
-                        color: AppColors.white,
-                        fontSize: 12.sp,
-                      ),
+                      style: AppTextStyles.regular12(
+                        context,
+                      ).copyWith(color: AppColors.white, fontSize: 12.sp),
                     ),
                     SizedBox(width: 8.w),
                     Icon(
                       Directionality.of(context) == TextDirection.rtl
-                          ? Icons.chevron_left_rounded
-                          : Icons.chevron_right_rounded,
+                          ? Icons.chevron_right_rounded
+                          : Icons.chevron_left_rounded,
                       color: AppColors.white,
                       size: 16.sp,
                     ),

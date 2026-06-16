@@ -45,9 +45,10 @@ class HomeHeader extends StatelessWidget {
             children: [
               Text(
                 S.of(context).hello,
-                style: AppTextStyles.medium12(
-                  context,
-                ).copyWith(color: Colors.black.withOpacity(0.5), fontSize: 12.sp),
+                style: AppTextStyles.medium12(context).copyWith(
+                  color: Colors.black.withOpacity(0.5),
+                  fontSize: 12.sp,
+                ),
               ),
               SizedBox(height: 4.h),
               Text(
@@ -83,7 +84,7 @@ class HomeHeader extends StatelessWidget {
                     asset: AppAssets.notificationSolid,
                     height: 24,
                     width: 24,
-                    color: AppColors.neutralBlack,
+                    color: AppColors.gray3,
                   ),
                 ),
               ),

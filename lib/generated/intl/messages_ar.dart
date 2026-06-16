@@ -20,6 +20,8 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
+  static String m0(programName) => "قائمة مهام اليوم، ${programName}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutSparko": MessageLookupByLibrary.simpleMessage("عن Sparko"),
@@ -43,6 +45,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "andWord": MessageLookupByLibrary.simpleMessage(" و "),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "arabicDefault": MessageLookupByLibrary.simpleMessage("الافتراضي • Arabic"),
+    "attachmentsTitle": MessageLookupByLibrary.simpleMessage("المرفقات"),
     "back": MessageLookupByLibrary.simpleMessage("رجوع"),
     "basicDataSubtitle": MessageLookupByLibrary.simpleMessage(
       "أنشئ حسابك للبدء في رحلتك المهنية",
@@ -156,9 +159,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "customAppBarStartChoosingTitle": MessageLookupByLibrary.simpleMessage(
       "ابدء باختيار مسارك التدريبي",
     ),
+    "dailyTasksListHeader": m0,
     "dataUpdatedSuccess": MessageLookupByLibrary.simpleMessage(
       "تم تحديث البيانات بنجاح.",
     ),
+    "defaultDate": MessageLookupByLibrary.simpleMessage("01/03/2026"),
     "defaultTaskDeliverable": MessageLookupByLibrary.simpleMessage(
       "تقرير فني تفصيلي أو المخرج النهائي المطلوب بصيغة رقمية مناسبة.",
     ),
@@ -180,7 +185,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "defaultTaskStep5": MessageLookupByLibrary.simpleMessage(
       "5. تقديم التقرير النهائي أو المخرج المطلوب بصورته النهائية.",
     ),
+    "directSupervisor": MessageLookupByLibrary.simpleMessage("مشرف مباشر"),
     "disabled": MessageLookupByLibrary.simpleMessage("معطّلة"),
+    "downloadLabel": MessageLookupByLibrary.simpleMessage("تقرير التوثيق"),
     "editProfilePicSoon": MessageLookupByLibrary.simpleMessage(
       "تحديث الصورة الشخصية قريباً في الإصدار القادم...",
     ),
@@ -223,9 +230,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorServerGeneric": MessageLookupByLibrary.simpleMessage(
       "تعذر إكمال الطلب، حاول لاحقًا",
     ),
+    "evaluationDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل تقييم اليوم",
+    ),
+    "evaluationParticipant": MessageLookupByLibrary.simpleMessage(
+      "مشارك بالتقييم",
+    ),
+    "feedbackTitle": MessageLookupByLibrary.simpleMessage(
+      "التغذية الراجعة feedback",
+    ),
     "fieldTrainingOpportunities": MessageLookupByLibrary.simpleMessage(
       "فرص التدريب الميداني",
     ),
+    "fileSizePDF": MessageLookupByLibrary.simpleMessage("PDF | 2.4 MB"),
     "firstMockMessage": MessageLookupByLibrary.simpleMessage(
       "الرسالة الأولى ،\nمرحبا ,لدي مشكلة في حذف الحساب",
     ),
@@ -281,6 +298,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "managePermissions": MessageLookupByLibrary.simpleMessage(
       "إدارة الصلاحيات",
     ),
+    "manualSubmissionNotes": MessageLookupByLibrary.simpleMessage(
+      "سلمت جزء من المستندات يدوي و الجزء الآخر مرفق",
+    ),
     "mobileNumber": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
     "mobileNumberHint": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
     "mobileNumberLabel": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
@@ -296,6 +316,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mockStudentInitials": MessageLookupByLibrary.simpleMessage("م"),
     "mockStudentName": MessageLookupByLibrary.simpleMessage("ماجد بقشان"),
     "mockUniversity": MessageLookupByLibrary.simpleMessage("جامعة الملك سعود"),
+    "mondayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم الاثنين"),
     "nameRequired": MessageLookupByLibrary.simpleMessage("يرجى إدخال الاسم"),
     "nationalId": MessageLookupByLibrary.simpleMessage("رقم الهوية الوطنية"),
     "nationalIdHint": MessageLookupByLibrary.simpleMessage(
@@ -320,10 +341,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "no": MessageLookupByLibrary.simpleMessage("لا، شكرا"),
     "noCardText": MessageLookupByLibrary.simpleMessage("لا توجد بطاقة حالياً"),
+    "notEvaluatedYet": MessageLookupByLibrary.simpleMessage(
+      "لم يتم التقييم بعد",
+    ),
     "notesHint": MessageLookupByLibrary.simpleMessage(
       "أضف أي ملاحظات للمشرف هنا.....",
     ),
     "notesOptional": MessageLookupByLibrary.simpleMessage("ملاحظات (اختياري)"),
+    "notesPlaceholder": MessageLookupByLibrary.simpleMessage(
+      "أضف أي ملاحظات ( اختياري )",
+    ),
+    "notesTitle": MessageLookupByLibrary.simpleMessage("ملاحظات"),
     "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
     "notificationsDisabledSuccess": MessageLookupByLibrary.simpleMessage(
       "تم تعطيل الإشعارات مؤقتاً.",
@@ -362,6 +390,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pdfPickerTitle": MessageLookupByLibrary.simpleMessage("رفع الملفات"),
     "pdfPickerUnsupportedWarning": MessageLookupByLibrary.simpleMessage(
       "الملف غير مدعوم برجاء التأكد من الصيغة والمحاولة مرة أخرى.",
+    ),
+    "performanceEvaluationTitle": MessageLookupByLibrary.simpleMessage(
+      "نتيجة تقييم الآداء لهذه المهمة :",
     ),
     "phoneSupport": MessageLookupByLibrary.simpleMessage("الاتصال الهاتفي"),
     "photos": MessageLookupByLibrary.simpleMessage("الصور والمعرض"),
@@ -456,6 +487,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "quickActionsTitle": MessageLookupByLibrary.simpleMessage(
       "الإجراءات السريعة",
     ),
+    "ratingExcellent": MessageLookupByLibrary.simpleMessage("ممتاز"),
+    "ratingGood": MessageLookupByLibrary.simpleMessage("جيد"),
+    "ratingNeedsImprovement": MessageLookupByLibrary.simpleMessage(
+      "يحتاج تحسين",
+    ),
+    "ratingTodayGood": MessageLookupByLibrary.simpleMessage("تقييم اليوم: جيد"),
+    "ratingTodaySubtext": MessageLookupByLibrary.simpleMessage(
+      "\"أداءك جيد اليوم، ركز على جودة التسليم\"",
+    ),
+    "ratingTodayUnevaluated": MessageLookupByLibrary.simpleMessage(
+      "تقييم اليوم: لم يتم التقييم بعد",
+    ),
     "readyToJoin": MessageLookupByLibrary.simpleMessage(
       "جاهز للإنضمام إﱃ منظومة⁦Sparko⁩؟",
     ),
@@ -463,6 +506,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم التحقق من كل البيانات بنجاح!",
     ),
     "registrationSuccessTitle": MessageLookupByLibrary.simpleMessage("نجاح"),
+    "saturdayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم السبت"),
     "secondMockMessage": MessageLookupByLibrary.simpleMessage(
       "الرجاء حل المشكلة",
     ),
@@ -536,6 +580,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "مستفيد مسجّل",
     ),
     "statsRegisteredValue": MessageLookupByLibrary.simpleMessage("+12K"),
+    "statusLate": MessageLookupByLibrary.simpleMessage("متأخر"),
     "studentLabel": MessageLookupByLibrary.simpleMessage("طالب"),
     "submissionSentToSupervisor": MessageLookupByLibrary.simpleMessage(
       "تم إرسال تسليم المهمة للمشرف بنجاح.",
@@ -543,6 +588,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "submittedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تم التسليم بنجاح",
     ),
+    "sundayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم الأحد"),
     "support": MessageLookupByLibrary.simpleMessage("الدعم"),
     "supportAutoReply": MessageLookupByLibrary.simpleMessage(
       "تم استلام رسالتك بنجاح. سيقوم ممثل الدعم الفني بمتابعة طلبك والرد عليك في أقرب وقت ممكن.",
@@ -609,7 +655,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskSubmitButtonText": MessageLookupByLibrary.simpleMessage(
       "رفع / تسليم المهمة",
     ),
+    "tasksIssueReport": MessageLookupByLibrary.simpleMessage(
+      "إصدار التقرير النهائي",
+    ),
+    "tasksIssueReportMessage": MessageLookupByLibrary.simpleMessage(
+      "جاري إعداد وتحميل التقرير النهائي للتدريب...",
+    ),
+    "tasksPassedMessage": MessageLookupByLibrary.simpleMessage(
+      "لقد اجتزت التدريب الميداني بنجاح!",
+    ),
+    "tasksPassedPhase": MessageLookupByLibrary.simpleMessage(
+      "اجتزت التدريب الميداني",
+    ),
+    "tasksPracticePhase": MessageLookupByLibrary.simpleMessage(
+      "مارس التدريب الميداني",
+    ),
+    "tasksPracticeTrainingMessage": MessageLookupByLibrary.simpleMessage(
+      "جاري الانتقال إلى لوحة مهام التدريب الميداني...",
+    ),
+    "tasksProgramDuration": MessageLookupByLibrary.simpleMessage(
+      "المدة: شهر واحد",
+    ),
+    "tasksProgramName": MessageLookupByLibrary.simpleMessage("اسم البرنامج"),
+    "tasksStartPhase": MessageLookupByLibrary.simpleMessage(
+      "بدء التدريب الميداني",
+    ),
+    "tasksStartTrainingMessage": MessageLookupByLibrary.simpleMessage(
+      "جاري بدء التدريب الميداني للبرنامج...",
+    ),
     "tasksTitle": MessageLookupByLibrary.simpleMessage("قائمة مهام اليوم"),
+    "tasksTitleCenter": MessageLookupByLibrary.simpleMessage("مهامي"),
+    "tasksTotalHours": MessageLookupByLibrary.simpleMessage(
+      "اجمالي ساعات التدريب: 25 ساعة",
+    ),
     "technicalSupport": MessageLookupByLibrary.simpleMessage("محادثة الدعم"),
     "termsAgreedCheckboxLabel": MessageLookupByLibrary.simpleMessage(
       "أقر بأني قرأت وأوافق على اتفاقية استخدام منظومة Sparko",
@@ -630,6 +708,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thirdMockMessage": MessageLookupByLibrary.simpleMessage(
       "الرد الاول ،\nأمهلني بضع دقائق لفهم مشكلتك",
     ),
+    "thursdayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم الخميس"),
     "toExplore": MessageLookupByLibrary.simpleMessage("للإستكشاف"),
     "trainingDetailsAcceptStatus": MessageLookupByLibrary.simpleMessage(
       "مقبول",
@@ -753,6 +832,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trainingOptionVocationalTitle": MessageLookupByLibrary.simpleMessage(
       "التدريب المهني",
     ),
+    "tuesdayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم الثلاثاء"),
     "universityMajor": MessageLookupByLibrary.simpleMessage("التخصص الجامعي"),
     "updateData": MessageLookupByLibrary.simpleMessage("تحديث البيانات"),
     "updatingAccountData": MessageLookupByLibrary.simpleMessage(
@@ -858,6 +938,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "اسم المستخدم مطلوب",
     ),
     "verifyOtp": MessageLookupByLibrary.simpleMessage("تأكيد الرمز"),
+    "wednesdayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم الأربعاء"),
     "whySparko": MessageLookupByLibrary.simpleMessage("لماذا Sparko؟"),
     "writeMessage": MessageLookupByLibrary.simpleMessage("اكتب رسالة..."),
     "yes": MessageLookupByLibrary.simpleMessage("نعم، سجل خروج"),

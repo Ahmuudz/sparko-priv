@@ -13,6 +13,7 @@ class AppAssets {
   static const String vectorlocation = 'assets/icons/Vectorlocation.svg';
   static const String academiconsCv = 'assets/icons/academicons_cv.svg';
   static const String arrowLeft = 'assets/icons/arrow-left.svg';
+  static const String arrowLogin = 'assets/icons/arrow_login.svg';
   static const String bookAlt = 'assets/icons/book-alt 1.svg';
   static const String briefcase = 'assets/icons/briefcase 1.svg';
   static const String calender = 'assets/icons/calendar.svg';
@@ -25,12 +26,14 @@ class AppAssets {
   static const String danger = 'assets/icons/danger.svg';
   static const String edit = 'assets/icons/edit.svg';
   static const String export = 'assets/icons/export.svg';
+  static const String famiconsReload = 'assets/icons/famicons_reload.svg';
   static const String work = 'assets/icons/fluent-mdl2_work.svg';
   static const String gallery = 'assets/icons/gallery.svg';
   static const String global = 'assets/icons/global.svg';
   static const String graduationCap = 'assets/icons/graduation-cap 1.svg';
   static const String lightBulb = 'assets/icons/light_bulb.svg';
-  static const String lineiconsHandshake = 'assets/icons/lineicons_hand-shake.svg';
+  static const String lineiconsHandShake = 'assets/icons/lineicons_hand-shake.svg';
+  static const String lineiconsHandshake = 'assets/icons/lineicons_handshake.svg';
   static const String location = 'assets/icons/location.svg';
   static const String lock = 'assets/icons/lock.svg';
   static const String logout = 'assets/icons/logout.svg';

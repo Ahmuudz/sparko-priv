@@ -52,7 +52,7 @@ class AlertItemTile extends StatelessWidget {
               height: 44.h,
               decoration: BoxDecoration(
                 color: isSuccessStyle
-                    ? AppColors.accent
+                    ? AppColors.primary
                     : AppColors.warning.withOpacity(
                         0.08,
                       ), // Success is teal green, others get warning yellow tint

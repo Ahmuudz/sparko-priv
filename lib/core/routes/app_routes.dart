@@ -30,6 +30,9 @@ import 'package:sparko/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/tasks/presentation/pages/task_details_screen.dart';
 import 'package:sparko/features/tasks/presentation/pages/task_submission_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/daily_tasks_list_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/day_tasks_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/day_evaluation_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/account_details_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/language_selection_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/support_screen.dart';
@@ -70,6 +73,9 @@ class AppRoutes {
   static const String alerts = '/alerts';
   static const String taskDetails = '/task-details';
   static const String taskSubmission = '/task-submission';
+  static const String dailyTasksList = '/daily-tasks-list';
+  static const String dayTasks = '/day-tasks';
+  static const String dayEvaluation = '/day-evaluation';
   static const String accountDetails = '/account-details';
   static const String languageSelection = '/language-selection';
   static const String support = '/support';
@@ -164,6 +170,29 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           builder: (_) =>
               TaskSubmissionScreen(task: settings.arguments as TaskItem),
+        );
+      case dailyTasksList:
+        return MaterialPageRoute<void>(
+          builder: (_) => DailyTasksListScreen(
+            programName: settings.arguments as String?,
+          ),
+        );
+      case dayTasks:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute<void>(
+          builder: (_) => DayTasksScreen(
+            dayName: args['dayName'] as String,
+            date: args['date'] as String,
+            isEvaluated: args['isEvaluated'] as bool? ?? false,
+          ),
+        );
+      case dayEvaluation:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute<void>(
+          builder: (_) => DayEvaluationScreen(
+            dayName: args['dayName'] as String,
+            date: args['date'] as String,
+          ),
         );
       case accountDetails:
         return MaterialPageRoute<void>(

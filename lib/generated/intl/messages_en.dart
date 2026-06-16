@@ -20,6 +20,8 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(programName) => "Today\'s Tasks List, ${programName}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutSparko": MessageLookupByLibrary.simpleMessage("About Sparko"),
@@ -45,6 +47,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "andWord": MessageLookupByLibrary.simpleMessage(" and "),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "arabicDefault": MessageLookupByLibrary.simpleMessage("Arabic • Default"),
+    "attachmentsTitle": MessageLookupByLibrary.simpleMessage("Attachments"),
     "back": MessageLookupByLibrary.simpleMessage("Back"),
     "basicDataSubtitle": MessageLookupByLibrary.simpleMessage(
       "Create your account to start your professional journey",
@@ -154,9 +157,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "customAppBarStartChoosingTitle": MessageLookupByLibrary.simpleMessage(
       "Start choosing your training path",
     ),
+    "dailyTasksListHeader": m0,
     "dataUpdatedSuccess": MessageLookupByLibrary.simpleMessage(
       "Information updated successfully.",
     ),
+    "defaultDate": MessageLookupByLibrary.simpleMessage("01/03/2026"),
     "defaultTaskDeliverable": MessageLookupByLibrary.simpleMessage(
       "Detailed technical report or final expected deliverable in a suitable digital format.",
     ),
@@ -178,7 +183,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "defaultTaskStep5": MessageLookupByLibrary.simpleMessage(
       "5. Submit final report or expected deliverable in its final form.",
     ),
+    "directSupervisor": MessageLookupByLibrary.simpleMessage(
+      "Direct Supervisor",
+    ),
     "disabled": MessageLookupByLibrary.simpleMessage("Disabled"),
+    "downloadLabel": MessageLookupByLibrary.simpleMessage(
+      "Documentation Report",
+    ),
     "editProfilePicSoon": MessageLookupByLibrary.simpleMessage(
       "Updating profile picture soon in the next version...",
     ),
@@ -223,9 +234,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorServerGeneric": MessageLookupByLibrary.simpleMessage(
       "Could not complete request, please try again later",
     ),
+    "evaluationDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Day Evaluation Details",
+    ),
+    "evaluationParticipant": MessageLookupByLibrary.simpleMessage(
+      "Evaluation Participant",
+    ),
+    "feedbackTitle": MessageLookupByLibrary.simpleMessage("Feedback"),
     "fieldTrainingOpportunities": MessageLookupByLibrary.simpleMessage(
       "Field Training Opportunities",
     ),
+    "fileSizePDF": MessageLookupByLibrary.simpleMessage("PDF | 2.4 MB"),
     "firstMockMessage": MessageLookupByLibrary.simpleMessage(
       "First message,\nHello, I have an issue with account deletion",
     ),
@@ -283,6 +302,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "managePermissions": MessageLookupByLibrary.simpleMessage(
       "Manage Permissions",
     ),
+    "manualSubmissionNotes": MessageLookupByLibrary.simpleMessage(
+      "Submitted part of the documents manually and the other part is attached",
+    ),
     "mobileNumber": MessageLookupByLibrary.simpleMessage("Mobile Number"),
     "mobileNumberHint": MessageLookupByLibrary.simpleMessage("Mobile Number"),
     "mobileNumberLabel": MessageLookupByLibrary.simpleMessage("Mobile Number"),
@@ -302,6 +324,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mockUniversity": MessageLookupByLibrary.simpleMessage(
       "King Saud University",
     ),
+    "mondayTasks": MessageLookupByLibrary.simpleMessage("Monday Tasks"),
     "nameRequired": MessageLookupByLibrary.simpleMessage(
       "Please enter your name",
     ),
@@ -328,10 +351,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "no": MessageLookupByLibrary.simpleMessage("No, thanks"),
     "noCardText": MessageLookupByLibrary.simpleMessage("No card available"),
+    "notEvaluatedYet": MessageLookupByLibrary.simpleMessage(
+      "Not evaluated yet",
+    ),
     "notesHint": MessageLookupByLibrary.simpleMessage(
       "Add any notes for the supervisor here.....",
     ),
     "notesOptional": MessageLookupByLibrary.simpleMessage("Notes (Optional)"),
+    "notesPlaceholder": MessageLookupByLibrary.simpleMessage(
+      "Add any notes (optional)",
+    ),
+    "notesTitle": MessageLookupByLibrary.simpleMessage("Notes"),
     "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
     "notificationsDisabledSuccess": MessageLookupByLibrary.simpleMessage(
       "Notifications temporarily disabled.",
@@ -370,6 +400,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pdfPickerTitle": MessageLookupByLibrary.simpleMessage("Upload Files"),
     "pdfPickerUnsupportedWarning": MessageLookupByLibrary.simpleMessage(
       "Unsupported file. Please check format and try again.",
+    ),
+    "performanceEvaluationTitle": MessageLookupByLibrary.simpleMessage(
+      "Performance evaluation result for this task:",
     ),
     "phoneSupport": MessageLookupByLibrary.simpleMessage("Phone Call Support"),
     "photos": MessageLookupByLibrary.simpleMessage("Photos & Gallery"),
@@ -462,6 +495,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "Opening available field training opportunities...",
     ),
     "quickActionsTitle": MessageLookupByLibrary.simpleMessage("Quick Actions"),
+    "ratingExcellent": MessageLookupByLibrary.simpleMessage("Excellent"),
+    "ratingGood": MessageLookupByLibrary.simpleMessage("Good"),
+    "ratingNeedsImprovement": MessageLookupByLibrary.simpleMessage(
+      "Needs Improvement",
+    ),
+    "ratingTodayGood": MessageLookupByLibrary.simpleMessage(
+      "Today\'s Rating: Good",
+    ),
+    "ratingTodaySubtext": MessageLookupByLibrary.simpleMessage(
+      "\"Your performance is good today, focus on delivery quality\"",
+    ),
+    "ratingTodayUnevaluated": MessageLookupByLibrary.simpleMessage(
+      "Today\'s Rating: Not evaluated yet",
+    ),
     "readyToJoin": MessageLookupByLibrary.simpleMessage(
       "Ready to join Sparko?",
     ),
@@ -469,6 +516,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "All details verified successfully!",
     ),
     "registrationSuccessTitle": MessageLookupByLibrary.simpleMessage("Success"),
+    "saturdayTasks": MessageLookupByLibrary.simpleMessage("Saturday Tasks"),
     "secondMockMessage": MessageLookupByLibrary.simpleMessage(
       "Please resolve the issue",
     ),
@@ -548,6 +596,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Registered Users",
     ),
     "statsRegisteredValue": MessageLookupByLibrary.simpleMessage("+12K"),
+    "statusLate": MessageLookupByLibrary.simpleMessage("Late"),
     "studentLabel": MessageLookupByLibrary.simpleMessage("Student"),
     "submissionSentToSupervisor": MessageLookupByLibrary.simpleMessage(
       "Task submission sent to supervisor successfully.",
@@ -555,6 +604,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "submittedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Submitted Successfully",
     ),
+    "sundayTasks": MessageLookupByLibrary.simpleMessage("Sunday Tasks"),
     "support": MessageLookupByLibrary.simpleMessage("Support"),
     "supportAutoReply": MessageLookupByLibrary.simpleMessage(
       "Your message was received successfully. A technical support representative will follow up on your request and reply to you as soon as possible.",
@@ -623,7 +673,39 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskSubmitButtonText": MessageLookupByLibrary.simpleMessage(
       "Upload / Submit Task",
     ),
+    "tasksIssueReport": MessageLookupByLibrary.simpleMessage(
+      "Issue Final Report",
+    ),
+    "tasksIssueReportMessage": MessageLookupByLibrary.simpleMessage(
+      "Preparing and downloading the final training report...",
+    ),
+    "tasksPassedMessage": MessageLookupByLibrary.simpleMessage(
+      "You have successfully passed the field training!",
+    ),
+    "tasksPassedPhase": MessageLookupByLibrary.simpleMessage(
+      "Passed Field Training",
+    ),
+    "tasksPracticePhase": MessageLookupByLibrary.simpleMessage(
+      "Practice Field Training",
+    ),
+    "tasksPracticeTrainingMessage": MessageLookupByLibrary.simpleMessage(
+      "Navigating to field training task board...",
+    ),
+    "tasksProgramDuration": MessageLookupByLibrary.simpleMessage(
+      "Duration: 1 Month",
+    ),
+    "tasksProgramName": MessageLookupByLibrary.simpleMessage("Program Name"),
+    "tasksStartPhase": MessageLookupByLibrary.simpleMessage(
+      "Start Field Training",
+    ),
+    "tasksStartTrainingMessage": MessageLookupByLibrary.simpleMessage(
+      "Starting field training for the program...",
+    ),
     "tasksTitle": MessageLookupByLibrary.simpleMessage("Today\'s Tasks List"),
+    "tasksTitleCenter": MessageLookupByLibrary.simpleMessage("My Tasks"),
+    "tasksTotalHours": MessageLookupByLibrary.simpleMessage(
+      "Total Training Hours: 25 Hours",
+    ),
     "technicalSupport": MessageLookupByLibrary.simpleMessage("Support Chat"),
     "termsAgreedCheckboxLabel": MessageLookupByLibrary.simpleMessage(
       "I acknowledge that I have read and agree to the Sparko system usage agreement",
@@ -644,6 +726,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "thirdMockMessage": MessageLookupByLibrary.simpleMessage(
       "First reply,\nGive me a few minutes to understand your issue",
     ),
+    "thursdayTasks": MessageLookupByLibrary.simpleMessage("Thursday Tasks"),
     "toExplore": MessageLookupByLibrary.simpleMessage("To Explore"),
     "trainingDetailsAcceptStatus": MessageLookupByLibrary.simpleMessage(
       "Accepted",
@@ -767,6 +850,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trainingOptionVocationalTitle": MessageLookupByLibrary.simpleMessage(
       "Vocational Training",
     ),
+    "tuesdayTasks": MessageLookupByLibrary.simpleMessage("Tuesday Tasks"),
     "universityMajor": MessageLookupByLibrary.simpleMessage("University Major"),
     "updateData": MessageLookupByLibrary.simpleMessage("Update Information"),
     "updatingAccountData": MessageLookupByLibrary.simpleMessage(
@@ -874,6 +958,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Username is required",
     ),
     "verifyOtp": MessageLookupByLibrary.simpleMessage("Verify Code"),
+    "wednesdayTasks": MessageLookupByLibrary.simpleMessage("Wednesday Tasks"),
     "whySparko": MessageLookupByLibrary.simpleMessage("Why Sparko?"),
     "writeMessage": MessageLookupByLibrary.simpleMessage("Write a message..."),
     "yes": MessageLookupByLibrary.simpleMessage("Yes, log out"),
