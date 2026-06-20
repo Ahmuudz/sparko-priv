@@ -11,6 +11,7 @@ import 'package:sparko/features/auth/data/datasource/auth_remote_data_source.dar
 import 'package:sparko/features/auth/data/repository/auth_repository_impl.dart';
 import 'package:sparko/features/auth/domain/repository/auth_repository.dart';
 import 'package:sparko/features/auth/domain/usecases/forget_password_usecase.dart';
+import 'package:sparko/features/auth/domain/usecases/get_is_first_time_login_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/login_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/refresh_token_usecase.dart';
@@ -30,7 +31,9 @@ Future<void> configureDependencies() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerSingleton<SharedPreferences>(sharedPreferences);
 
-  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl<SharedPreferences>()));
+  sl.registerLazySingleton<LocaleCubit>(
+    () => LocaleCubit(sl<SharedPreferences>()),
+  );
 
   sl.registerLazySingleton<RegistrationFlowCache>(
     () => RegistrationFlowCache(),
@@ -97,6 +100,9 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<LogoutUseCase>(
     () => LogoutUseCase(sl<AuthRepository>()),
   );
+  sl.registerLazySingleton<GetIsFirstTimeLoginUseCase>(
+    () => GetIsFirstTimeLoginUseCase(sl<AuthRepository>()),
+  );
   sl.registerFactory<AuthCubit>(
     () => AuthCubit(
       loginUseCase: sl<LoginUseCase>(),
@@ -106,6 +112,7 @@ Future<void> configureDependencies() async {
       forgetPasswordUseCase: sl<ForgetPasswordUseCase>(),
       resetPasswordUseCase: sl<ResetPasswordUseCase>(),
       logoutUseCase: sl<LogoutUseCase>(),
+      getIsFirstTimeLoginUseCase: sl<GetIsFirstTimeLoginUseCase>(),
     ),
   );
 }

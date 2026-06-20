@@ -15,6 +15,8 @@ abstract class AuthRemoteDataSource {
     required bool acceptTermsAndConditions,
   });
 
+  Future<bool> getIsFirstTimeLogin({required String accessToken});
+
   Future<UserModel> register(TraineeRegistrationParams params);
 
   Future<void> sendOtp({required String nationalId});
@@ -78,6 +80,26 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       throw const ServerException('Empty login payload');
     }
     return _mapSession(wrap.data!, nationalId);
+  }
+
+  @override
+  Future<bool> getIsFirstTimeLogin({required String accessToken}) async {
+    final response = await _apiClient.get(
+      '/api/Profile/user/me',
+      options: Options(
+        headers: <String, String>{'Authorization': 'Bearer $accessToken'},
+      ),
+    );
+    final wrap = ApiResponseModel.fromJsonMap(
+      response.data,
+      httpStatus: _status(response),
+    );
+    wrap.ensureSuccess();
+    final isFirstTimeLogin = wrap.data?['isFirstTimeLogin'];
+    if (isFirstTimeLogin is bool) {
+      return isFirstTimeLogin;
+    }
+    throw const ServerException('Missing profile completion status');
   }
 
   @override

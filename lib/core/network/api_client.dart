@@ -77,6 +77,20 @@ class ApiClient {
       );
     }
 
+    if (path == '/api/Profile/user/me') {
+      return Response<dynamic>(
+        requestOptions: RequestOptions(path: path),
+        statusCode: 200,
+        data: <String, dynamic>{
+          'isSuccess': true,
+          'message': 'Success',
+          'data': <String, dynamic>{'isFirstTimeLogin': true},
+          'errors': <dynamic>[],
+          'statusCode': 200,
+        },
+      );
+    }
+
     throw ServerException(AppStrings.errorMockUnknownEndpoint);
   }
 
