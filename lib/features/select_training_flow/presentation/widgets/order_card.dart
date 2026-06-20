@@ -12,11 +12,14 @@ class OrderCard extends StatelessWidget {
     required this.initials,
     this.statusLabel,
     this.statusColor,
-    this.isSelected = false,
-    this.onDetails,
+    this.statusBackgroundColor,
+    this.borderColor,
+    this.messageText,
+    this.messageColor,
+    this.buttonText,
+    this.onButtonClick,
+    this.bottomBannerText,
     this.onTap,
-    this.selectedMessage,
-    this.selectedMessageColor,
   });
 
   final String title;
@@ -24,129 +27,142 @@ class OrderCard extends StatelessWidget {
   final String initials;
   final String? statusLabel;
   final Color? statusColor;
-  final bool isSelected;
-  final VoidCallback? onDetails;
+  final Color? statusBackgroundColor;
+  final Color? borderColor;
+  final String? messageText;
+  final Color? messageColor;
+  final String? buttonText;
+  final VoidCallback? onButtonClick;
+  final String? bottomBannerText;
   final VoidCallback? onTap;
-  final String? selectedMessage;
-  final Color? selectedMessageColor;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.symmetric(vertical: 8.h),
-        padding: EdgeInsets.all(12.sp),
+        padding: EdgeInsets.all(17.sp),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: BorderRadius.circular(24.r),
           border: Border.all(
-            color: isSelected
-                ? (statusColor ?? AppColors.accent)
-                : AppColors.gray3,
-            width: isSelected ? 2 : 1,
+            color: borderColor ?? AppColors.offWhite,
+            width: borderColor != null ? 1.5 : 1.0,
           ),
         ),
-        child: Row(
-          crossAxisAlignment:
-              CrossAxisAlignment.start, // avatar top-aligns with the column
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // Avatar — top edge matches the title, not the chip
-            Padding(
-              padding: EdgeInsets.only(
-                top: statusLabel != null
-                    ? 28.h
-                    : 0, // chip height (~20) + gap (8)
-              ),
-              child: Container(
-                width: 52.w,
-                height: 52.w,
-                decoration: BoxDecoration(
-                  color: AppColors.offWhite,
-                  borderRadius: BorderRadius.circular(12.r),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Tag / Chip (Left in RTL, so first child in LTR list)
+                if (statusLabel != null)
+                  CustomTextChip(
+                    label: statusLabel!,
+                    backgroundColor: statusBackgroundColor ??
+                        (statusColor ?? AppColors.gray1).withOpacity(0.16),
+                    textColor: statusColor ?? AppColors.gray4,
+                  ),
+                if (statusLabel != null) SizedBox(width: 12.w),
+
+                // Title & Subtitle (Middle)
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        textAlign: TextAlign.right,
+                        style: AppTextStyles.semiBold16(context).copyWith(
+                          color: AppColors.darkBlack,
+                        ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        subtitle,
+                        textAlign: TextAlign.right,
+                        style: AppTextStyles.regular12(context).copyWith(
+                          color: AppColors.gray4,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Center(
+                SizedBox(width: 12.w),
+
+                // Initials Box (Right in RTL, so last child in LTR list)
+                Container(
+                  width: 60.w,
+                  height: 60.w,
+                  decoration: BoxDecoration(
+                    color: AppColors.gray4.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(14.r),
+                    border: Border.all(color: AppColors.gray3),
+                  ),
+                  alignment: Alignment.center,
                   child: Text(
                     initials,
-                    style: AppTextStyles.semiBold14(
-                      context,
-                    ).copyWith(color: AppColors.neutralBlack),
+                    style: AppTextStyles.semiBold14(context).copyWith(
+                      color: AppColors.darkBlack,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (messageText != null || buttonText != null) ...[
+              SizedBox(height: 12.h),
+              if (messageText != null)
+                Text(
+                  messageText!,
+                  textAlign: TextAlign.right,
+                  style: AppTextStyles.medium14(context).copyWith(
+                    color: messageColor ?? AppColors.accent,
+                  ),
+                ),
+              if (buttonText != null) ...[
+                SizedBox(height: 8.h),
+                OutlinedButton(
+                  onPressed: onButtonClick,
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(
+                      color: messageColor ?? AppColors.accent,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                  ),
+                  child: Text(
+                    buttonText!,
+                    style: AppTextStyles.semiBold14(context).copyWith(
+                      color: messageColor ?? AppColors.accent,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+            if (bottomBannerText != null) ...[
+              SizedBox(height: 12.h),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: AppColors.gray1,
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                alignment: Alignment.centerRight,
+                child: Text(
+                  bottomBannerText!,
+                  textAlign: TextAlign.right,
+                  style: AppTextStyles.medium12(context).copyWith(
+                    color: AppColors.gray4,
                   ),
                 ),
               ),
-            ),
-            SizedBox(width: 12.w),
-            // Content
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (statusLabel != null) ...[
-                    Align(
-                      alignment: AlignmentDirectional.topEnd,
-                      child: CustomTextChip(
-                        label: statusLabel!,
-                        backgroundColor: (statusColor ?? AppColors.gray1)
-                            .withOpacity(0.16),
-                        textColor: statusColor ?? AppColors.gray4,
-                      ),
-                    ),
-                    SizedBox(height: 8.h),
-                  ],
-                  Text(
-                    title,
-                    textAlign: TextAlign.start,
-                    style: AppTextStyles.semiBold14(context),
-                  ),
-                  Text(
-                    subtitle,
-                    textAlign: TextAlign.start,
-                    style: AppTextStyles.regular12(
-                      context,
-                    ).copyWith(color: AppColors.gray4),
-                  ),
-                  if (isSelected) ...[
-                    SizedBox(height: 8.h),
-                    Text(
-                      selectedMessage ?? 'تم تحديد هذا الطلب.',
-                      textAlign: TextAlign.start,
-                      style: AppTextStyles.semiBold12(context).copyWith(
-                        color:
-                            selectedMessageColor ??
-                            statusColor ??
-                            AppColors.accent,
-                      ),
-                    ),
-                    SizedBox(height: 12.h),
-                    OutlinedButton(
-                      onPressed: onDetails,
-                      style: OutlinedButton.styleFrom(
-                        side: BorderSide(
-                          color:
-                              selectedMessageColor ??
-                              statusColor ??
-                              AppColors.accent,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
-                      ),
-                      child: Text(
-                        'عرض التفاصيل',
-                        style: AppTextStyles.medium14(context).copyWith(
-                          color:
-                              selectedMessageColor ??
-                              statusColor ??
-                              AppColors.accent,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
+            ],
           ],
         ),
       ),

@@ -21,33 +21,50 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // Welcome text on the right (RTL aligned, first child)
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              S.of(context).hello,
-              style: AppTextStyles.medium12(
-                context,
-              ).copyWith(color: Colors.black.withOpacity(0.5), fontSize: 12.sp),
+        // Profile Image (far right in RTL / far left in LTR)
+        Container(
+          width: 44.w,
+          height: 44.h,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            image: DecorationImage(
+              image: AssetImage(AppAssets.majedPic),
+              fit: BoxFit.cover,
             ),
-            SizedBox(height: 4.h),
-            Text(
-              name,
-              style: AppTextStyles.semiBold16(context).copyWith(
-                color: const Color(0xFF0F172B),
-                fontSize: 16.sp,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
+          ),
         ),
+        SizedBox(width: 12.w),
 
-        // Notification bell button on the left (last child)
+        // Welcome text in the middle
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                S.of(context).hello,
+                style: AppTextStyles.medium12(context).copyWith(
+                  color: Colors.black.withOpacity(0.5),
+                  fontSize: 12.sp,
+                ),
+              ),
+              SizedBox(height: 4.h),
+              Text(
+                name,
+                style: AppTextStyles.semiBold16(context).copyWith(
+                  color: const Color(0xFF0F172B),
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(width: 12.w),
+
+        // Notification bell button (far left in RTL / far right in LTR)
         GestureDetector(
           onTap: onNotificationPressed,
           behavior: HitTestBehavior.opaque,
@@ -62,20 +79,19 @@ class HomeHeader extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(color: AppColors.gray3, width: 1.w),
                 ),
-                child: Center(
+                child: const Center(
                   child: SvgIcon(
                     asset: AppAssets.notificationSolid,
-                    height: 24.w,
-                    width: 24.w,
-                    color: AppColors.offWhite,
+                    height: 24,
+                    width: 24,
+                    color: AppColors.gray3,
                   ),
                 ),
               ),
               if (notificationCount > 0)
                 Positioned(
                   top: 10.h,
-                  right: 12
-                      .w, // Positioned on top-left of the bell inside LTR coordinate space of stack
+                  right: 12.w,
                   child: Container(
                     width: 7.w,
                     height: 7.h,

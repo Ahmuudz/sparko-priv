@@ -24,7 +24,7 @@ class CustomNoteContainer extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
-              color: AppColors.warning.withOpacity(0.1),
+              color: AppColors.warning.withOpacity(0.2),
               shape: BoxShape.circle,
             ),
             child: Icon(

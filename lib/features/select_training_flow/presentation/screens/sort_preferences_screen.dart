@@ -62,10 +62,9 @@ class SortPreferencesScreen extends StatelessWidget {
                             },
                       ),
                 ),
-                SizedBox(height: 6.h),
                 const CustomNoteContainer(
                   text:
-                      'رتّب رغباتك حسب اولويته، ويعتمد القبول النهائي على قرار الجهة المستقبلة.',
+                      "رتب رغباتك حسب الاولوية، ويعتمد القبول النهائي علي قرار الجهة المستضيفة.",
                 ),
                 const Spacer(),
                 Padding(

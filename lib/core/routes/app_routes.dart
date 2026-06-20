@@ -11,6 +11,9 @@ import 'package:sparko/features/auth/presentation/screens/waiting_for_approve_sc
 import 'package:sparko/features/onboarding/presentation/screens/entry_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/training_details_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/payment_details_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/payment_succesfull_screen.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/virtual_card_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -21,16 +24,22 @@ import '../../features/select_training_flow/presentation/screens/intro_screen.da
 import '../../features/select_training_flow/presentation/screens/select_your_training_program_screen.dart';
 import '../../features/select_training_flow/presentation/screens/cooperative_training_screen.dart';
 import '../../features/select_training_flow/presentation/screens/sort_preferences_screen.dart';
+import '../../features/select_training_flow/presentation/screens/field_training_opportunities_screen.dart';
 import 'package:sparko/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:sparko/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/tasks/presentation/pages/task_details_screen.dart';
 import 'package:sparko/features/tasks/presentation/pages/task_submission_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/daily_tasks_list_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/day_tasks_screen.dart';
+import 'package:sparko/features/tasks/presentation/pages/day_evaluation_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/account_details_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/language_selection_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/support_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/privacy_and_security_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/support_chat_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/create_ticket_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/ticket_details_screen.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {
@@ -59,15 +68,23 @@ class AppRoutes {
   static const String loginSuccess = '/loginsuccess';
   static const String ordersTracking = '/orders-tracking';
   static const String trainingdetails = '/training-details';
+  static const String paymentDetails = '/payment-details';
+  static const String paymentSuccesfull = '/payment-succesfull';
+  static const String virtualCard = '/virtual-card';
   static const String dashboard = '/dashboard';
   static const String alerts = '/alerts';
   static const String taskDetails = '/task-details';
   static const String taskSubmission = '/task-submission';
+  static const String dailyTasksList = '/daily-tasks-list';
+  static const String dayTasks = '/day-tasks';
+  static const String dayEvaluation = '/day-evaluation';
   static const String accountDetails = '/account-details';
   static const String languageSelection = '/language-selection';
   static const String support = '/support';
   static const String privacyAndSecurity = '/privacy-and-security';
   static const String supportChat = '/support-chat';
+  static const String createTicket = '/create-ticket';
+  static const String supportTicketDetails = '/support-ticket-details';
   static const String waitingForApproveScreen = '/waiting-for-approve';
   static const String rejectedScreen = '/rejected';
 
@@ -90,6 +107,10 @@ class AppRoutes {
       case sortPreferences:
         return MaterialPageRoute<void>(
           builder: (_) => const SortPreferencesScreen(),
+        );
+      case fieldTrainingOpportunities:
+        return MaterialPageRoute<void>(
+          builder: (_) => const FieldTrainingOpportunitiesScreen(),
         );
       case onboarding:
         return MaterialPageRoute<void>(
@@ -154,6 +175,30 @@ class AppRoutes {
           builder: (_) =>
               TaskSubmissionScreen(task: settings.arguments as TaskItem),
         );
+      case dailyTasksList:
+        return MaterialPageRoute<void>(
+          builder: (_) => DailyTasksListScreen(
+            programName: settings.arguments as String?,
+          ),
+        );
+      case dayTasks:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute<void>(
+          builder: (_) => DayTasksScreen(
+            dayName: args['dayName'] as String,
+            date: args['date'] as String,
+            isEvaluated: args['isEvaluated'] as bool? ?? false,
+          ),
+        );
+      case dayEvaluation:
+        final args = settings.arguments as Map<String, dynamic>;
+        return MaterialPageRoute<void>(
+          builder: (_) => DayEvaluationScreen(
+            dayName: args['dayName'] as String,
+            date: args['date'] as String,
+            isEvaluated: args['isEvaluated'] as bool? ?? false,
+          ),
+        );
       case accountDetails:
         return MaterialPageRoute<void>(
           builder: (_) => const AccountDetailsScreen(),
@@ -172,6 +217,15 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           builder: (_) => const SupportChatScreen(),
         );
+      case createTicket:
+        return MaterialPageRoute<void>(
+          builder: (_) => const CreateTicketScreen(),
+        );
+      case supportTicketDetails:
+        final args = settings.arguments as TicketDetailsArgs;
+        return MaterialPageRoute<void>(
+          builder: (_) => TicketDetailsScreen(args: args),
+        );
       case otpresetpassword:
         return MaterialPageRoute<void>(
           builder: (_) => const ForgotPasswordScreen(),
@@ -183,6 +237,18 @@ class AppRoutes {
       case trainingdetails:
         return MaterialPageRoute<void>(
           builder: (_) => const TrainingDetailsScreen(),
+        );
+      case paymentDetails:
+        return MaterialPageRoute<void>(
+          builder: (_) => const PaymentDetailsScreen(),
+        );
+      case paymentSuccesfull:
+        return MaterialPageRoute<void>(
+          builder: (_) => const PaymentSuccesfullScreen(),
+        );
+      case virtualCard:
+        return MaterialPageRoute<void>(
+          builder: (_) => const VirtualCardScreen(),
         );
       case waitingForApproveScreen:
         return MaterialPageRoute<void>(

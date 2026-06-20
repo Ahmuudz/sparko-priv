@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/constants/app_assets.dart';
+import 'package:sparko/core/widgets/app_snackbar.dart';
+import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class TaskItem {
@@ -24,267 +25,323 @@ class TaskItem {
 }
 
 class TasksScreen extends StatelessWidget {
-  const TasksScreen({super.key});
+  const TasksScreen({super.key, this.onTabChanged});
 
-  List<TaskItem> _getTasks(BuildContext context) {
-    return [
-      TaskItem(
-        id: "1",
-        title: S.of(context).task1Title,
-        time: S.of(context).task1Time,
-        category: S.of(context).task1Category,
-        isCompleted: true,
-      ),
-      TaskItem(
-        id: "2",
-        title: S.of(context).task2Title,
-        time: S.of(context).task2Time,
-        category: S.of(context).task2Category,
-        isCompleted: true,
-      ),
-      TaskItem(
-        id: "3",
-        title: S.of(context).task3Title,
-        time: S.of(context).task3Time,
-        category: S.of(context).task3Category,
-        isCompleted: true,
-      ),
-      TaskItem(
-        id: "4",
-        title: S.of(context).task4Title,
-        time: S.of(context).task4Time,
-        category: S.of(context).task4Category,
-        isCompleted: false,
-      ),
-      TaskItem(
-        id: "5",
-        title: S.of(context).task5Title,
-        time: S.of(context).task5Time,
-        category: S.of(context).task5Category,
-        isCompleted: false,
-      ),
-    ];
-  }
+  final ValueChanged<int>? onTabChanged;
 
   @override
   Widget build(BuildContext context) {
-    final tasks = _getTasks(context);
     return Scaffold(
       backgroundColor: AppColors.gray1,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: 24.h),
+            SizedBox(height: 12.h),
 
-            // Header Page Title (RTL aligned, right side)
+            // Header Page Title (Centered)
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Text(
-                S.of(context).tasksTitle,
-                style: AppTextStyles.semiBold24(context).copyWith(
-                  color: const Color(0xFF0F172B),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 24.sp,
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+              child: Center(
+                child: Text(
+                  S.of(context).tasksTitleCenter,
+                  style: AppTextStyles.semiBold20(context).copyWith(
+                    color: AppColors.darkBlack,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20.sp,
+                  ),
                 ),
               ),
             ),
 
-            SizedBox(height: 20.h),
+            SizedBox(height: 12.h),
 
-            // Scrollable List of Tasks
+            // Phase Cards list
             Expanded(
-              child: ListView.separated(
+              child: ListView(
                 padding: EdgeInsets.only(
                   left: 16.w,
                   right: 16.w,
-                  bottom: 110.h, // Extra spacing to prevent floating nav bar overlay overlap
+                  bottom: 110.h, // Space for the bottom floating nav bar
                 ),
                 physics: const BouncingScrollPhysics(),
-                itemCount: tasks.length,
-                separatorBuilder: (context, index) => SizedBox(height: 12.h),
-                itemBuilder: (context, index) {
-                  final task = tasks[index];
-                  return TaskItemTile(task: task);
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class TaskItemTile extends StatelessWidget {
-  const TaskItemTile({super.key, required this.task});
-
-  final TaskItem task;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.of(context).pushNamed(
-          AppRoutes.taskDetails,
-          arguments: task,
-        );
-      },
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.all(16.w),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(24.r),
-          border: Border.all(color: AppColors.offWhite, width: 1.w),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            // 1. Right side check icon: Green outline or Yellow outline
-            _buildCheckIcon(),
-
-            SizedBox(width: 12.w),
-
-            // 2. Middle details: category badge + time, task title
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Top row inside details column: Category Badge + Time
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Category Badge
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 4.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(
-                            0.08,
-                          ), // Light blue tint
-                          borderRadius: BorderRadius.circular(100.r),
-                        ),
-                        child: Text(
-                          task.category,
-                          style: AppTextStyles.semiBold10(context).copyWith(
-                            color: AppColors.primary,
-                            fontSize: 10.sp,
-                            fontWeight: FontWeight.bold,
+                  // 1. Start Phase Card (Orange, 10% progress)
+                  PhaseCard(
+                    title: S.of(context).tasksStartPhase,
+                    programName: S.of(context).tasksProgramName,
+                    duration: S.of(context).tasksProgramDuration,
+                    progressPercent: 10,
+                    iconAsset: AppAssets.arrowLogin,
+                    tintColor: AppColors.primary,
+                    onTap: () async {
+                      final result = await Navigator.pushNamed(
+                        context,
+                        AppRoutes.dailyTasksList,
+                        arguments: S.of(context).tasksProgramName,
+                      );
+                      if (result is int &&
+                          onTabChanged != null &&
+                          context.mounted) {
+                        onTabChanged!(result);
+                      }
+                    },
+                  ),
+                  SizedBox(height: 12.h),
+
+                  // 2. Practice Phase Card (Yellow, 50% progress)
+                  PhaseCard(
+                    title: S.of(context).tasksPracticePhase,
+                    programName: S.of(context).tasksProgramName,
+                    duration: S.of(context).tasksProgramDuration,
+                    progressPercent: 50,
+                    iconAsset: AppAssets.famiconsReload,
+                    tintColor: AppColors.warning,
+                    onTap: () async {
+                      final result = await Navigator.pushNamed(
+                        context,
+                        AppRoutes.dailyTasksList,
+                        arguments: S.of(context).tasksProgramName,
+                      );
+                      if (result is int &&
+                          onTabChanged != null &&
+                          context.mounted) {
+                        onTabChanged!(result);
+                      }
+                    },
+                  ),
+                  SizedBox(height: 12.h),
+
+                  // 3. Complete Phase Card (Teal, 100% progress + Report button)
+                  PhaseCard(
+                    title: S.of(context).tasksPassedPhase,
+                    programName: S.of(context).tasksProgramName,
+                    duration: S.of(context).tasksProgramDuration,
+                    progressPercent: 100,
+                    iconAsset: AppAssets.tickCircle,
+                    tintColor: AppColors.accent,
+                    onTap: () async {
+                      final result = await Navigator.pushNamed(
+                        context,
+                        AppRoutes.dailyTasksList,
+                        arguments: S.of(context).tasksProgramName,
+                      );
+                      if (result is int &&
+                          onTabChanged != null &&
+                          context.mounted) {
+                        onTabChanged!(result);
+                      }
+                    },
+                    extraWidget: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Total Hours Text
+                        Text(
+                          S.of(context).tasksTotalHours,
+                          style: AppTextStyles.medium12(context).copyWith(
+                            color: const Color(0xFF292D32),
+                            fontSize: 12.sp,
                           ),
                         ),
-                      ),
-
-                      SizedBox(width: 8.w),
-
-                      // Time
-                      Text(
-                        task.time,
-                        style: AppTextStyles.regular11(
-                          context,
-                        ).copyWith(color: AppColors.gray4, fontSize: 11.sp),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 8.h),
-
-                  // Task Title
-                  Text(
-                    task.title,
-                    style: AppTextStyles.semiBold16(context).copyWith(
-                      color: const Color(0xFF0F172B),
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
+                        // Issue Final Report Button
+                        GestureDetector(
+                          onTap: () {
+                            AppSnackBar.show(
+                              context,
+                              S.of(context).tasksIssueReportMessage,
+                              type: AppSnackBarType.success,
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12.w,
+                              vertical: 8.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.accent,
+                              borderRadius: BorderRadius.circular(12.r),
+                              border: Border.all(
+                                color: const Color(0xFFA7F3D0),
+                                width: 1.w,
+                              ),
+                            ),
+                            child: Text(
+                              S.of(context).tasksIssueReport,
+                              style: AppTextStyles.medium12(context).copyWith(
+                                color: AppColors.white,
+                                fontSize: 12.sp,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-            SizedBox(width: 8.w),
+class PhaseCard extends StatelessWidget {
+  const PhaseCard({
+    super.key,
+    required this.title,
+    required this.programName,
+    required this.duration,
+    required this.progressPercent,
+    required this.iconAsset,
+    required this.tintColor,
+    required this.onTap,
+    this.extraWidget,
+  });
 
-            // 3. Left side action indicator: "مكتملة" chip or arrow chevron
-            _buildLeftIndicator(context),
+  final String title;
+  final String programName;
+  final String duration;
+  final int progressPercent;
+  final String iconAsset;
+  final Color tintColor;
+  final VoidCallback onTap;
+  final Widget? extraWidget;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
+        decoration: BoxDecoration(
+          color: tintColor.withOpacity(0.08),
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: tintColor.withOpacity(0.4), width: 1.w),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Header: Circular Icon + Program Info (Right) & Title + Back arrow (Left)
+            Row(
+              children: [
+                // Circular icon + Program info (Far right in RTL / Far left in LTR)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 44.w,
+                      height: 44.h,
+                      decoration: BoxDecoration(
+                        color: tintColor,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 1.5,
+                            offset: const Offset(0, 1),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: SvgIcon(
+                          asset: iconAsset,
+                          width: 24.w,
+                          height: 24.h,
+                          color: AppColors.white,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          programName,
+                          style: AppTextStyles.semiBold16(context).copyWith(
+                            color: AppColors.darkBlack,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 2.h),
+                        Text(
+                          duration,
+                          style: AppTextStyles.regular14(context).copyWith(
+                            color: AppColors.darkBlack.withOpacity(0.5),
+                            fontSize: 14.sp,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                // Phase title + arrow-left (Far left in RTL / Far right in LTR)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: AppTextStyles.regular14(context).copyWith(
+                        color: AppColors.darkBlack.withOpacity(0.5),
+                        fontSize: 14.sp,
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    Icon(
+                      Directionality.of(context) == TextDirection.rtl
+                          ? Icons.chevron_right_rounded
+                          : Icons.chevron_left_rounded,
+                      color: AppColors.darkBlack.withOpacity(0.2),
+                      size: 24.sp,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+
+            // Extra Completed Phase Details (Total Hours and Report button)
+            if (extraWidget != null) ...[SizedBox(height: 16.h), extraWidget!],
+
+            SizedBox(height: 16.h),
+
+            // Segmented Progress Bar
+            Row(
+              children: [
+                Expanded(child: _buildSegment(progressPercent >= 10)),
+                SizedBox(width: 8.w),
+                Expanded(child: _buildSegment(progressPercent >= 50)),
+                SizedBox(width: 8.w),
+                Expanded(child: _buildSegment(progressPercent >= 100)),
+                SizedBox(width: 12.w),
+                Text(
+                  "$progressPercent%",
+                  style: AppTextStyles.medium12(
+                    context,
+                  ).copyWith(color: const Color(0xFF64748B), fontSize: 12.sp),
+                ),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildCheckIcon() {
-    if (task.isCompleted) {
-      // Completed solid/teal circular check
-      return Container(
-        width: 32.w,
-        height: 32.h,
-        decoration: const BoxDecoration(
-          color: Color(0xFFECFDF5), // Light green background
-          shape: BoxShape.circle,
+  Widget _buildSegment(bool isFilled) {
+    return Container(
+      height: 6.h,
+      decoration: BoxDecoration(
+        color: isFilled ? tintColor.withOpacity(0.3) : AppColors.white,
+        borderRadius: BorderRadius.circular(9999),
+        border: Border.all(
+          color: isFilled ? tintColor.withOpacity(0.4) : AppColors.gray2,
+          width: 1.w,
         ),
-        child: Center(
-          child: SvgIcon(
-            asset:
-                AppAssets.tickCircle, // Using tickCircle SVG icon as requested
-            width: 24.w,
-            height: 24.h,
-            // Original green teal fill color
-          ),
-        ),
-      );
-    } else {
-      // Pending circular check outline (Yellow warning color)
-      return Container(
-        width: 32.w,
-        height: 32.h,
-        decoration: const BoxDecoration(
-          color: Color(0xFFFEFCE8), // Light yellow background
-          shape: BoxShape.circle,
-        ),
-        child: Center(
-          child: SvgIcon(
-            asset: AppAssets.tickCircle,
-            width: 24.w,
-            height: 24.h,
-            color: AppColors.warning, // Colored yellow outline
-          ),
-        ),
-      );
-    }
-  }
-
-  Widget _buildLeftIndicator(BuildContext context) {
-    if (task.isCompleted) {
-      // Light green rounded chip "مكتملة"
-      return Container(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-        decoration: BoxDecoration(
-          color: const Color(0xFFECFDF5), // Light green bg
-          borderRadius: BorderRadius.circular(100.r),
-        ),
-        child: Text(
-          S.of(context).taskCompletedText,
-          style: AppTextStyles.semiBold10(context).copyWith(
-            color: const Color(0xFF059669), // Dark green text
-            fontSize: 10.sp,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      );
-    } else {
-      // SvgIcon pointing forward (left in RTL, right in LTR)
-      return Transform.scale(
-        scaleX: Directionality.of(context) == TextDirection.ltr ? -1 : 1,
-        child: SvgIcon(
-          asset: AppAssets.arrowLeft,
-          width: 20.w,
-          height: 20.h,
-        ),
-      );
-    }
+      ),
+    );
   }
 }
-

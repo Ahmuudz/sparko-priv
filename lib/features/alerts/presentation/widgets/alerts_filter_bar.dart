@@ -24,8 +24,6 @@ class AlertsFilterBar extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
- 
-
         // Right side: Filter buttons (RTL order - first is "الكل", second is "غير مقروءة")
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -36,44 +34,50 @@ class AlertsFilterBar extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                 decoration: BoxDecoration(
-                  color: !showUnreadOnly 
-                      ? AppColors.primary.withOpacity(0.08) 
+                  color: !showUnreadOnly
+                      ? AppColors.primary.withOpacity(0.08)
                       : AppColors.white,
                   borderRadius: BorderRadius.circular(100.r),
-                  border: showUnreadOnly 
+                  border: showUnreadOnly
                       ? Border.all(color: AppColors.offWhite, width: 1.w)
                       : null,
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    // Label
+                    Text(
+                      "الكل",
+                      style: AppTextStyles.semiBold12(context).copyWith(
+                        color: !showUnreadOnly
+                            ? AppColors.primary
+                            : AppColors.darkBlack,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
                     // Count Badge
                     Container(
                       width: 20.w,
                       height: 20.h,
                       decoration: BoxDecoration(
-                        color: !showUnreadOnly ? AppColors.white : AppColors.offWhite.withOpacity(0.5),
+                        color: !showUnreadOnly
+                            ? AppColors.white
+                            : AppColors.offWhite.withOpacity(0.5),
                         shape: BoxShape.circle,
                       ),
                       child: Center(
                         child: Text(
                           totalCount.toString(),
                           style: AppTextStyles.semiBold10(context).copyWith(
-                            color: !showUnreadOnly ? AppColors.primary : AppColors.darkBlack,
+                            color: !showUnreadOnly
+                                ? AppColors.primary
+                                : AppColors.darkBlack,
                             fontSize: 10.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    // Label
-                    Text(
-                      "الكل",
-                      style: AppTextStyles.semiBold12(context).copyWith(
-                        color: !showUnreadOnly ? AppColors.primary : AppColors.darkBlack,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -92,19 +96,34 @@ class AlertsFilterBar extends StatelessWidget {
                   color: AppColors.white,
                   borderRadius: BorderRadius.circular(100.r),
                   border: Border.all(
-                    color: showUnreadOnly ? AppColors.primary : AppColors.offWhite,
+                    color: showUnreadOnly
+                        ? AppColors.primary
+                        : AppColors.offWhite,
                     width: 1.w,
                   ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    // Label
+                    Text(
+                      "غير مقروءة",
+                      style: AppTextStyles.semiBold12(context).copyWith(
+                        color: showUnreadOnly
+                            ? AppColors.primary
+                            : AppColors.darkBlack,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+
+                    SizedBox(width: 8.w),
                     // Count Badge
                     Container(
                       width: 20.w,
                       height: 20.h,
                       decoration: BoxDecoration(
-                        color: showUnreadOnly 
+                        color: showUnreadOnly
                             ? AppColors.primary.withOpacity(0.08)
                             : AppColors.offWhite.withOpacity(0.5),
                         shape: BoxShape.circle,
@@ -113,21 +132,13 @@ class AlertsFilterBar extends StatelessWidget {
                         child: Text(
                           unreadCount.toString(),
                           style: AppTextStyles.semiBold10(context).copyWith(
-                            color: showUnreadOnly ? AppColors.primary : AppColors.darkBlack,
+                            color: showUnreadOnly
+                                ? AppColors.primary
+                                : AppColors.darkBlack,
                             fontSize: 10.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    // Label
-                    Text(
-                      "غير مقروءة",
-                      style: AppTextStyles.semiBold12(context).copyWith(
-                        color: showUnreadOnly ? AppColors.primary : AppColors.darkBlack,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -136,7 +147,7 @@ class AlertsFilterBar extends StatelessWidget {
             ),
           ],
         ),
-            // Left side: "تعيين الكل كمقروء" (Mark all as read)
+        // Left side: "تعيين الكل كمقروء" (Mark all as read)
         GestureDetector(
           onTap: onMarkAllRead,
           child: Text(

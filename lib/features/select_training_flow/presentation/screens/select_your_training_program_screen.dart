@@ -4,12 +4,12 @@ import 'package:sparko/core/constants/app_spacing.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
-import 'package:sparko/core/theme/app_text_style.dart';
-import 'package:sparko/core/widgets/custom_app_bar.dart';
-import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/core/constants/app_strings.dart';
+import 'package:sparko/core/widgets/custom_app_bar.dart';
 
 import '../widgets/training_program_option_card.dart';
+import '../widgets/training_program_options_list.dart';
+import '../widgets/training_program_continue_button.dart';
 
 class SelectYourTrainingProgramScreen extends StatefulWidget {
   const SelectYourTrainingProgramScreen({super.key});
@@ -53,58 +53,57 @@ class _SelectYourTrainingProgramScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: AppColors.white,
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg.sp),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(height: AppSpacing.lg.sp),
-                CustomAppBar(
-                  showBackButton: true,
-                  rightArrow: false,
-                  showLogo: false,
-                  title: AppStrings.customAppBarStartChoosingTitle,
-                ),
-                SizedBox(height: 28.sp),
-
-                Column(
-                  children: [
-                    for (int index = 0; index < _options.length; index++) ...[
-                      TrainingProgramOptionCard(
-                        option: _options[index],
-                        isSelected: _selectedIndex == index,
-                        onTap: () {
-                          setState(() {
-                            _selectedIndex = index;
-                          });
-                        },
-                      ),
-                      if (index != _options.length - 1) SizedBox(height: 16.sp),
-                    ],
-                  ],
-                ),
-                SizedBox(height: 28.sp),
-                CustomButton(
-                  height: 48.sp,
-                  backgroundColor: AppColors.primary,
-                  onPressed: () {
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.cooperativeTrainingRoute,
-                      arguments: _options[_selectedIndex].title,
-                    );
-                  },
-                  text: AppStrings.buttonContinue,
-                  textStyle: AppTextStyles.semiBold16(
-                    context,
-                  ).copyWith(color: AppColors.white),
-                ),
-                SizedBox(height: 20.sp),
-              ],
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.xxl.sp),
+              child: const CustomAppBar(
+                showBackButton: true,
+                showLogo: false,
+                title: 'اختر مسارك التدريبي',
+                centerTitle: true,
+              ),
             ),
-          ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: AppSpacing.xxl.sp),
+                child: Center(
+                  child: SizedBox(
+                    width: 398.sp,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(height: 16.sp),
+                        TrainingProgramOptionsList(
+                          options: _options,
+                          selectedIndex: _selectedIndex,
+                          onOptionSelected: (index) {
+                            setState(() {
+                              _selectedIndex = index;
+                            });
+                          },
+                        ),
+                        SizedBox(height: 28.sp),
+                        TrainingProgramContinueButton(
+                          onPressed: () {
+                            Navigator.of(context).pushNamed(
+                              AppRoutes.cooperativeTrainingRoute,
+                              arguments: _options[_selectedIndex].title,
+                            );
+                          },
+                        ),
+                        SizedBox(height: 20.sp),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
   }
 }

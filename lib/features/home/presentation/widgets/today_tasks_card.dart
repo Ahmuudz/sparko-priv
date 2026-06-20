@@ -76,7 +76,10 @@ class TodayTasksCard extends StatelessWidget {
               // Left: Progress Badge (e.g. 85% ✓, last child)
               if (hasActiveTraining)
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 6.h,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.white.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(100.r),
@@ -84,25 +87,24 @@ class TodayTasksCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        "$completionPercentage%",
-                        style: AppTextStyles.semiBold12(context).copyWith(
-                          color: AppColors.white,
-                          fontSize: 12.sp,
-                        ),
-                      ),
-                      SizedBox(width: 4.w),
                       Icon(
                         Icons.check_circle_outline_rounded,
-                        color: AppColors.white,
+                        color: AppColors.gradientTealEnd,
                         size: 16.sp,
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        "$completionPercentage%",
+                        style: AppTextStyles.semiBold12(
+                          context,
+                        ).copyWith(color: AppColors.white, fontSize: 12.sp),
                       ),
                     ],
                   ),
                 ),
             ],
           ),
-          
+
           if (!hasActiveTraining) ...[
             SizedBox(height: 28.h),
             Text(
@@ -139,7 +141,7 @@ class TodayTasksCard extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 12.w),
-                
+
                 // Middle (In Progress)
                 Expanded(
                   child: _buildStatBox(
@@ -217,10 +219,9 @@ class TodayTasksCard extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             label,
-            style: AppTextStyles.medium12(context).copyWith(
-              color: AppColors.white,
-              fontSize: 12.sp,
-            ),
+            style: AppTextStyles.medium12(
+              context,
+            ).copyWith(color: AppColors.white, fontSize: 12.sp),
           ),
         ],
       ),

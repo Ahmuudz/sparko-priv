@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
-import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/features/home/presentation/widgets/home_header.dart';
 import 'package:sparko/features/home/presentation/widgets/quick_actions_section.dart';
@@ -98,6 +97,20 @@ class HomePage extends StatelessWidget {
                   AppSnackBar.show(
                     context,
                     S.of(context).quickActionExcusesMessage,
+                    type: AppSnackBarType.success,
+                  );
+                },
+                onCvPressed: () {
+                  AppSnackBar.show(
+                    context,
+                    S.of(context).quickActionCreateCvMessage,
+                    type: AppSnackBarType.success,
+                  );
+                },
+                onDevelopmentProgramsPressed: () {
+                  AppSnackBar.show(
+                    context,
+                    S.of(context).quickActionDevelopmentProgramsMessage,
                     type: AppSnackBarType.success,
                   );
                 },

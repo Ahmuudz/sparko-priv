@@ -29,6 +29,7 @@ class CustomAppBar extends StatelessWidget {
   final bool centerTitle;
   final Widget? prefixTitleIcon;
   final Widget? trailingAction;
+  
 
   static double _balanceWidth(BuildContext context) => 52.sp;
 

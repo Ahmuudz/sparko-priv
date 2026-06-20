@@ -31,8 +31,7 @@ class IntroScreen extends StatelessWidget {
                   rightArrow: true,
                   showLogo: true,
                 ),
-                SizedBox(height: 32.sp),
-
+                SizedBox(height: 24.sp),
                 // Title & Subtitle
                 Text(
                   AppStrings.selectTrainingFlowTitle,
@@ -42,7 +41,7 @@ class IntroScreen extends StatelessWidget {
                   ),
                   textAlign: TextAlign.start,
                 ),
-                SizedBox(height: 16.sp),
+                SizedBox(height: 8.sp),
                 Text(
                   AppStrings.selectTrainingFlowSubtitle,
                   textAlign: TextAlign.start,
@@ -51,7 +50,7 @@ class IntroScreen extends StatelessWidget {
                     height: 1.6,
                   ),
                 ),
-                SizedBox(height: 24.sp),
+                SizedBox(height: 16.sp),
 
                 // Stats Container
                 Container(
@@ -64,8 +63,8 @@ class IntroScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       StatItemWidget(
-                        value: AppStrings.statsCountriesValue,
-                        label: AppStrings.statsCountriesLabel,
+                        value: AppStrings.statsHostsValue,
+                        label: AppStrings.statsHostsLabel,
                       ),
                       VertDivider(),
                       StatItemWidget(
@@ -74,13 +73,13 @@ class IntroScreen extends StatelessWidget {
                       ),
                       VertDivider(),
                       StatItemWidget(
-                        value: AppStrings.statsHostsValue,
-                        label: AppStrings.statsHostsLabel,
+                        value: AppStrings.statsCountriesValue,
+                        label: AppStrings.statsCountriesLabel,
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 6.sp),
+                SizedBox(height: 16.sp),
 
                 // Features List
                 Text(
@@ -91,7 +90,7 @@ class IntroScreen extends StatelessWidget {
                     color: AppColors.darkBlack,
                   ),
                 ),
-                SizedBox(height: 6.sp),
+                SizedBox(height: 16.sp),
 
                 Column(
                   children: [
@@ -128,13 +127,14 @@ class IntroScreen extends StatelessWidget {
                       context,
                     ).pushNamed(AppRoutes.selectTrainingProgram);
                   },
-                  leadingIcon: Icons.arrow_back,
+
                   iconSize: 20.sp,
                   iconColor: AppColors.white,
                   text: AppStrings.buttonSelectTraining,
                   textStyle: AppTextStyles.semiBold16(
                     context,
                   ).copyWith(color: AppColors.white),
+                  icon: Icons.arrow_forward,
                 ),
               ],
             ),

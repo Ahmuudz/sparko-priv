@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
-import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/features/dashboard/presentation/widgets/custom_floating_nav_bar.dart';
 import 'package:sparko/features/home/presentation/pages/home_screen.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/profile_screen.dart';
-import 'package:sparko/generated/l10n.dart';
+import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -22,8 +21,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       const HomePage(),
-      const TasksScreen(),
-      _PlaceholderScreen(title: S.of(context).navRequests),
+      TasksScreen(
+        onTabChanged: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
+      const OrdersTrackingScreen(),
       const ProfileScreen(),
     ];
 
@@ -55,44 +60,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen({required this.title});
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.gray1,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.hourglass_empty_rounded,
-              size: 64.sp,
-              color: AppColors.gray4,
-            ),
-            SizedBox(height: 16.h),
-            Text(
-              title,
-              style: AppTextStyles.semiBold20(context).copyWith(
-                color: AppColors.neutralBlack,
-              ),
-            ),
-            SizedBox(height: 8.h),
-            Text(
-              S.of(context).navComingSoon,
-              style: AppTextStyles.regular14(context).copyWith(
-                color: AppColors.gray4,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
