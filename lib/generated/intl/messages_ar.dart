@@ -22,12 +22,17 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(programName) => "قائمة مهام اليوم، ${programName}";
 
+  static String m1(fileName) => "جاري تحميل ${fileName}...";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutSparko": MessageLookupByLibrary.simpleMessage("عن Sparko"),
     "accountDetails": MessageLookupByLibrary.simpleMessage("بيانات الحساب"),
     "active": MessageLookupByLibrary.simpleMessage("نشط"),
     "activeStatusText": MessageLookupByLibrary.simpleMessage("نشط"),
+    "affiliation": MessageLookupByLibrary.simpleMessage(
+      "الجهة التي تنتسب اليها",
+    ),
     "agreementPrefix": MessageLookupByLibrary.simpleMessage("الموافقة على "),
     "allowPhotos": MessageLookupByLibrary.simpleMessage(
       "السماح بالصور داخل التقرير النهائي",
@@ -45,6 +50,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "andWord": MessageLookupByLibrary.simpleMessage(" و "),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "arabicDefault": MessageLookupByLibrary.simpleMessage("الافتراضي • Arabic"),
+    "attachDocumentOrImage": MessageLookupByLibrary.simpleMessage(
+      "ارفاق مستند / صورة",
+    ),
     "attachmentsTitle": MessageLookupByLibrary.simpleMessage("المرفقات"),
     "back": MessageLookupByLibrary.simpleMessage("رجوع"),
     "basicDataSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -75,6 +83,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "يتم إصدار البطاقة بعد الانضمام لبرنامج تدريب",
     ),
     "city": MessageLookupByLibrary.simpleMessage("المدينة"),
+    "classification": MessageLookupByLibrary.simpleMessage("تصنيفك"),
+    "clickToBrowseOrDrag": MessageLookupByLibrary.simpleMessage(
+      "اضغط للتصفح أو اسحب الملف هنا",
+    ),
     "clickToUploadOrDrag": MessageLookupByLibrary.simpleMessage(
       "اضغط للرفع أو السحب",
     ),
@@ -152,6 +164,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "createAccountLoading": MessageLookupByLibrary.simpleMessage(
       "جاري إنشاء الحساب...",
     ),
+    "createNewTicket": MessageLookupByLibrary.simpleMessage(
+      "انشاء تذكرة جديدة",
+    ),
     "currentMajor": MessageLookupByLibrary.simpleMessage("التخصص الحالي"),
     "currentMajorDesc": MessageLookupByLibrary.simpleMessage(
       "تدريب في مجال تخصصك",
@@ -185,9 +200,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "defaultTaskStep5": MessageLookupByLibrary.simpleMessage(
       "5. تقديم التقرير النهائي أو المخرج المطلوب بصورته النهائية.",
     ),
+    "descriptionHint": MessageLookupByLibrary.simpleMessage("الوصف"),
+    "descriptionLabel": MessageLookupByLibrary.simpleMessage("الوصف"),
     "directSupervisor": MessageLookupByLibrary.simpleMessage("مشرف مباشر"),
     "disabled": MessageLookupByLibrary.simpleMessage("معطّلة"),
     "downloadLabel": MessageLookupByLibrary.simpleMessage("تقرير التوثيق"),
+    "downloading": m1,
     "editProfilePicSoon": MessageLookupByLibrary.simpleMessage(
       "تحديث الصورة الشخصية قريباً في الإصدار القادم...",
     ),
@@ -246,7 +264,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "firstMockMessage": MessageLookupByLibrary.simpleMessage(
       "الرسالة الأولى ،\nمرحبا ,لدي مشكلة في حذف الحساب",
     ),
-    "fullName": MessageLookupByLibrary.simpleMessage("الأسم كامل"),
+    "fullName": MessageLookupByLibrary.simpleMessage("الاسم كامل"),
     "fullNameHint": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "fullNameLabel": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "genericError": MessageLookupByLibrary.simpleMessage(
@@ -309,7 +327,19 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "mobileNumberRequired": MessageLookupByLibrary.simpleMessage("مطلوب"),
     "mockDate": MessageLookupByLibrary.simpleMessage("20 مارس"),
+    "mockEditDataDesc": MessageLookupByLibrary.simpleMessage(
+      "يرجى تعديل الاسم بالكامل في الحساب الشخصي ليصبح ماجد بقشان وتعديل رقم الجوال الموثق.",
+    ),
+    "mockEditDataReply": MessageLookupByLibrary.simpleMessage(
+      "تم استلام طلبك ومراجعته من قبل الدعم الفني، وجاري تعديل البيانات المطلوبة في الحساب.",
+    ),
     "mockFullDate": MessageLookupByLibrary.simpleMessage("الأحد، 19 مارس 2026"),
+    "mockNeedHelpDesc": MessageLookupByLibrary.simpleMessage(
+      "أواجه مشكلة في ظهور المهام اليومية في لوحة التحكم الخاصة بي.",
+    ),
+    "mockNeedHelpReply": MessageLookupByLibrary.simpleMessage(
+      "تم حل المشكلة وتحديث حالة الحساب. يرجى تسجيل الخروج وإعادة الدخول للتطبيق.",
+    ),
     "mockSpecialty": MessageLookupByLibrary.simpleMessage(
       "شركة الاتصالات السعودية . هندسة برمجيات",
     ),
@@ -340,6 +370,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "navTasks": MessageLookupByLibrary.simpleMessage("مهامي"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "no": MessageLookupByLibrary.simpleMessage("لا، شكرا"),
+    "noAttachments": MessageLookupByLibrary.simpleMessage("لا يوجد مرفقات"),
     "noCardText": MessageLookupByLibrary.simpleMessage("لا توجد بطاقة حالياً"),
     "notEvaluatedYet": MessageLookupByLibrary.simpleMessage(
       "لم يتم التقييم بعد",
@@ -399,8 +430,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "photosSubtitle": MessageLookupByLibrary.simpleMessage(
       "الوصول لصور الجهاز",
     ),
+    "pleaseEnterDescription": MessageLookupByLibrary.simpleMessage(
+      "يرجى كتابة الوصف",
+    ),
     "pleaseSelectFileFirst": MessageLookupByLibrary.simpleMessage(
       "برجاء اختيار ملف تسليم المهمة أولاً للرفع.",
+    ),
+    "pleaseSelectTicketType": MessageLookupByLibrary.simpleMessage(
+      "يرجى اختيار نوع التذكرة",
     ),
     "policyIdentityDesc": MessageLookupByLibrary.simpleMessage(
       "تلتزم بإدخال بيانات صحيحة ومحدثة، وتتحمل المسؤولية الكاملة عن جميع الأنشطة التي تتم عبر حسابك أو معرفك داخل المنظومة.",
@@ -523,6 +560,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectUniversityMajor": MessageLookupByLibrary.simpleMessage(
       "اختر التخصص الجامعي",
     ),
+    "send": MessageLookupByLibrary.simpleMessage("ارسال"),
     "sendEmail": MessageLookupByLibrary.simpleMessage("إرسال بريد"),
     "service1Description": MessageLookupByLibrary.simpleMessage(
       "تسهيل التحاق المستفيدين بالفرص في التدريب الميداني، بمعايير عالمية كمرجعاً وطنياً موثوقاً للمسارات المهنية والتدريبية.",
@@ -570,7 +608,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
     "sparkoMoments": MessageLookupByLibrary.simpleMessage("لحظات Sparko"),
-    "spkId": MessageLookupByLibrary.simpleMessage("رقم SPK"),
+    "spkId": MessageLookupByLibrary.simpleMessage("ID Sparko"),
     "startNow": MessageLookupByLibrary.simpleMessage("إبدأ الآن"),
     "statsCountriesLabel": MessageLookupByLibrary.simpleMessage("دول"),
     "statsCountriesValue": MessageLookupByLibrary.simpleMessage("8"),
@@ -593,6 +631,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "supportAutoReply": MessageLookupByLibrary.simpleMessage(
       "تم استلام رسالتك بنجاح. سيقوم ممثل الدعم الفني بمتابعة طلبك والرد عليك في أقرب وقت ممكن.",
     ),
+    "supportTicketComingSoon": MessageLookupByLibrary.simpleMessage(
+      "جاري تجهيز إنشاء تذكرة جديدة...",
+    ),
+    "supportTicketEditDataTitle": MessageLookupByLibrary.simpleMessage(
+      "تذكرة تعديل بيانات",
+    ),
+    "supportTicketNeedHelpTitle": MessageLookupByLibrary.simpleMessage(
+      "تذكرة احتاج مساعدة",
+    ),
+    "supportTicketsTab": MessageLookupByLibrary.simpleMessage("تذاكر الدعم"),
     "task1Category": MessageLookupByLibrary.simpleMessage("خفيفة"),
     "task1Time": MessageLookupByLibrary.simpleMessage("10:00 ص"),
     "task1Title": MessageLookupByLibrary.simpleMessage(
@@ -709,6 +757,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرد الاول ،\nأمهلني بضع دقائق لفهم مشكلتك",
     ),
     "thursdayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم الخميس"),
+    "ticketCreatedSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال التذكرة بنجاح",
+    ),
+    "ticketDateLabel": MessageLookupByLibrary.simpleMessage("تاريخ التذكرة"),
+    "ticketDetails": MessageLookupByLibrary.simpleMessage("تفاصيل التذكرة"),
+    "ticketResponse": MessageLookupByLibrary.simpleMessage("الرد على التذكرة"),
+    "ticketStatusActive": MessageLookupByLibrary.simpleMessage("نشط"),
+    "ticketStatusExpired": MessageLookupByLibrary.simpleMessage("منتهي"),
+    "ticketType": MessageLookupByLibrary.simpleMessage("نوع التذكرة"),
+    "ticketTypeHint": MessageLookupByLibrary.simpleMessage("نوع التذكرة"),
     "toExplore": MessageLookupByLibrary.simpleMessage("للإستكشاف"),
     "trainingDetailsAcceptStatus": MessageLookupByLibrary.simpleMessage(
       "مقبول",

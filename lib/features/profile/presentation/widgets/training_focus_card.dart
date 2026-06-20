@@ -22,23 +22,29 @@ class TrainingFocusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isRtl = Directionality.of(context) == TextDirection.rtl;
+
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
         child: Container(
           padding: EdgeInsets.all(12.w),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary.withOpacity(0.08) : AppColors.white,
+            color: isSelected
+                ? AppColors.primary.withValues(alpha: 0.15)
+                : AppColors.white,
             borderRadius: BorderRadius.circular(14.r),
             border: Border.all(
-              color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+              color: isSelected
+                  ? AppColors.primary
+                  : const Color(0xFFE2E8F0),
               width: 1.w,
             ),
           ),
           child: Row(
+            textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Tick Circle Check Status Icon (on far-right under RTL - rendered first)
               SvgIcon(
                 asset: isSelected ? AppAssets.checkSelected : AppAssets.checkEmpty,
                 width: 24.w,
@@ -46,15 +52,14 @@ class TrainingFocusCard extends StatelessWidget {
                 color: isSelected ? AppColors.primary : AppColors.gray4,
               ),
               SizedBox(width: 10.w),
-
-              // 2. Text stacks (Title & Description) (on the left - rendered second)
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: isRtl ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       title,
+                      textAlign: isRtl ? TextAlign.right : TextAlign.left,
                       style: AppTextStyles.semiBold14(context).copyWith(
                         color: isSelected ? AppColors.primary : AppColors.slateBlack,
                         fontWeight: FontWeight.bold,
@@ -64,8 +69,9 @@ class TrainingFocusCard extends StatelessWidget {
                     SizedBox(height: 6.h),
                     Text(
                       description,
+                      textAlign: isRtl ? TextAlign.right : TextAlign.left,
                       style: AppTextStyles.regular12(context).copyWith(
-                        color: AppColors.slateBlack.withOpacity(0.5),
+                        color: AppColors.slateBlack.withValues(alpha: 0.5),
                         fontSize: 11.sp,
                         height: 1.4,
                       ),

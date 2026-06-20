@@ -257,44 +257,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
               SizedBox(height: 20.h),
 
               // 3. Services Section
-              Text(
-                S.of(context).services,
-                style: AppTextStyles.medium14(context).copyWith(
-                  color: AppColors.slateBlack,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 8.h),
-              Column(
-                children: [
-                  // Field training opportunities
-                  ProfileMenuTile(
-                    title: S.of(context).fieldTrainingOpportunities,
-                    subtitle: S.of(context).toExplore,
-                    icon: SvgIcon(
-                      asset: AppAssets.work,
-                      color: AppColors.warning,
-                      width: 24.w,
-                      height: 24.h,
-                    ),
-                  ),
-                  SizedBox(height: 12.h),
+              // Text(
+              //   S.of(context).services,
+              //   style: AppTextStyles.medium14(context).copyWith(
+              //     color: AppColors.slateBlack,
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
+              // SizedBox(height: 8.h),
+              // Column(
+              //   children: [
+              //     // Field training opportunities
+              //     ProfileMenuTile(
+              //       title: S.of(context).fieldTrainingOpportunities,
+              //       subtitle: S.of(context).toExplore,
+              //       icon: SvgIcon(
+              //         asset: AppAssets.work,
+              //         color: AppColors.warning,
+              //         width: 24.w,
+              //         height: 24.h,
+              //       ),
+              //     ),
+              //     SizedBox(height: 12.h),
 
-                  // Sparko moments
-                  ProfileMenuTile(
-                    title: S.of(context).sparkoMoments,
-                    subtitle: S.of(context).communityAndPhotos,
-                    icon: SvgIcon(
-                      asset: AppAssets.global,
-                      color: AppColors.warning,
-                      width: 24.w,
-                      height: 24.h,
-                    ),
-                  ),
-                ],
-              ),
+              //     // Sparko moments
+              //     ProfileMenuTile(
+              //       title: S.of(context).sparkoMoments,
+              //       subtitle: S.of(context).communityAndPhotos,
+              //       icon: SvgIcon(
+              //         asset: AppAssets.global,
+              //         color: AppColors.warning,
+              //         width: 24.w,
+              //         height: 24.h,
+              //       ),
+              //     ),
+              //   ],
+              // ),
 
-              SizedBox(height: 20.h),
+              // SizedBox(height: 20.h),
 
               // 4. About Section ("عن Sparko")
               Text(

@@ -38,6 +38,8 @@ import 'package:sparko/features/profile/presentation/pages/language_selection_sc
 import 'package:sparko/features/profile/presentation/pages/support_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/privacy_and_security_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/support_chat_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/create_ticket_screen.dart';
+import 'package:sparko/features/profile/presentation/pages/ticket_details_screen.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {
@@ -81,6 +83,8 @@ class AppRoutes {
   static const String support = '/support';
   static const String privacyAndSecurity = '/privacy-and-security';
   static const String supportChat = '/support-chat';
+  static const String createTicket = '/create-ticket';
+  static const String supportTicketDetails = '/support-ticket-details';
   static const String waitingForApproveScreen = '/waiting-for-approve';
   static const String rejectedScreen = '/rejected';
 
@@ -212,6 +216,15 @@ class AppRoutes {
       case supportChat:
         return MaterialPageRoute<void>(
           builder: (_) => const SupportChatScreen(),
+        );
+      case createTicket:
+        return MaterialPageRoute<void>(
+          builder: (_) => const CreateTicketScreen(),
+        );
+      case supportTicketDetails:
+        final args = settings.arguments as TicketDetailsArgs;
+        return MaterialPageRoute<void>(
+          builder: (_) => TicketDetailsScreen(args: args),
         );
       case otpresetpassword:
         return MaterialPageRoute<void>(

@@ -554,6 +554,81 @@ class S {
     );
   }
 
+  /// `تذاكر الدعم`
+  String get supportTicketsTab {
+    return Intl.message(
+      'تذاكر الدعم',
+      name: 'supportTicketsTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تذكرة تعديل بيانات`
+  String get supportTicketEditDataTitle {
+    return Intl.message(
+      'تذكرة تعديل بيانات',
+      name: 'supportTicketEditDataTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تذكرة احتاج مساعدة`
+  String get supportTicketNeedHelpTitle {
+    return Intl.message(
+      'تذكرة احتاج مساعدة',
+      name: 'supportTicketNeedHelpTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تاريخ التذكرة`
+  String get ticketDateLabel {
+    return Intl.message(
+      'تاريخ التذكرة',
+      name: 'ticketDateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نشط`
+  String get ticketStatusActive {
+    return Intl.message('نشط', name: 'ticketStatusActive', desc: '', args: []);
+  }
+
+  /// `منتهي`
+  String get ticketStatusExpired {
+    return Intl.message(
+      'منتهي',
+      name: 'ticketStatusExpired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انشاء تذكرة جديدة`
+  String get createNewTicket {
+    return Intl.message(
+      'انشاء تذكرة جديدة',
+      name: 'createNewTicket',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري تجهيز إنشاء تذكرة جديدة...`
+  String get supportTicketComingSoon {
+    return Intl.message(
+      'جاري تجهيز إنشاء تذكرة جديدة...',
+      name: 'supportTicketComingSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `تحديث الصورة الشخصية قريباً في الإصدار القادم...`
   String get editProfilePicSoon {
     return Intl.message(
@@ -564,9 +639,9 @@ class S {
     );
   }
 
-  /// `الأسم كامل`
+  /// `الاسم كامل`
   String get fullName {
-    return Intl.message('الأسم كامل', name: 'fullName', desc: '', args: []);
+    return Intl.message('الاسم كامل', name: 'fullName', desc: '', args: []);
   }
 
   /// `رقم الهوية الوطنية`
@@ -579,9 +654,9 @@ class S {
     );
   }
 
-  /// `رقم SPK`
+  /// `ID Sparko`
   String get spkId {
-    return Intl.message('رقم SPK', name: 'spkId', desc: '', args: []);
+    return Intl.message('ID Sparko', name: 'spkId', desc: '', args: []);
   }
 
   /// `رقم الجوال`
@@ -649,6 +724,21 @@ class S {
     return Intl.message(
       'يُركّز التدريب على',
       name: 'trainingFocus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تصنيفك`
+  String get classification {
+    return Intl.message('تصنيفك', name: 'classification', desc: '', args: []);
+  }
+
+  /// `الجهة التي تنتسب اليها`
+  String get affiliation {
+    return Intl.message(
+      'الجهة التي تنتسب اليها',
+      name: 'affiliation',
       desc: '',
       args: [],
     );
@@ -2602,7 +2692,7 @@ class S {
   /// `الموعد النهائي`
   String get taskDeadline {
     return Intl.message(
-      'لموعد التسليم',
+      'الموعد النهائي',
       name: 'taskDeadline',
       desc: '',
       args: [],
@@ -3672,7 +3762,7 @@ class S {
   /// `قائمة مهام اليوم، {programName}`
   String dailyTasksListHeader(Object programName) {
     return Intl.message(
-      'قائمة مهام $programName',
+      'قائمة مهام اليوم، $programName',
       name: 'dailyTasksListHeader',
       desc: '',
       args: [programName],
@@ -3759,6 +3849,166 @@ class S {
     return Intl.message(
       'سلمت جزء من المستندات يدوي و الجزء الآخر مرفق',
       name: 'manualSubmissionNotes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع التذكرة`
+  String get ticketType {
+    return Intl.message('نوع التذكرة', name: 'ticketType', desc: '', args: []);
+  }
+
+  /// `نوع التذكرة`
+  String get ticketTypeHint {
+    return Intl.message(
+      'نوع التذكرة',
+      name: 'ticketTypeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الوصف`
+  String get descriptionLabel {
+    return Intl.message('الوصف', name: 'descriptionLabel', desc: '', args: []);
+  }
+
+  /// `الوصف`
+  String get descriptionHint {
+    return Intl.message('الوصف', name: 'descriptionHint', desc: '', args: []);
+  }
+
+  /// `ارفاق مستند / صورة`
+  String get attachDocumentOrImage {
+    return Intl.message(
+      'ارفاق مستند / صورة',
+      name: 'attachDocumentOrImage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اضغط للتصفح أو اسحب الملف هنا`
+  String get clickToBrowseOrDrag {
+    return Intl.message(
+      'اضغط للتصفح أو اسحب الملف هنا',
+      name: 'clickToBrowseOrDrag',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لا يوجد مرفقات`
+  String get noAttachments {
+    return Intl.message(
+      'لا يوجد مرفقات',
+      name: 'noAttachments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ارسال`
+  String get send {
+    return Intl.message('ارسال', name: 'send', desc: '', args: []);
+  }
+
+  /// `يرجى اختيار نوع التذكرة`
+  String get pleaseSelectTicketType {
+    return Intl.message(
+      'يرجى اختيار نوع التذكرة',
+      name: 'pleaseSelectTicketType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `يرجى كتابة الوصف`
+  String get pleaseEnterDescription {
+    return Intl.message(
+      'يرجى كتابة الوصف',
+      name: 'pleaseEnterDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم إرسال التذكرة بنجاح`
+  String get ticketCreatedSuccess {
+    return Intl.message(
+      'تم إرسال التذكرة بنجاح',
+      name: 'ticketCreatedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تفاصيل التذكرة`
+  String get ticketDetails {
+    return Intl.message(
+      'تفاصيل التذكرة',
+      name: 'ticketDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الرد على التذكرة`
+  String get ticketResponse {
+    return Intl.message(
+      'الرد على التذكرة',
+      name: 'ticketResponse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جاري تحميل {fileName}...`
+  String downloading(Object fileName) {
+    return Intl.message(
+      'جاري تحميل $fileName...',
+      name: 'downloading',
+      desc: '',
+      args: [fileName],
+    );
+  }
+
+  /// `يرجى تعديل الاسم بالكامل في الحساب الشخصي ليصبح ماجد بقشان وتعديل رقم الجوال الموثق.`
+  String get mockEditDataDesc {
+    return Intl.message(
+      'يرجى تعديل الاسم بالكامل في الحساب الشخصي ليصبح ماجد بقشان وتعديل رقم الجوال الموثق.',
+      name: 'mockEditDataDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم استلام طلبك ومراجعته من قبل الدعم الفني، وجاري تعديل البيانات المطلوبة في الحساب.`
+  String get mockEditDataReply {
+    return Intl.message(
+      'تم استلام طلبك ومراجعته من قبل الدعم الفني، وجاري تعديل البيانات المطلوبة في الحساب.',
+      name: 'mockEditDataReply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أواجه مشكلة في ظهور المهام اليومية في لوحة التحكم الخاصة بي.`
+  String get mockNeedHelpDesc {
+    return Intl.message(
+      'أواجه مشكلة في ظهور المهام اليومية في لوحة التحكم الخاصة بي.',
+      name: 'mockNeedHelpDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم حل المشكلة وتحديث حالة الحساب. يرجى تسجيل الخروج وإعادة الدخول للتطبيق.`
+  String get mockNeedHelpReply {
+    return Intl.message(
+      'تم حل المشكلة وتحديث حالة الحساب. يرجى تسجيل الخروج وإعادة الدخول للتطبيق.',
+      name: 'mockNeedHelpReply',
       desc: '',
       args: [],
     );

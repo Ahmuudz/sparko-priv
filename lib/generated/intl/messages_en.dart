@@ -22,12 +22,15 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(programName) => "Today\'s Tasks List, ${programName}";
 
+  static String m1(fileName) => "Downloading ${fileName}...";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutSparko": MessageLookupByLibrary.simpleMessage("About Sparko"),
     "accountDetails": MessageLookupByLibrary.simpleMessage("Account Details"),
     "active": MessageLookupByLibrary.simpleMessage("Active"),
     "activeStatusText": MessageLookupByLibrary.simpleMessage("Active"),
+    "affiliation": MessageLookupByLibrary.simpleMessage("Affiliation"),
     "agreementPrefix": MessageLookupByLibrary.simpleMessage(
       "By registering, you agree to the ",
     ),
@@ -47,6 +50,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "andWord": MessageLookupByLibrary.simpleMessage(" and "),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "arabicDefault": MessageLookupByLibrary.simpleMessage("Arabic • Default"),
+    "attachDocumentOrImage": MessageLookupByLibrary.simpleMessage(
+      "Attach Document / Image",
+    ),
     "attachmentsTitle": MessageLookupByLibrary.simpleMessage("Attachments"),
     "back": MessageLookupByLibrary.simpleMessage("Back"),
     "basicDataSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -75,6 +81,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "The card will be issued after joining a training program",
     ),
     "city": MessageLookupByLibrary.simpleMessage("City"),
+    "classification": MessageLookupByLibrary.simpleMessage("Classification"),
+    "clickToBrowseOrDrag": MessageLookupByLibrary.simpleMessage(
+      "Click to browse or drag file here",
+    ),
     "clickToUploadOrDrag": MessageLookupByLibrary.simpleMessage(
       "Click to upload or drag",
     ),
@@ -150,6 +160,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "createAccountLoading": MessageLookupByLibrary.simpleMessage(
       "Creating account...",
     ),
+    "createNewTicket": MessageLookupByLibrary.simpleMessage(
+      "Create New Ticket",
+    ),
     "currentMajor": MessageLookupByLibrary.simpleMessage("Current Major"),
     "currentMajorDesc": MessageLookupByLibrary.simpleMessage(
       "Training in your field of study",
@@ -183,6 +196,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "defaultTaskStep5": MessageLookupByLibrary.simpleMessage(
       "5. Submit final report or expected deliverable in its final form.",
     ),
+    "descriptionHint": MessageLookupByLibrary.simpleMessage("Description"),
+    "descriptionLabel": MessageLookupByLibrary.simpleMessage("Description"),
     "directSupervisor": MessageLookupByLibrary.simpleMessage(
       "Direct Supervisor",
     ),
@@ -190,6 +205,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "downloadLabel": MessageLookupByLibrary.simpleMessage(
       "Documentation Report",
     ),
+    "downloading": m1,
     "editProfilePicSoon": MessageLookupByLibrary.simpleMessage(
       "Updating profile picture soon in the next version...",
     ),
@@ -313,8 +329,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "mobileNumberRequired": MessageLookupByLibrary.simpleMessage("Required"),
     "mockDate": MessageLookupByLibrary.simpleMessage("March 20"),
+    "mockEditDataDesc": MessageLookupByLibrary.simpleMessage(
+      "Please modify the full name in the personal account to \'Majed Baqshan\' and update the verified mobile number.",
+    ),
+    "mockEditDataReply": MessageLookupByLibrary.simpleMessage(
+      "Your request has been received and reviewed by technical support, and the required account details are being updated.",
+    ),
     "mockFullDate": MessageLookupByLibrary.simpleMessage(
       "Sunday, March 19, 2026",
+    ),
+    "mockNeedHelpDesc": MessageLookupByLibrary.simpleMessage(
+      "I am facing an issue with daily tasks not showing up on my dashboard.",
+    ),
+    "mockNeedHelpReply": MessageLookupByLibrary.simpleMessage(
+      "The issue has been resolved and the account status updated. Please log out and log back in to the app.",
     ),
     "mockSpecialty": MessageLookupByLibrary.simpleMessage(
       "STC . Software Engineering",
@@ -350,6 +378,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "navTasks": MessageLookupByLibrary.simpleMessage("My Tasks"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "no": MessageLookupByLibrary.simpleMessage("No, thanks"),
+    "noAttachments": MessageLookupByLibrary.simpleMessage("No Attachments"),
     "noCardText": MessageLookupByLibrary.simpleMessage("No card available"),
     "notEvaluatedYet": MessageLookupByLibrary.simpleMessage(
       "Not evaluated yet",
@@ -409,8 +438,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "photosSubtitle": MessageLookupByLibrary.simpleMessage(
       "Access device photos",
     ),
+    "pleaseEnterDescription": MessageLookupByLibrary.simpleMessage(
+      "Please enter description",
+    ),
     "pleaseSelectFileFirst": MessageLookupByLibrary.simpleMessage(
       "Please select a task file first to upload.",
+    ),
+    "pleaseSelectTicketType": MessageLookupByLibrary.simpleMessage(
+      "Please select ticket type",
     ),
     "policyIdentityDesc": MessageLookupByLibrary.simpleMessage(
       "You commit to entering correct and updated data, and you bear full responsibility for all activities that occur through your account or identifier within the system.",
@@ -535,6 +570,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectUniversityMajor": MessageLookupByLibrary.simpleMessage(
       "Select University Major",
     ),
+    "send": MessageLookupByLibrary.simpleMessage("Send"),
     "sendEmail": MessageLookupByLibrary.simpleMessage("Send Email"),
     "service1Description": MessageLookupByLibrary.simpleMessage(
       "Facilitating user admission to field training opportunities with global standards as a trusted national reference for career and training paths.",
@@ -608,6 +644,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "support": MessageLookupByLibrary.simpleMessage("Support"),
     "supportAutoReply": MessageLookupByLibrary.simpleMessage(
       "Your message was received successfully. A technical support representative will follow up on your request and reply to you as soon as possible.",
+    ),
+    "supportTicketComingSoon": MessageLookupByLibrary.simpleMessage(
+      "Creating a new ticket is coming soon...",
+    ),
+    "supportTicketEditDataTitle": MessageLookupByLibrary.simpleMessage(
+      "Edit Data Ticket",
+    ),
+    "supportTicketNeedHelpTitle": MessageLookupByLibrary.simpleMessage(
+      "Need Help Ticket",
+    ),
+    "supportTicketsTab": MessageLookupByLibrary.simpleMessage(
+      "Support Tickets",
     ),
     "task1Category": MessageLookupByLibrary.simpleMessage("Light"),
     "task1Time": MessageLookupByLibrary.simpleMessage("10:00 AM"),
@@ -727,6 +775,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "First reply,\nGive me a few minutes to understand your issue",
     ),
     "thursdayTasks": MessageLookupByLibrary.simpleMessage("Thursday Tasks"),
+    "ticketCreatedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Ticket submitted successfully",
+    ),
+    "ticketDateLabel": MessageLookupByLibrary.simpleMessage("Ticket Date"),
+    "ticketDetails": MessageLookupByLibrary.simpleMessage("Ticket Details"),
+    "ticketResponse": MessageLookupByLibrary.simpleMessage("Ticket Response"),
+    "ticketStatusActive": MessageLookupByLibrary.simpleMessage("Active"),
+    "ticketStatusExpired": MessageLookupByLibrary.simpleMessage("Expired"),
+    "ticketType": MessageLookupByLibrary.simpleMessage("Ticket Type"),
+    "ticketTypeHint": MessageLookupByLibrary.simpleMessage("Ticket Type"),
     "toExplore": MessageLookupByLibrary.simpleMessage("To Explore"),
     "trainingDetailsAcceptStatus": MessageLookupByLibrary.simpleMessage(
       "Accepted",

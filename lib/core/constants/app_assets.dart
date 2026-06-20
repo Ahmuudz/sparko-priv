@@ -56,4 +56,6 @@ class AppAssets {
   static const String english = 'assets/icons/🇬🇧.svg';
   static const String saudiArabia = 'assets/icons/🇸🇦.svg';
   static const String paper = 'assets/icons/paper.svg';
+  static const String file = 'assets/icons/file.svg';
+  static const String downloadIcon = 'assets/icons/download_icon.svg';
 }
