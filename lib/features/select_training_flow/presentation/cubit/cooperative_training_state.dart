@@ -1,54 +1,90 @@
 import 'package:equatable/equatable.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
+
+enum CooperativeTrainingStatus {
+  initial,
+  uploadingDocument,
+  validatingDuration,
+  loadingPrograms,
+  readyForPrograms,
+  error,
+}
 
 class CooperativeTrainingState extends Equatable {
   const CooperativeTrainingState({
+    this.status = CooperativeTrainingStatus.initial,
     this.selectedSpecialization,
     this.selectedScope,
-    this.selectedDurationIndex = 2,
+    this.selectedDuration = ProgramDuration.sixMonths,
     this.selectedStartDate,
-    this.documentOneName,
-    this.documentTwoName,
-    this.documentThreeName,
+    this.documents = const <TrainingDocumentType, UploadedTrainingDocument>{},
+    this.availablePrograms = const <AvailableTrainingProgram>[],
+    this.durationAlternative,
+    this.message,
   });
 
+  final CooperativeTrainingStatus status;
   final String? selectedSpecialization;
   final String? selectedScope;
-  final int selectedDurationIndex;
+  final ProgramDuration selectedDuration;
   final DateTime? selectedStartDate;
-  final String? documentOneName;
-  final String? documentTwoName;
-  final String? documentThreeName;
+  final Map<TrainingDocumentType, UploadedTrainingDocument> documents;
+  final List<AvailableTrainingProgram> availablePrograms;
+  final DurationValidationResult? durationAlternative;
+  final String? message;
+
+  bool get hasRequiredDocuments {
+    return TrainingDocumentType.values.every(documents.containsKey);
+  }
+
+  int get selectedDurationIndex {
+    return ProgramDuration.values.indexOf(selectedDuration);
+  }
+
+  String? documentName(TrainingDocumentType documentType) {
+    return documents[documentType]?.fileName;
+  }
 
   CooperativeTrainingState copyWith({
+    CooperativeTrainingStatus? status,
     String? selectedSpecialization,
     String? selectedScope,
-    int? selectedDurationIndex,
+    ProgramDuration? selectedDuration,
     DateTime? selectedStartDate,
-    String? documentOneName,
-    String? documentTwoName,
-    String? documentThreeName,
+    Map<TrainingDocumentType, UploadedTrainingDocument>? documents,
+    List<AvailableTrainingProgram>? availablePrograms,
+    DurationValidationResult? durationAlternative,
+    String? message,
+    bool clearDurationAlternative = false,
+    bool clearMessage = false,
   }) {
     return CooperativeTrainingState(
+      status: status ?? this.status,
       selectedSpecialization:
           selectedSpecialization ?? this.selectedSpecialization,
       selectedScope: selectedScope ?? this.selectedScope,
-      selectedDurationIndex:
-          selectedDurationIndex ?? this.selectedDurationIndex,
+      selectedDuration: selectedDuration ?? this.selectedDuration,
       selectedStartDate: selectedStartDate ?? this.selectedStartDate,
-      documentOneName: documentOneName ?? this.documentOneName,
-      documentTwoName: documentTwoName ?? this.documentTwoName,
-      documentThreeName: documentThreeName ?? this.documentThreeName,
+      documents: documents ?? this.documents,
+      availablePrograms: availablePrograms ?? this.availablePrograms,
+      durationAlternative: clearDurationAlternative
+          ? null
+          : durationAlternative ?? this.durationAlternative,
+      message: clearMessage ? null : message ?? this.message,
     );
   }
 
   @override
   List<Object?> get props => <Object?>[
+    status,
     selectedSpecialization,
     selectedScope,
-    selectedDurationIndex,
+    selectedDuration,
     selectedStartDate,
-    documentOneName,
-    documentTwoName,
-    documentThreeName,
+    documents,
+    availablePrograms,
+    durationAlternative,
+    message,
   ];
 }

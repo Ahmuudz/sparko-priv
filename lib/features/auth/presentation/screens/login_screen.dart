@@ -7,7 +7,6 @@ import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
-import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/core/widgets/custom_section_header.dart';
@@ -70,23 +69,18 @@ class _LoginScreenState extends State<LoginScreen> {
         listener: (context, state) {
           if (state.status == AuthStatus.error) {
             setState(() {
-              _loginError =
-                  'تعذر التحقق من بيانات الدخول، يرجى مراجعتها والمحاولة مرة أخرى.';
+              _loginError = state.message?.isNotEmpty == true
+                  ? state.message
+                  : 'تعذر التحقق من بيانات الدخول، يرجى مراجعتها والمحاولة مرة أخرى.';
             });
           }
           if (state.status == AuthStatus.success) {
-            AppSnackBar.show(
+            final targetRoute = state.isFirstTimeLogin == true
+                ? AppRoutes.intro
+                : AppRoutes.dashboard;
+            Navigator.of(
               context,
-              AppStrings.loginSuccessMessage,
-              type: AppSnackBarType.success,
-              duration: const Duration(seconds: 2),
-            );
-            Future<void>.delayed(const Duration(milliseconds: 520), () {
-              if (!context.mounted) return;
-              Navigator.of(
-                context,
-              ).pushReplacementNamed(AppRoutes.loginSuccess);
-            });
+            ).pushNamedAndRemoveUntil(targetRoute, (route) => false);
           }
         },
         builder: (context, state) {
@@ -172,8 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         CustomButton(
                           onPressed:
-                              _isFormValid &&
-                                  state.status != AuthStatus.loading
+                              _isFormValid && state.status != AuthStatus.loading
                               ? () {
                                   _authCubit.login(
                                     nationalId: _identifierController.text

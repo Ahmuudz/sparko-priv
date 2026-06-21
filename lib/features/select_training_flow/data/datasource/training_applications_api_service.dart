@@ -1,0 +1,41 @@
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+
+part 'training_applications_api_service.g.dart';
+
+@RestApi()
+abstract class TrainingApplicationsApiService {
+  factory TrainingApplicationsApiService(Dio dio, {String? baseUrl}) =
+      _TrainingApplicationsApiService;
+
+  @POST('/api/training-applications/upload-document')
+  @MultiPart()
+  Future<HttpResponse<dynamic>> uploadDocument({
+    @Part(name: 'File') required MultipartFile file,
+    @Part(name: 'DocumentType') required String documentType,
+  });
+
+  @POST('/api/training-applications/validate-duration')
+  Future<HttpResponse<dynamic>> validateDuration(
+    @Body() Map<String, dynamic> body,
+  );
+
+  @GET('/api/training-applications/available-programs')
+  Future<HttpResponse<dynamic>> getAvailablePrograms({
+    @Query('ProgramType') required String programType,
+    @Query('Specialization') required String specialization,
+    @Query('Duration') required String duration,
+    @Query('Search') String? search,
+    @Query('Page') int? page,
+    @Query('PageSize') int? pageSize,
+  });
+
+  @POST('/api/training-applications/submit')
+  Future<HttpResponse<dynamic>> submit(
+    @Body() SubmitTrainingApplicationRequest body,
+  );
+
+  @GET('/api/training-applications/dashboard')
+  Future<HttpResponse<dynamic>> getDashboard();
+}

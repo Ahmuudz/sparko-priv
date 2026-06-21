@@ -24,6 +24,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<bool> getIsFirstTimeLogin({required String accessToken}) {
+    return _remoteDataSource.getIsFirstTimeLogin(accessToken: accessToken);
+  }
+
+  @override
   Future<User> register(TraineeRegistrationParams params) async {
     final model = await _remoteDataSource.register(params);
     return model;

@@ -9,6 +9,8 @@ abstract class AuthRepository {
     required bool acceptTermsAndConditions,
   });
 
+  Future<bool> getIsFirstTimeLogin({required String accessToken});
+
   Future<User> register(TraineeRegistrationParams params);
 
   Future<void> sendOtp({required String nationalId});

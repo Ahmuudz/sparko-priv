@@ -1,0 +1,157 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:retrofit/dio.dart';
+import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
+import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
+
+void main() {
+  group('TrainingApplicationsRemoteDataSource', () {
+    test('maps available programs response', () async {
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(
+        _TrainingApplicationsApiServiceFake(),
+      );
+
+      final page = await dataSource.getAvailablePrograms(
+        programType: TrainingProgramType.cooperative,
+        specialization: 'CS',
+        duration: ProgramDuration.oneMonth,
+      );
+
+      expect(page.items.single.id, 'program-1');
+      expect(page.items.single.duration, ProgramDuration.oneMonth);
+      expect(page.totalCount, 1);
+    });
+
+    test('maps dashboard response', () async {
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(
+        _TrainingApplicationsApiServiceFake(),
+      );
+
+      final dashboard = await dataSource.getDashboard();
+
+      expect(dashboard.applicationId, 'application-1');
+      expect(dashboard.preferences.single.status, PreferenceStatus.pending);
+    });
+
+    test('maps upload document string response to storage url', () async {
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(
+        _TrainingApplicationsApiServiceFake(),
+      );
+
+      final document = await dataSource.uploadDocument(
+        documentType: TrainingDocumentType.recommendationLetter,
+        file: PlatformFile(
+          name: 'letter.pdf',
+          size: 128,
+          bytes: Uint8List.fromList(<int>[1, 2, 3]),
+        ),
+      );
+
+      expect(document.storageUrl, '/recommendationletters/file.pdf');
+      expect(document.fileName, 'letter.pdf');
+      expect(document.documentType, TrainingDocumentType.recommendationLetter);
+    });
+  });
+}
+
+class _TrainingApplicationsApiServiceFake
+    implements TrainingApplicationsApiService {
+  @override
+  Future<HttpResponse<dynamic>> getAvailablePrograms({
+    required String programType,
+    required String specialization,
+    required String duration,
+    String? search,
+    int? page,
+    int? pageSize,
+  }) async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': <String, dynamic>{
+        'items': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'id': 'program-1',
+            'name': 'Software Engineering',
+            'description': 'desc',
+            'accessType': 'Public',
+            'targetAudience': 'All',
+            'durationText': 'OneMonth',
+            'seatsCount': 5,
+            'enrolledCount': 1,
+            'branchName': 'Sparko',
+            'status': 'Active',
+          },
+        ],
+        'totalCount': 1,
+        'page': 1,
+        'pageSize': 20,
+        'totalPages': 1,
+      },
+      'errors': null,
+      'statusCode': 200,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> getDashboard() async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': <String, dynamic>{
+        'applicationId': 'application-1',
+        'preferences': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'programId': 'program-1',
+            'programName': 'Software Engineering',
+            'organizationName': 'Sparko',
+            'status': 'Pending',
+            'recommendationNotes': '',
+            'rejectionReason': '',
+          },
+        ],
+      },
+      'errors': null,
+      'statusCode': 200,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> submit(SubmitTrainingApplicationRequest body) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> uploadDocument({
+    required MultipartFile file,
+    required String documentType,
+  }) async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'تم رفع المستند بنجاح.',
+      'data': '/recommendationletters/file.pdf',
+      'errors': null,
+      'statusCode': 200,
+      'errorCode': null,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> validateDuration(Map<String, dynamic> body) {
+    throw UnimplementedError();
+  }
+
+  HttpResponse<dynamic> _response(Map<String, dynamic> body) {
+    final response = Response<dynamic>(
+      data: body,
+      requestOptions: RequestOptions(path: '/api/training-applications'),
+      statusCode: 200,
+    );
+    return HttpResponse<dynamic>(body, response);
+  }
+}

@@ -1,0 +1,184 @@
+import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:retrofit/dio.dart';
+import 'package:sparko/core/error/exceptions.dart';
+import 'package:sparko/features/auth/data/models/api_response_model.dart';
+import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
+
+abstract class TrainingApplicationsRemoteDataSource {
+  Future<UploadedTrainingDocument> uploadDocument({
+    required TrainingDocumentType documentType,
+    required PlatformFile file,
+  });
+
+  Future<DurationValidationResult> validateDuration({
+    required TrainingProgramType programType,
+    required String specialization,
+    required ProgramDuration requestedDuration,
+  });
+
+  Future<AvailableProgramsPage> getAvailablePrograms({
+    required TrainingProgramType programType,
+    required String specialization,
+    required ProgramDuration duration,
+    String? search,
+    int page = 1,
+    int pageSize = 20,
+  });
+
+  Future<void> submit(SubmitTrainingApplicationRequest request);
+
+  Future<TrainingDashboard> getDashboard();
+}
+
+class TrainingApplicationsRemoteDataSourceImpl
+    implements TrainingApplicationsRemoteDataSource {
+  const TrainingApplicationsRemoteDataSourceImpl(this._apiService);
+
+  final TrainingApplicationsApiService _apiService;
+
+  @override
+  Future<UploadedTrainingDocument> uploadDocument({
+    required TrainingDocumentType documentType,
+    required PlatformFile file,
+  }) async {
+    final multipartFile = await _multipartFile(file);
+    final response = await _requestString(
+      () => _apiService.uploadDocument(
+        file: multipartFile,
+        documentType: documentType.value,
+      ),
+    );
+    final storageUrl = response.data;
+    if (storageUrl == null || storageUrl.isEmpty) {
+      throw const ServerException('Missing uploaded document url');
+    }
+    return UploadedTrainingDocument.fromFile(
+      documentType: documentType,
+      file: file,
+      storageUrl: storageUrl,
+    );
+  }
+
+  @override
+  Future<DurationValidationResult> validateDuration({
+    required TrainingProgramType programType,
+    required String specialization,
+    required ProgramDuration requestedDuration,
+  }) async {
+    final response = await _request(
+      () => _apiService.validateDuration(<String, dynamic>{
+        'programType': programType.value,
+        'specialization': specialization,
+        'requestedDuration': requestedDuration.value,
+      }),
+    );
+    return DurationValidationResult.fromJson(
+      _requireData(response, 'Empty duration validation payload'),
+    );
+  }
+
+  @override
+  Future<AvailableProgramsPage> getAvailablePrograms({
+    required TrainingProgramType programType,
+    required String specialization,
+    required ProgramDuration duration,
+    String? search,
+    int page = 1,
+    int pageSize = 20,
+  }) async {
+    final response = await _request(
+      () => _apiService.getAvailablePrograms(
+        programType: programType.value,
+        specialization: specialization,
+        duration: duration.value,
+        search: search?.trim().isEmpty == true ? null : search,
+        page: page,
+        pageSize: pageSize,
+      ),
+    );
+    return AvailableProgramsPage.fromJson(
+      _requireData(response, 'Empty available programs payload'),
+    );
+  }
+
+  @override
+  Future<void> submit(SubmitTrainingApplicationRequest request) async {
+    await _request(() => _apiService.submit(request));
+  }
+
+  @override
+  Future<TrainingDashboard> getDashboard() async {
+    final response = await _request(_apiService.getDashboard);
+    return TrainingDashboard.fromJson(
+      _requireData(response, 'Empty dashboard payload'),
+    );
+  }
+
+  Future<ApiResponseModel<Map<String, dynamic>>> _request(
+    Future<HttpResponse<dynamic>> Function() call,
+  ) async {
+    try {
+      final response = await call();
+      final envelope = ApiResponseModel.fromJsonMap(
+        response.data,
+        httpStatus: response.response.statusCode ?? 0,
+      );
+      envelope.ensureSuccess();
+      return envelope;
+    } on DioException catch (error) {
+      final mappedError = error.error;
+      if (mappedError is AppException) {
+        throw mappedError;
+      }
+      rethrow;
+    }
+  }
+
+  Future<ApiResponseModel<String>> _requestString(
+    Future<HttpResponse<dynamic>> Function() call,
+  ) async {
+    try {
+      final response = await call();
+      final envelope = ApiResponseModel.fromJsonString(
+        response.data,
+        httpStatus: response.response.statusCode ?? 0,
+      );
+      envelope.ensureSuccess();
+      return envelope;
+    } on DioException catch (error) {
+      final mappedError = error.error;
+      if (mappedError is AppException) {
+        throw mappedError;
+      }
+      rethrow;
+    }
+  }
+
+  Map<String, dynamic> _requireData(
+    ApiResponseModel<Map<String, dynamic>> response,
+    String message,
+  ) {
+    final data = response.data;
+    if (data == null) {
+      throw ServerException(message);
+    }
+    return data;
+  }
+
+  Future<MultipartFile> _multipartFile(PlatformFile file) {
+    final path = file.path;
+    if (path != null && path.isNotEmpty) {
+      return MultipartFile.fromFile(path, filename: file.name);
+    }
+    final bytes = file.bytes;
+    if (bytes != null) {
+      return Future<MultipartFile>.value(
+        MultipartFile.fromBytes(bytes, filename: file.name),
+      );
+    }
+    throw const ServerException('Unable to read selected file');
+  }
+}

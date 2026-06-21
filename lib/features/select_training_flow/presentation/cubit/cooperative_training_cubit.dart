@@ -1,22 +1,39 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sparko/core/error/exceptions.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
+import 'package:sparko/features/select_training_flow/domain/usecases/training_application_usecases.dart';
 
 import 'cooperative_training_state.dart';
 
 class CooperativeTrainingCubit extends Cubit<CooperativeTrainingState> {
-  CooperativeTrainingCubit() : super(const CooperativeTrainingState());
+  CooperativeTrainingCubit({
+    required UploadTrainingDocumentUseCase uploadDocumentUseCase,
+    required ValidateTrainingDurationUseCase validateDurationUseCase,
+    required GetAvailableProgramsUseCase getAvailableProgramsUseCase,
+  }) : _uploadDocumentUseCase = uploadDocumentUseCase,
+       _validateDurationUseCase = validateDurationUseCase,
+       _getAvailableProgramsUseCase = getAvailableProgramsUseCase,
+       super(const CooperativeTrainingState());
+
+  final UploadTrainingDocumentUseCase _uploadDocumentUseCase;
+  final ValidateTrainingDurationUseCase _validateDurationUseCase;
+  final GetAvailableProgramsUseCase _getAvailableProgramsUseCase;
 
   static const List<String> specializationOptions = <String>[
     'إدارة الأعمال',
     'تقنية المعلومات',
     'العلوم الصحية',
     'الهندسة',
+    'علوم الحاسب',
+    
+    
   ];
 
   static const List<String> scopeOptions = <String>[
     'في جميع مدن الدولة',
     'في مدينة محددة',
-    'عن بُعد',
   ];
 
   static const List<String> allowedUploadExtensions = <String>[
@@ -37,72 +54,214 @@ class CooperativeTrainingCubit extends Cubit<CooperativeTrainingState> {
   }
 
   void selectDuration(int index) {
-    emit(state.copyWith(selectedDurationIndex: index));
+    final duration = ProgramDuration.values[index];
+    emit(state.copyWith(selectedDuration: duration));
   }
 
   void selectStartDate(DateTime date) {
     emit(state.copyWith(selectedStartDate: date));
   }
 
-  Future<void> pickDocument({required int index}) async {
-    final FilePickerResult? result = await FilePicker.pickFiles(
+  Future<void> pickDocument({
+    required TrainingDocumentType documentType,
+  }) async {
+    final result = await FilePicker.pickFiles(
       allowMultiple: false,
       type: FileType.custom,
       allowedExtensions: allowedUploadExtensions,
+      withData: true,
     );
-
-    final String? fileName = _extractAllowedFileName(result);
-
-    if (fileName == null || fileName.isEmpty) {
+    final file = _extractAllowedFile(result);
+    if (file == null) {
       return;
     }
 
-    selectDocumentName(index, fileName);
+    emit(
+      state.copyWith(
+        status: CooperativeTrainingStatus.uploadingDocument,
+        clearMessage: true,
+      ),
+    );
+    try {
+      final document = await _uploadDocumentUseCase(
+        documentType: documentType,
+        file: file,
+      );
+      final documents = Map<TrainingDocumentType, UploadedTrainingDocument>.of(
+        state.documents,
+      );
+      documents[documentType] = document;
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.initial,
+          documents: documents,
+        ),
+      );
+    } on AppException catch (error) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: error.message,
+        ),
+      );
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: 'تعذر رفع الملف، يرجى المحاولة مرة أخرى.',
+        ),
+      );
+    }
   }
 
-  String? _extractAllowedFileName(FilePickerResult? result) {
-    return _extractNameFromResult(result, allowedUploadExtensions);
+  Future<DurationValidationResult?> validateDuration({
+    required TrainingProgramType programType,
+  }) async {
+    final specialization = state.selectedSpecialization;
+    if (specialization == null || state.selectedScope == null) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: 'يرجى إكمال بيانات التدريب أولاً.',
+        ),
+      );
+      return null;
+    }
+    if (!state.hasRequiredDocuments) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: 'يرجى رفع جميع المستندات المطلوبة.',
+        ),
+      );
+      return null;
+    }
+
+    emit(
+      state.copyWith(
+        status: CooperativeTrainingStatus.validatingDuration,
+        clearDurationAlternative: true,
+        clearMessage: true,
+      ),
+    );
+    try {
+      final result = await _validateDurationUseCase(
+        programType: programType,
+        specialization: specialization,
+        requestedDuration: state.selectedDuration,
+      );
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.initial,
+          durationAlternative: result.requiresAlternative ? result : null,
+        ),
+      );
+      return result;
+    } on AppException catch (error) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: error.message,
+        ),
+      );
+      return null;
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: 'تعذر التحقق من مدة التدريب.',
+        ),
+      );
+      return null;
+    }
   }
 
-  String? _extractNameFromResult(
-    FilePickerResult? result,
-    List<String> allowedExtensions,
-  ) {
+  Future<TrainingOpportunitiesArgs?> loadPrograms({
+    required TrainingProgramType programType,
+    ProgramDuration? durationOverride,
+  }) async {
+    final specialization = state.selectedSpecialization;
+    final selectedScope = state.selectedScope;
+    if (specialization == null || selectedScope == null) {
+      return null;
+    }
+    final duration = durationOverride ?? state.selectedDuration;
+    emit(
+      state.copyWith(
+        status: CooperativeTrainingStatus.loadingPrograms,
+        selectedDuration: duration,
+        clearDurationAlternative: true,
+        clearMessage: true,
+      ),
+    );
+    try {
+      final page = await _getAvailableProgramsUseCase(
+        programType: programType,
+        specialization: specialization,
+        duration: duration,
+      );
+      final draft = TrainingApplicationDraft(
+        programType: programType,
+        specialization: specialization,
+        geographicScope: _scopeFromLabel(selectedScope),
+        duration: duration,
+        documents: state.documents.values.toList(growable: false),
+      );
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.readyForPrograms,
+          selectedDuration: duration,
+          availablePrograms: page.items,
+        ),
+      );
+      return TrainingOpportunitiesArgs(
+        draft: draft,
+        initialPrograms: page.items,
+      );
+    } on AppException catch (error) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: error.message,
+        ),
+      );
+      return null;
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: CooperativeTrainingStatus.error,
+          message: 'تعذر تحميل البرامج المتاحة.',
+        ),
+      );
+      return null;
+    }
+  }
+
+  GeographicScope _scopeFromLabel(String label) {
+    if (label == scopeOptions.first) {
+      return GeographicScope.allCities;
+    }
+    return GeographicScope.myCity;
+  }
+
+  PlatformFile? _extractAllowedFile(FilePickerResult? result) {
     if (result == null || result.files.isEmpty) {
       return null;
     }
-
-    final PlatformFile file = result.files.first;
-    final String extension = (file.extension ?? _extensionFromName(file.name))
+    final file = result.files.first;
+    final extension = (file.extension ?? _extensionFromName(file.name))
         .toLowerCase();
-
-    if (!allowedExtensions.contains(extension)) {
+    if (!allowedUploadExtensions.contains(extension)) {
       return null;
     }
-
-    return file.name;
+    return file;
   }
 
   String _extensionFromName(String name) {
-    final int dotIndex = name.lastIndexOf('.');
+    final dotIndex = name.lastIndexOf('.');
     if (dotIndex == -1 || dotIndex == name.length - 1) {
       return '';
     }
-
     return name.substring(dotIndex + 1);
-  }
-
-  void selectDocumentName(int index, String name) {
-    switch (index) {
-      case 1:
-        emit(state.copyWith(documentOneName: name));
-        break;
-      case 2:
-        emit(state.copyWith(documentTwoName: name));
-        break;
-      case 3:
-        emit(state.copyWith(documentThreeName: name));
-        break;
-    }
   }
 }

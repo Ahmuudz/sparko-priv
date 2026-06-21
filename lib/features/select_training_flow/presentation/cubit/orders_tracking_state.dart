@@ -1,22 +1,31 @@
 import 'package:equatable/equatable.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
 
-const Object _noSelectionChange = Object();
+enum OrdersTrackingStatus { initial, loading, success, error }
 
 class OrdersTrackingState extends Equatable {
-  const OrdersTrackingState({this.selectedCardIndex});
+  const OrdersTrackingState({
+    this.status = OrdersTrackingStatus.initial,
+    this.dashboard,
+    this.message,
+  });
 
-  final int? selectedCardIndex;
+  final OrdersTrackingStatus status;
+  final TrainingDashboard? dashboard;
+  final String? message;
 
   OrdersTrackingState copyWith({
-    Object? selectedCardIndex = _noSelectionChange,
+    OrdersTrackingStatus? status,
+    TrainingDashboard? dashboard,
+    String? message,
   }) {
     return OrdersTrackingState(
-      selectedCardIndex: identical(selectedCardIndex, _noSelectionChange)
-          ? this.selectedCardIndex
-          : selectedCardIndex as int?,
+      status: status ?? this.status,
+      dashboard: dashboard ?? this.dashboard,
+      message: message ?? this.message,
     );
   }
 
   @override
-  List<Object?> get props => <Object?>[selectedCardIndex];
+  List<Object?> get props => <Object?>[status, dashboard, message];
 }

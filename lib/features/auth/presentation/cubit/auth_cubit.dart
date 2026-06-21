@@ -3,6 +3,7 @@ import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/error/exceptions.dart';
 import '../../domain/entities/trainee_registration_params.dart';
 import '../../domain/usecases/forget_password_usecase.dart';
+import '../../domain/usecases/get_is_first_time_login_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
@@ -21,6 +22,7 @@ class AuthCubit extends Cubit<AuthState> {
     required ForgetPasswordUseCase forgetPasswordUseCase,
     required ResetPasswordUseCase resetPasswordUseCase,
     required LogoutUseCase logoutUseCase,
+    required GetIsFirstTimeLoginUseCase getIsFirstTimeLoginUseCase,
   }) : _loginUseCase = loginUseCase,
        _registerUseCase = registerUseCase,
        _verifyOtpUseCase = verifyOtpUseCase,
@@ -28,6 +30,7 @@ class AuthCubit extends Cubit<AuthState> {
        _forgetPasswordUseCase = forgetPasswordUseCase,
        _resetPasswordUseCase = resetPasswordUseCase,
        _logoutUseCase = logoutUseCase,
+       _getIsFirstTimeLoginUseCase = getIsFirstTimeLoginUseCase,
        super(const AuthState());
 
   final LoginUseCase _loginUseCase;
@@ -37,30 +40,39 @@ class AuthCubit extends Cubit<AuthState> {
   final ForgetPasswordUseCase _forgetPasswordUseCase;
   final ResetPasswordUseCase _resetPasswordUseCase;
   final LogoutUseCase _logoutUseCase;
+  final GetIsFirstTimeLoginUseCase _getIsFirstTimeLoginUseCase;
 
   Future<void> login({
     required String nationalId,
     required String password,
     bool acceptTermsAndConditions = true,
   }) async {
-    emit(state.copyWith(status: AuthStatus.loading, message: null));
+    emit(const AuthState(status: AuthStatus.loading));
     try {
       final user = await _loginUseCase(
         nationalId: nationalId,
         password: password,
         acceptTermsAndConditions: acceptTermsAndConditions,
       );
+      final accessToken = user.accessToken;
+      if (accessToken == null || accessToken.isEmpty) {
+        throw const ServerException('Missing access token');
+      }
+      final isFirstTimeLogin = await _getIsFirstTimeLoginUseCase(
+        accessToken: accessToken,
+      );
       emit(
-        state.copyWith(status: AuthStatus.success, user: user, message: null),
+        AuthState(
+          status: AuthStatus.success,
+          user: user,
+          isFirstTimeLogin: isFirstTimeLogin,
+        ),
       );
     } on AppException catch (error) {
-      emit(state.copyWith(status: AuthStatus.error, message: error.message));
+      emit(AuthState(status: AuthStatus.error, message: error.message));
     } catch (_) {
       emit(
-        state.copyWith(
-          status: AuthStatus.error,
-          message: AppStrings.genericError,
-        ),
+        AuthState(status: AuthStatus.error, message: AppStrings.genericError),
       );
     }
   }
