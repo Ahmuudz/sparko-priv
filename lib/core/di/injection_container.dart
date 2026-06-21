@@ -1,12 +1,14 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sparko/core/auth/registration_flow_cache.dart';
 import 'package:sparko/core/localization/locale_cubit.dart';
+import 'package:sparko/core/network/api_client.dart';
+import 'package:sparko/core/network/api_error_mapper.dart';
+import 'package:sparko/core/network/auth_interceptor.dart';
+import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/core/network/network_info.dart';
-import 'package:sparko/core/utils/constants.dart';
+import 'package:sparko/features/auth/data/datasource/auth_api_service.dart';
 import 'package:sparko/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:sparko/features/auth/data/repository/auth_repository_impl.dart';
 import 'package:sparko/features/auth/domain/repository/auth_repository.dart';
@@ -20,8 +22,6 @@ import 'package:sparko/features/auth/domain/usecases/reset_password_usecase.dart
 import 'package:sparko/features/auth/domain/usecases/send_otp_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/verify_otp_usecase.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
-
-import '../network/api_client.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -38,40 +38,27 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<RegistrationFlowCache>(
     () => RegistrationFlowCache(),
   );
-  sl.registerLazySingleton<Dio>(() {
-    final dio = Dio(
-      BaseOptions(
-        baseUrl: AppConstants.baseUrl,
-        connectTimeout: AppConstants.apiTimeout,
-        receiveTimeout: AppConstants.apiTimeout,
-        headers: <String, dynamic>{
-          'Content-Type': 'application/json',
-          'Accept': '*/*',
-        },
-      ),
-    );
 
-    if (kDebugMode) {
-      dio.interceptors.add(
-        PrettyDioLogger(
-          requestHeader: false,
-          requestBody: true,
-          responseBody: true,
-          responseHeader: false,
-          compact: true,
-          error: true,
-        ),
-      );
-    }
-
-    return dio;
-  });
-  sl.registerLazySingleton<ApiClient>(() => ApiClient(sl<Dio>()));
+  sl.registerLazySingleton<AuthTokenStorage>(
+    () => AuthTokenStorage(sl<SharedPreferences>()),
+  );
+  sl.registerLazySingleton<AuthInterceptor>(
+    () => AuthInterceptor(sl<AuthTokenStorage>()),
+  );
+  sl.registerLazySingleton<ApiErrorMapper>(() => const ApiErrorMapper());
+  sl.registerLazySingleton<Dio>(
+    () => ApiClient.createDio(
+      authInterceptor: sl<AuthInterceptor>(),
+      errorMapper: sl<ApiErrorMapper>(),
+    ),
+  );
   sl.registerLazySingleton<NetworkInfo>(() => const NetworkInfoImpl());
 
   // Auth Feature
+  sl.registerLazySingleton<AuthApiService>(() => AuthApiService(sl<Dio>()));
   sl.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSourceImpl(sl<ApiClient>()),
+    () =>
+        AuthRemoteDataSourceImpl(sl<AuthApiService>(), sl<AuthTokenStorage>()),
   );
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(sl<AuthRemoteDataSource>()),
