@@ -40,6 +40,8 @@ import 'package:sparko/features/profile/presentation/pages/privacy_and_security_
 import 'package:sparko/features/profile/presentation/pages/support_chat_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/create_ticket_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/ticket_details_screen.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+import 'package:sparko/features/select_training_flow/presentation/models/training_program_selection.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {
@@ -101,16 +103,19 @@ class AppRoutes {
 
       case cooperativeTrainingRoute:
         return MaterialPageRoute<void>(
-          builder: (_) =>
-              CooperativeTrainingScreen(title: settings.arguments as String?),
+          builder: (_) => CooperativeTrainingScreen(
+            selection: settings.arguments as TrainingProgramSelection?,
+          ),
         );
       case sortPreferences:
+        final args = settings.arguments as SortPreferencesArgs;
         return MaterialPageRoute<void>(
-          builder: (_) => const SortPreferencesScreen(),
+          builder: (_) => SortPreferencesScreen(args: args),
         );
       case fieldTrainingOpportunities:
+        final args = settings.arguments as TrainingOpportunitiesArgs;
         return MaterialPageRoute<void>(
-          builder: (_) => const FieldTrainingOpportunitiesScreen(),
+          builder: (_) => FieldTrainingOpportunitiesScreen(args: args),
         );
       case onboarding:
         return MaterialPageRoute<void>(
@@ -177,9 +182,8 @@ class AppRoutes {
         );
       case dailyTasksList:
         return MaterialPageRoute<void>(
-          builder: (_) => DailyTasksListScreen(
-            programName: settings.arguments as String?,
-          ),
+          builder: (_) =>
+              DailyTasksListScreen(programName: settings.arguments as String?),
         );
       case dayTasks:
         final args = settings.arguments as Map<String, dynamic>;

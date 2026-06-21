@@ -22,6 +22,11 @@ import 'package:sparko/features/auth/domain/usecases/reset_password_usecase.dart
 import 'package:sparko/features/auth/domain/usecases/send_otp_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/verify_otp_usecase.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
+import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
+import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
+import 'package:sparko/features/select_training_flow/domain/repository/training_applications_repository.dart';
+import 'package:sparko/features/select_training_flow/domain/usecases/training_application_usecases.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -101,5 +106,36 @@ Future<void> configureDependencies() async {
       logoutUseCase: sl<LogoutUseCase>(),
       getIsFirstTimeLoginUseCase: sl<GetIsFirstTimeLoginUseCase>(),
     ),
+  );
+
+  // Training Applications Feature
+  sl.registerLazySingleton<TrainingApplicationsApiService>(
+    () => TrainingApplicationsApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<TrainingApplicationsRemoteDataSource>(
+    () => TrainingApplicationsRemoteDataSourceImpl(
+      sl<TrainingApplicationsApiService>(),
+    ),
+  );
+  sl.registerLazySingleton<TrainingApplicationsRepository>(
+    () => TrainingApplicationsRepositoryImpl(
+      sl<TrainingApplicationsRemoteDataSource>(),
+    ),
+  );
+  sl.registerLazySingleton<UploadTrainingDocumentUseCase>(
+    () => UploadTrainingDocumentUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<ValidateTrainingDurationUseCase>(
+    () => ValidateTrainingDurationUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<GetAvailableProgramsUseCase>(
+    () => GetAvailableProgramsUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<SubmitTrainingApplicationUseCase>(
+    () =>
+        SubmitTrainingApplicationUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<GetTrainingDashboardUseCase>(
+    () => GetTrainingDashboardUseCase(sl<TrainingApplicationsRepository>()),
   );
 }

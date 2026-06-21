@@ -5,18 +5,21 @@ import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/custom_check_radio.dart';
 import 'package:sparko/core/widgets/custom_text_chip.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
 
 class TrainingProgramOption {
   const TrainingProgramOption({
     required this.title,
     required this.description,
     required this.icon,
+    required this.programType,
     this.chips = const <String>[],
   });
 
   final String title;
   final String description;
   final String icon;
+  final TrainingProgramType programType;
   final List<String> chips;
 }
 
@@ -34,7 +37,9 @@ class TrainingProgramOptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color borderColor = isSelected ? AppColors.primary : AppColors.offWhite;
+    final Color borderColor = isSelected
+        ? AppColors.primary
+        : AppColors.offWhite;
 
     return Material(
       color: Colors.transparent,
@@ -46,10 +51,7 @@ class TrainingProgramOptionCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(24.r),
-            border: Border.all(
-              color: borderColor,
-              width: 1.sp,
-            ),
+            border: Border.all(color: borderColor, width: 1.sp),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

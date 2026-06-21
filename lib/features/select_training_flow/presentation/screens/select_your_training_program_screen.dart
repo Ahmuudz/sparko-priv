@@ -6,6 +6,8 @@ import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/widgets/custom_app_bar.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
+import 'package:sparko/features/select_training_flow/presentation/models/training_program_selection.dart';
 
 import '../widgets/training_program_option_card.dart';
 import '../widgets/training_program_options_list.dart';
@@ -27,24 +29,28 @@ class _SelectYourTrainingProgramScreenState
       description: AppStrings.trainingOptionCooperativeDescription,
       icon: AppAssets.graduationCap,
       chips: AppStrings.trainingOptionCooperativeChips,
+      programType: TrainingProgramType.cooperative,
     ),
     TrainingProgramOption(
       title: AppStrings.trainingOptionInternshipTitle,
       description: AppStrings.trainingOptionInternshipDescription,
       icon: AppAssets.stethoscope,
       chips: AppStrings.trainingOptionInternshipChips,
+      programType: TrainingProgramType.internship,
     ),
     TrainingProgramOption(
       title: AppStrings.trainingOptionQualificationTitle,
       description: AppStrings.trainingOptionQualificationDescription,
       icon: AppAssets.bookAlt,
       chips: AppStrings.trainingOptionQualificationChips,
+      programType: TrainingProgramType.qualification,
     ),
     TrainingProgramOption(
       title: AppStrings.trainingOptionVocationalTitle,
       description: AppStrings.trainingOptionVocationalDescription,
       icon: AppAssets.briefcase,
       chips: AppStrings.trainingOptionVocationalChips,
+      programType: TrainingProgramType.professional,
     ),
   ];
 
@@ -90,7 +96,11 @@ class _SelectYourTrainingProgramScreenState
                           onPressed: () {
                             Navigator.of(context).pushNamed(
                               AppRoutes.cooperativeTrainingRoute,
-                              arguments: _options[_selectedIndex].title,
+                              arguments: TrainingProgramSelection(
+                                title: _options[_selectedIndex].title,
+                                programType:
+                                    _options[_selectedIndex].programType,
+                              ),
                             );
                           },
                         ),

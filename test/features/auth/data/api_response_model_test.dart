@@ -62,5 +62,21 @@ void main() {
       expect(parsed.data?['isFirstTimeLogin'], isFalse);
       expect(() => parsed.ensureSuccess(), returnsNormally);
     });
+
+    test('fromJsonString parses upload document storage path', () {
+      final raw = <String, dynamic>{
+        'isSuccess': true,
+        'message': 'تم رفع المستند بنجاح.',
+        'data': '/recommendationletters/file.pdf',
+        'errors': null,
+        'statusCode': 200,
+        'errorCode': null,
+      };
+
+      final parsed = ApiResponseModel.fromJsonString(raw, httpStatus: 200);
+
+      expect(parsed.data, '/recommendationletters/file.pdf');
+      expect(() => parsed.ensureSuccess(), returnsNormally);
+    });
   });
 }

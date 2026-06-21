@@ -21,9 +21,26 @@ class ApiResponseModel<T> {
       return <String>[];
     }
     if (raw is List) {
-      return raw.map((e) => e.toString()).toList(growable: false);
+      return raw.map(_errorMessage).toList(growable: false);
     }
     return <String>[];
+  }
+
+  static String _errorMessage(dynamic raw) {
+    if (raw is Map) {
+      final field = raw['field'];
+      final messages = raw['messages'];
+      if (messages is List && messages.isNotEmpty) {
+        final details = messages
+            .map((message) => message.toString())
+            .join('\n');
+        if (field is String && field.isNotEmpty) {
+          return '$field: $details';
+        }
+        return details;
+      }
+    }
+    return raw.toString();
   }
 
   /// Parses the standard wrapper from [responseBody] (typically `response.data` from Dio).
@@ -56,6 +73,22 @@ class ApiResponseModel<T> {
       isSuccess: responseBody['isSuccess'] as bool? ?? false,
       message: responseBody['message'] as String? ?? '',
       data: responseBody['data'] as bool?,
+      errors: _stringList(responseBody['errors']),
+      statusCode: responseBody['statusCode'] as int? ?? httpStatus,
+    );
+  }
+
+  static ApiResponseModel<String> fromJsonString(
+    dynamic responseBody, {
+    required int httpStatus,
+  }) {
+    if (responseBody is! Map<String, dynamic>) {
+      throw const ServerException('Unexpected response format');
+    }
+    return ApiResponseModel<String>(
+      isSuccess: responseBody['isSuccess'] as bool? ?? false,
+      message: responseBody['message'] as String? ?? '',
+      data: responseBody['data'] as String?,
       errors: _stringList(responseBody['errors']),
       statusCode: responseBody['statusCode'] as int? ?? httpStatus,
     );

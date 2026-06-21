@@ -4,6 +4,7 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/constants/app_assets.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
 
 class FieldTrainingOpportunity {
   const FieldTrainingOpportunity({
@@ -21,6 +22,35 @@ class FieldTrainingOpportunity {
   final String initials;
   final int seatsCount;
   final String location;
+
+  factory FieldTrainingOpportunity.fromProgram(
+    AvailableTrainingProgram program,
+  ) {
+    return FieldTrainingOpportunity(
+      id: program.id,
+      companyName: program.branchName.isNotEmpty
+          ? program.branchName
+          : program.name,
+      programName: program.name,
+      initials: _initials(
+        program.branchName.isNotEmpty ? program.branchName : program.name,
+      ),
+      seatsCount: program.seatsCount,
+      location: program.branchName,
+    );
+  }
+
+  static String _initials(String value) {
+    final words = value
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .toList();
+    if (words.isEmpty) {
+      return 'SP';
+    }
+    return words.take(2).map((word) => word.characters.first).join();
+  }
 }
 
 class FieldTrainingOpportunityCard extends StatelessWidget {

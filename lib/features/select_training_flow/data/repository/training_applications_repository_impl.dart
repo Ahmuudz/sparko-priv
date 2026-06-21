@@ -1,0 +1,65 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
+import 'package:sparko/features/select_training_flow/domain/repository/training_applications_repository.dart';
+
+class TrainingApplicationsRepositoryImpl
+    implements TrainingApplicationsRepository {
+  const TrainingApplicationsRepositoryImpl(this._remoteDataSource);
+
+  final TrainingApplicationsRemoteDataSource _remoteDataSource;
+
+  @override
+  Future<UploadedTrainingDocument> uploadDocument({
+    required TrainingDocumentType documentType,
+    required PlatformFile file,
+  }) {
+    return _remoteDataSource.uploadDocument(
+      documentType: documentType,
+      file: file,
+    );
+  }
+
+  @override
+  Future<DurationValidationResult> validateDuration({
+    required TrainingProgramType programType,
+    required String specialization,
+    required ProgramDuration requestedDuration,
+  }) {
+    return _remoteDataSource.validateDuration(
+      programType: programType,
+      specialization: specialization,
+      requestedDuration: requestedDuration,
+    );
+  }
+
+  @override
+  Future<AvailableProgramsPage> getAvailablePrograms({
+    required TrainingProgramType programType,
+    required String specialization,
+    required ProgramDuration duration,
+    String? search,
+    int page = 1,
+    int pageSize = 20,
+  }) {
+    return _remoteDataSource.getAvailablePrograms(
+      programType: programType,
+      specialization: specialization,
+      duration: duration,
+      search: search,
+      page: page,
+      pageSize: pageSize,
+    );
+  }
+
+  @override
+  Future<void> submit(SubmitTrainingApplicationRequest request) {
+    return _remoteDataSource.submit(request);
+  }
+
+  @override
+  Future<TrainingDashboard> getDashboard() {
+    return _remoteDataSource.getDashboard();
+  }
+}

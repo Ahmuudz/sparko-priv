@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
-import 'package:sparko/features/dashboard/presentation/widgets/custom_floating_nav_bar.dart';
+import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
+import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
+import 'package:sparko/features/select_training_flow/domain/usecases/training_application_usecases.dart';
+import 'package:sparko/features/select_training_flow/presentation/cubit/orders_tracking_cubit.dart';
+import 'package:sparko/features/select_training_flow/presentation/cubit/orders_tracking_state.dart';
+
 import '../widgets/order_card.dart';
 
 class OrdersTrackingScreen extends StatelessWidget {
@@ -11,194 +18,188 @@ class OrdersTrackingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.gray1,
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(height: 8.h),
-                  Center(
-                    child: Text(
-                      'متابعة الطلبات',
-                      style: AppTextStyles.semiBold20(context),
-                    ),
+    return BlocProvider<OrdersTrackingCubit>(
+      create: (_) => OrdersTrackingCubit(
+        getDashboardUseCase: sl<GetTrainingDashboardUseCase>(),
+      )..loadDashboard(),
+      child: Scaffold(
+        backgroundColor: AppColors.gray1,
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+
+              children: [
+                SizedBox(height: 24.h),
+                Center(
+                  child: Text(
+                    'متابعة الطلبات',
+                    style: AppTextStyles.semiBold20(
+                      context,
+                    ).copyWith(color: AppColors.darkBlack),
                   ),
-                  SizedBox(height: 18.h),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      'حالة طلباتك',
-                      style: AppTextStyles.semiBold14(context),
-                    ),
+                ),
+                SizedBox(height: 24.h),
+                Text(
+                  'حالة طلباتك',
+                  style: AppTextStyles.semiBold16(
+                    context,
+                  ).copyWith(color: AppColors.darkBlack),
+                ),
+                SizedBox(height: 12.h),
+                Expanded(
+                  child: BlocBuilder<OrdersTrackingCubit, OrdersTrackingState>(
+                    builder: (context, state) {
+                      if (state.status == OrdersTrackingStatus.loading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (state.status == OrdersTrackingStatus.error) {
+                        return Center(
+                          child: Text(
+                            state.message ?? 'تعذر تحميل حالة الطلبات.',
+                            textAlign: TextAlign.center,
+                          ),
+                        );
+                      }
+                      final preferences =
+                          state.dashboard?.preferences ??
+                          const <TrainingPreference>[];
+                      if (preferences.isEmpty) {
+                        return const Center(
+                          child: Text('لا توجد طلبات حالياً.'),
+                        );
+                      }
+                      return ListView.separated(
+                        physics: const BouncingScrollPhysics(),
+                        padding: EdgeInsets.only(bottom: 120.h),
+                        itemBuilder: (context, index) {
+                          return _PreferenceCard(
+                            preference: preferences[index],
+                          );
+                        },
+                        separatorBuilder: (_, _) => SizedBox(height: 12.h),
+                        itemCount: preferences.length,
+                      );
+                    },
                   ),
-                  SizedBox(height: 12.h),
-                  Expanded(
-                    child: ListView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.zero,
-                      children: [
-                        // Outer Container 1 (STC - Accepted)
-                        Container(
-                          padding: EdgeInsets.all(16.sp),
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: AppColors.gray3),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              // Recommendation Banner
-                              Container(
-                                width: double.infinity,
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 12.w,
-                                  vertical: 8.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.accent.withOpacity(0.08),
-                                  borderRadius: BorderRadius.circular(8.r),
-                                ),
-                                alignment: Alignment.centerRight,
-                                child: Text(
-                                  'توصية البدء بالبرنامج: احضر إثبات هوية في يوم المباشرة',
-                                  textAlign: TextAlign.right,
-                                  style: AppTextStyles.medium14(
-                                    context,
-                                  ).copyWith(color: AppColors.accent),
-                                ),
-                              ),
-                              SizedBox(height: 12.h),
-
-                              // Row: Card & Checkmark Circle
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  // Green Checkmark Circle (Right in RTL, so first child)
-                                  Container(
-                                    width: 56.w,
-                                    height: 56.w,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.accent,
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.1),
-                                          blurRadius: 1.5,
-                                          offset: const Offset(0, 1),
-                                        ),
-                                      ],
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: Icon(
-                                      Icons.check_rounded,
-                                      color: AppColors.white,
-                                      size: 28.sp,
-                                    ),
-                                  ),
-                                  SizedBox(width: 12.w),
-
-                                  // STC Card (Left in RTL, so second child)
-                                  Expanded(
-                                    child: OrderCard(
-                                      title: 'شركة الاتصالات السعودية (stc)',
-                                      subtitle: 'اسم البرنامج',
-                                      initials: 'STC',
-                                      statusLabel: 'مقبول',
-                                      statusColor: AppColors.accent,
-                                      borderColor: AppColors.accent,
-                                      messageText:
-                                          'تهانينا! تمت الموافقة على طلبك.',
-                                      messageColor: AppColors.accent,
-                                      buttonText: 'عرض التفاصيل',
-                                      onButtonClick: () {
-                                        Navigator.of(
-                                          context,
-                                        ).pushNamed(AppRoutes.trainingdetails);
-                                      },
-                                      onTap: () {
-                                        Navigator.of(
-                                          context,
-                                        ).pushNamed(AppRoutes.trainingdetails);
-                                      },
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // Divider
-                        Container(
-                          height: 2.h,
-                          color: AppColors.gray3,
-                          margin: EdgeInsets.symmetric(vertical: 24.h),
-                        ),
-
-                        // Outer Container 2 (Aramco & Ministry)
-                        Container(
-                          padding: EdgeInsets.all(16.sp),
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: AppColors.gray3),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              // Aramco (Under Review)
-                              OrderCard(
-                                title: 'أرامكو السعودية',
-                                subtitle: 'اسم البرنامج',
-                                initials: 'AR',
-                                statusLabel: 'قيد المراجعة',
-                                statusColor: AppColors.warning,
-                                borderColor: AppColors.offWhite,
-                                onTap: () {
-                                  Navigator.of(
-                                    context,
-                                  ).pushNamed(AppRoutes.trainingdetails);
-                                },
-                              ),
-                              SizedBox(height: 12.h),
-
-                              // Ministry (Rejected)
-                              OrderCard(
-                                title: 'وزارة الاتصالات وتقنية المعلومات',
-                                subtitle: 'اسم البرنامج',
-                                initials: 'MC',
-                                statusLabel: 'مرفوض',
-                                statusColor: AppColors.error,
-                                borderColor: AppColors.offWhite,
-                                bottomBannerText:
-                                    'سبب الاستبعاد: اكتمال المقاعد',
-                                onTap: () {
-                                  Navigator.of(
-                                    context,
-                                  ).pushNamed(AppRoutes.trainingdetails);
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 100.h,
-                        ), // Extra space for the floating bottom navigation bar
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
+  }
+}
+
+class _PreferenceCard extends StatelessWidget {
+  const _PreferenceCard({required this.preference});
+
+  final TrainingPreference preference;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = _PreferenceStatusStyle.fromStatus(preference);
+    return OrderCard(
+      title: preference.organizationName.isNotEmpty
+          ? preference.organizationName
+          : preference.programName,
+      subtitle: preference.programName,
+      initials: _initials(preference.organizationName),
+      statusLabel: style.label,
+      statusColor: style.color,
+      statusBackgroundColor: style.backgroundColor,
+      borderColor: style.borderColor,
+      recommendationText: style.recommendation,
+      messageText: style.message,
+      reasonText: style.reason,
+      buttonText: style.showDetailsButton ? 'عرض التفاصيل' : null,
+      onButtonClick: () =>
+          Navigator.of(context).pushNamed(AppRoutes.trainingdetails),
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.trainingdetails),
+    );
+  }
+
+  String _initials(String value) {
+    final words = value
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .toList();
+    if (words.isEmpty) {
+      return 'SP';
+    }
+    return words.take(2).map((word) => word.characters.first).join();
+  }
+}
+
+class _PreferenceStatusStyle {
+  const _PreferenceStatusStyle({
+    required this.label,
+    required this.color,
+    required this.backgroundColor,
+    required this.borderColor,
+    this.recommendation,
+    this.message,
+    this.reason,
+    this.showDetailsButton = false,
+  });
+
+  final String label;
+  final Color color;
+  final Color backgroundColor;
+  final Color borderColor;
+  final String? recommendation;
+  final String? message;
+  final String? reason;
+  final bool showDetailsButton;
+
+  factory _PreferenceStatusStyle.fromStatus(TrainingPreference preference) {
+    switch (preference.status) {
+      case PreferenceStatus.pendingPayment:
+        return _PreferenceStatusStyle(
+          label: 'مقبول',
+          color: AppColors.accent,
+          backgroundColor: AppColors.accent.withValues(alpha: 0.08),
+          borderColor: AppColors.accent,
+          recommendation: preference.recommendationNotes.isNotEmpty
+              ? 'توصية البدء بالبرنامج: ${preference.recommendationNotes}'
+              : null,
+          message: preference.recommendationNotes.isNotEmpty
+              ? 'تهانينا! تمت الموافقة على طلبك.'
+              : 'تهانينا! تمت الموافقة على طلبك.',
+          showDetailsButton: true,
+        );
+      case PreferenceStatus.approved:
+        return _PreferenceStatusStyle(
+          label: 'مقبول',
+          color: AppColors.accent,
+          backgroundColor: AppColors.accent.withValues(alpha: 0.08),
+          borderColor: AppColors.accent,
+          recommendation: preference.recommendationNotes.isNotEmpty
+              ? 'توصية البدء بالبرنامج: ${preference.recommendationNotes}'
+              : null,
+          message: 'تهانينا! تمت الموافقة على طلبك.',
+          showDetailsButton: true,
+        );
+      case PreferenceStatus.rejected:
+        return _PreferenceStatusStyle(
+          label: 'مرفوض',
+          color: AppColors.error,
+          backgroundColor: AppColors.error.withValues(alpha: 0.08),
+          borderColor: AppColors.error,
+          reason: preference.rejectionReason.isNotEmpty
+              ? 'سبب الاستبعاد: ${preference.rejectionReason}'
+              : null,
+        );
+      case PreferenceStatus.pending:
+        return _PreferenceStatusStyle(
+          label: 'قيد المراجعة',
+          color: AppColors.warning,
+          backgroundColor: AppColors.warning.withValues(alpha: 0.12),
+          borderColor: AppColors.offWhite,
+        );
+    }
   }
 }
