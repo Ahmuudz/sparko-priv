@@ -62,4 +62,14 @@ class TrainingApplicationsRepositoryImpl
   Future<TrainingDashboard> getDashboard() {
     return _remoteDataSource.getDashboard();
   }
+
+  @override
+  Future<TrainingAcceptanceDetails> getAcceptanceDetails(String applicationId) {
+    return _remoteDataSource.getAcceptanceDetails(applicationId);
+  }
+
+  @override
+  Future<void> cancelAcceptance(String applicationId) {
+    return _remoteDataSource.cancelAcceptance(applicationId);
+  }
 }

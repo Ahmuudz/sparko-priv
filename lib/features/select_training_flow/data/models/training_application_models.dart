@@ -301,3 +301,100 @@ class TrainingPreference {
     );
   }
 }
+
+class TrainingAcceptanceDetails {
+  const TrainingAcceptanceDetails({
+    required this.applicationId,
+    required this.programId,
+    required this.programName,
+    required this.programType,
+    required this.organizationName,
+    required this.universityName,
+    required this.startDate,
+    required this.endDate,
+    required this.duration,
+    required this.city,
+    required this.country,
+    required this.trainingLocationLink,
+    required this.supervisorName,
+    required this.evaluatorName,
+  });
+
+  final String applicationId;
+  final String programId;
+  final String programName;
+  final String programType;
+  final String organizationName;
+  final String universityName;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final String duration;
+  final String city;
+  final String country;
+  final String trainingLocationLink;
+  final String supervisorName;
+  final String evaluatorName;
+
+  factory TrainingAcceptanceDetails.fromJson(Map<String, dynamic> json) {
+    return TrainingAcceptanceDetails(
+      applicationId: json['applicationId'] as String? ?? '',
+      programId: json['programId'] as String? ?? '',
+      programName: json['programName'] as String? ?? '',
+      programType: json['programType'] as String? ?? '',
+      organizationName: json['organizationName'] as String? ?? '',
+      universityName: json['universityName'] as String? ?? '',
+      startDate: _dateFromJson(json['startDate']),
+      endDate: _dateFromJson(json['endDate']),
+      duration: json['duration'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+      country: json['country'] as String? ?? '',
+      trainingLocationLink: json['trainingLocationLink'] as String? ?? '',
+      supervisorName: json['supervisorName'] as String? ?? '',
+      evaluatorName: json['evaluatorName'] as String? ?? '',
+    );
+  }
+
+  String get organizationInitials {
+    final cleanName = organizationName.trim();
+    if (cleanName.isEmpty) {
+      return 'SP';
+    }
+    final englishLetters = RegExp(
+      r'[A-Za-z]+',
+    ).allMatches(cleanName).map((match) => match.group(0)!).toList();
+    if (englishLetters.isNotEmpty) {
+      return englishLetters
+          .take(2)
+          .map((word) => word.substring(0, 1).toUpperCase())
+          .join();
+    }
+    final words = cleanName
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .toList();
+    return words.take(2).map((word) => word.substring(0, 1)).join();
+  }
+
+  String get countryCity {
+    if (country.isEmpty) {
+      return city;
+    }
+    if (city.isEmpty) {
+      return country;
+    }
+    return '$country، $city';
+  }
+
+  static DateTime? _dateFromJson(Object? value) {
+    if (value is! String || value.isEmpty) {
+      return null;
+    }
+    return DateTime.tryParse(value);
+  }
+}
+
+class TrainingAcceptanceDetailsArgs {
+  const TrainingAcceptanceDetailsArgs({required this.applicationId});
+
+  final String applicationId;
+}

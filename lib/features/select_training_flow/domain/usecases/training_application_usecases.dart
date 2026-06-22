@@ -77,3 +77,23 @@ class GetTrainingDashboardUseCase {
     return _repository.getDashboard();
   }
 }
+
+class GetTrainingAcceptanceDetailsUseCase {
+  const GetTrainingAcceptanceDetailsUseCase(this._repository);
+
+  final TrainingApplicationsRepository _repository;
+
+  Future<TrainingAcceptanceDetails> call(String applicationId) {
+    return _repository.getAcceptanceDetails(applicationId);
+  }
+}
+
+class CancelTrainingAcceptanceUseCase {
+  const CancelTrainingAcceptanceUseCase(this._repository);
+
+  final TrainingApplicationsRepository _repository;
+
+  Future<void> call(String applicationId) {
+    return _repository.cancelAcceptance(applicationId);
+  }
+}

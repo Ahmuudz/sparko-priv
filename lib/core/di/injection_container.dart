@@ -138,4 +138,12 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<GetTrainingDashboardUseCase>(
     () => GetTrainingDashboardUseCase(sl<TrainingApplicationsRepository>()),
   );
+  sl.registerLazySingleton<GetTrainingAcceptanceDetailsUseCase>(
+    () => GetTrainingAcceptanceDetailsUseCase(
+      sl<TrainingApplicationsRepository>(),
+    ),
+  );
+  sl.registerLazySingleton<CancelTrainingAcceptanceUseCase>(
+    () => CancelTrainingAcceptanceUseCase(sl<TrainingApplicationsRepository>()),
+  );
 }

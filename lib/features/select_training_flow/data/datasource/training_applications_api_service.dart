@@ -38,4 +38,14 @@ abstract class TrainingApplicationsApiService {
 
   @GET('/api/training-applications/dashboard')
   Future<HttpResponse<dynamic>> getDashboard();
+
+  @GET('/api/training-applications/{applicationId}/acceptance-details')
+  Future<HttpResponse<dynamic>> getAcceptanceDetails(
+    @Path('applicationId') String applicationId,
+  );
+
+  @POST('/api/training-applications/{applicationId}/cancel-acceptance')
+  Future<HttpResponse<dynamic>> cancelAcceptance(
+    @Path('applicationId') String applicationId,
+  );
 }

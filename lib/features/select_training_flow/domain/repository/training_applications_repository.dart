@@ -26,4 +26,8 @@ abstract class TrainingApplicationsRepository {
   Future<void> submit(SubmitTrainingApplicationRequest request);
 
   Future<TrainingDashboard> getDashboard();
+
+  Future<TrainingAcceptanceDetails> getAcceptanceDetails(String applicationId);
+
+  Future<void> cancelAcceptance(String applicationId);
 }
