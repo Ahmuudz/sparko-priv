@@ -31,6 +31,10 @@ abstract class TrainingApplicationsRemoteDataSource {
   Future<void> submit(SubmitTrainingApplicationRequest request);
 
   Future<TrainingDashboard> getDashboard();
+
+  Future<TrainingAcceptanceDetails> getAcceptanceDetails(String applicationId);
+
+  Future<void> cancelAcceptance(String applicationId);
 }
 
 class TrainingApplicationsRemoteDataSourceImpl
@@ -115,6 +119,23 @@ class TrainingApplicationsRemoteDataSourceImpl
     return TrainingDashboard.fromJson(
       _requireData(response, 'Empty dashboard payload'),
     );
+  }
+
+  @override
+  Future<TrainingAcceptanceDetails> getAcceptanceDetails(
+    String applicationId,
+  ) async {
+    final response = await _request(
+      () => _apiService.getAcceptanceDetails(applicationId),
+    );
+    return TrainingAcceptanceDetails.fromJson(
+      _requireData(response, 'Empty acceptance details payload'),
+    );
+  }
+
+  @override
+  Future<void> cancelAcceptance(String applicationId) async {
+    await _requestString(() => _apiService.cancelAcceptance(applicationId));
   }
 
   Future<ApiResponseModel<Map<String, dynamic>>> _request(

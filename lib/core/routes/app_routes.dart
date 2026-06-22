@@ -239,8 +239,9 @@ class AppRoutes {
           builder: (_) => const OrdersTrackingScreen(),
         );
       case trainingdetails:
+        final args = settings.arguments as TrainingAcceptanceDetailsArgs;
         return MaterialPageRoute<void>(
-          builder: (_) => const TrainingDetailsScreen(),
+          builder: (_) => TrainingDetailsScreen(args: args),
         );
       case paymentDetails:
         return MaterialPageRoute<void>(

@@ -56,6 +56,31 @@ void main() {
       expect(document.fileName, 'letter.pdf');
       expect(document.documentType, TrainingDocumentType.recommendationLetter);
     });
+
+    test('maps acceptance details response', () async {
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(
+        _TrainingApplicationsApiServiceFake(),
+      );
+
+      final details = await dataSource.getAcceptanceDetails('application-1');
+
+      expect(details.applicationId, 'application-1');
+      expect(details.programName, 'Software Engineering');
+      expect(details.organizationName, 'STC');
+      expect(details.startDate, DateTime(2026, 6, 21));
+      expect(details.countryCity, 'Saudi Arabia، Riyadh');
+    });
+
+    test('cancel acceptance parses string success response', () async {
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(
+        _TrainingApplicationsApiServiceFake(),
+      );
+
+      await expectLater(
+        dataSource.cancelAcceptance('application-1'),
+        completes,
+      );
+    });
   });
 }
 
@@ -118,6 +143,46 @@ class _TrainingApplicationsApiServiceFake
       },
       'errors': null,
       'statusCode': 200,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> getAcceptanceDetails(
+    String applicationId,
+  ) async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': <String, dynamic>{
+        'applicationId': applicationId,
+        'programId': 'program-1',
+        'programName': 'Software Engineering',
+        'programType': 'Cooperative',
+        'organizationName': 'STC',
+        'universityName': 'King Saud University',
+        'startDate': '2026-06-21',
+        'endDate': '2026-07-21',
+        'duration': 'OneMonth',
+        'city': 'Riyadh',
+        'country': 'Saudi Arabia',
+        'trainingLocationLink': 'https://maps.example.com',
+        'supervisorName': 'Supervisor',
+        'evaluatorName': 'Evaluator',
+      },
+      'errors': null,
+      'statusCode': 200,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> cancelAcceptance(String applicationId) async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': 'Cancelled',
+      'errors': null,
+      'statusCode': 200,
+      'errorCode': null,
     });
   }
 

@@ -75,6 +75,7 @@ class OrdersTrackingScreen extends StatelessWidget {
                         padding: EdgeInsets.only(bottom: 120.h),
                         itemBuilder: (context, index) {
                           return _PreferenceCard(
+                            applicationId: state.dashboard?.applicationId ?? '',
                             preference: preferences[index],
                           );
                         },
@@ -94,8 +95,12 @@ class OrdersTrackingScreen extends StatelessWidget {
 }
 
 class _PreferenceCard extends StatelessWidget {
-  const _PreferenceCard({required this.preference});
+  const _PreferenceCard({
+    required this.applicationId,
+    required this.preference,
+  });
 
+  final String applicationId;
   final TrainingPreference preference;
 
   @override
@@ -115,9 +120,18 @@ class _PreferenceCard extends StatelessWidget {
       messageText: style.message,
       reasonText: style.reason,
       buttonText: style.showDetailsButton ? 'عرض التفاصيل' : null,
-      onButtonClick: () =>
-          Navigator.of(context).pushNamed(AppRoutes.trainingdetails),
-      onTap: () => Navigator.of(context).pushNamed(AppRoutes.trainingdetails),
+      onButtonClick: () => _openDetails(context),
+      onTap: style.showDetailsButton ? () => _openDetails(context) : null,
+    );
+  }
+
+  void _openDetails(BuildContext context) {
+    if (applicationId.isEmpty) {
+      return;
+    }
+    Navigator.of(context).pushNamed(
+      AppRoutes.trainingdetails,
+      arguments: TrainingAcceptanceDetailsArgs(applicationId: applicationId),
     );
   }
 
