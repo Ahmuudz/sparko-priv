@@ -93,5 +93,57 @@ void main() {
       expect(dashboard.preferences.single.status, PreferenceStatus.rejected);
       expect(dashboard.preferences.single.rejectionReason, 'Full');
     });
+
+    test('maps payment price breakdown response', () {
+      final price = PaymentPriceBreakdown.fromJson(<String, dynamic>{
+        'programType': 'Cooperative',
+        'duration': 'OneMonth',
+        'currency': 'SAR',
+        'originalPrice': 1200,
+        'discount': '150.5',
+        'finalPrice': 1049.5,
+      });
+
+      expect(price.programType, 'Cooperative');
+      expect(price.duration, 'OneMonth');
+      expect(price.currency, 'SAR');
+      expect(price.originalPrice, 1200);
+      expect(price.discount, 150.5);
+      expect(price.finalPrice, 1049.5);
+    });
+
+    test('maps payment initialization response', () {
+      final result = PaymentInitializationResult.fromJson(<String, dynamic>{
+        'invoiceNumber': 'INV-12345',
+        'checkoutUrl': 'https://checkout.tap.company',
+      });
+
+      expect(result.invoiceNumber, 'INV-12345');
+      expect(result.checkoutUrl, 'https://checkout.tap.company');
+    });
+
+    test('maps captured and failed payment verification responses', () {
+      final captured = PaymentVerificationResult.fromJson(<String, dynamic>{
+        'tapChargeId': 'chg_TS07A542023',
+        'status': 'CAPTURED',
+        'amount': 1200,
+        'currency': 'SAR',
+        'invoiceNumber': 'INV-12345',
+        'isCaptured': true,
+      });
+      final failed = PaymentVerificationResult.fromJson(<String, dynamic>{
+        'tapChargeId': 'chg_failed',
+        'status': 'FAILED',
+        'amount': '1200.00',
+        'currency': 'SAR',
+        'invoiceNumber': 'INV-12346',
+        'isCaptured': false,
+      });
+
+      expect(captured.isCaptured, isTrue);
+      expect(captured.amount, 1200);
+      expect(failed.isCaptured, isFalse);
+      expect(failed.amount, 1200);
+    });
   });
 }

@@ -54,8 +54,37 @@ class TrainingApplicationsRepositoryImpl
   }
 
   @override
+  Future<PaymentPriceBreakdown> calculatePrice({
+    required String programType,
+    required String duration,
+    String? couponCode,
+  }) {
+    return _remoteDataSource.calculatePrice(
+      programType: programType,
+      duration: duration,
+      couponCode: couponCode,
+    );
+  }
+
+  @override
   Future<void> submit(SubmitTrainingApplicationRequest request) {
     return _remoteDataSource.submit(request);
+  }
+
+  @override
+  Future<PaymentInitializationResult> initializePayment({
+    required String applicationId,
+    required String couponCode,
+  }) {
+    return _remoteDataSource.initializePayment(
+      applicationId: applicationId,
+      couponCode: couponCode,
+    );
+  }
+
+  @override
+  Future<PaymentVerificationResult> verifyPayment(String chargeId) {
+    return _remoteDataSource.verifyPayment(chargeId);
   }
 
   @override

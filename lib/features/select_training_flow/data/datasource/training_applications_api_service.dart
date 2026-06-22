@@ -21,6 +21,11 @@ abstract class TrainingApplicationsApiService {
     @Body() Map<String, dynamic> body,
   );
 
+  @POST('/api/Pricing/calculate')
+  Future<HttpResponse<dynamic>> calculatePrice(
+    @Body() PaymentPriceRequest body,
+  );
+
   @GET('/api/training-applications/available-programs')
   Future<HttpResponse<dynamic>> getAvailablePrograms({
     @Query('ProgramType') required String programType,
@@ -34,6 +39,16 @@ abstract class TrainingApplicationsApiService {
   @POST('/api/training-applications/submit')
   Future<HttpResponse<dynamic>> submit(
     @Body() SubmitTrainingApplicationRequest body,
+  );
+
+  @POST('/api/payments/initiate')
+  Future<HttpResponse<dynamic>> initializePayment(
+    @Body() InitializePaymentRequest body,
+  );
+
+  @GET('/api/payments/{chargeId}/verify')
+  Future<HttpResponse<dynamic>> verifyPayment(
+    @Path('chargeId') String chargeId,
   );
 
   @GET('/api/training-applications/dashboard')

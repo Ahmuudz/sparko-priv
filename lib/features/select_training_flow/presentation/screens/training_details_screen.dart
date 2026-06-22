@@ -74,6 +74,7 @@ class TrainingDetailsScreen extends StatelessWidget {
                     Expanded(child: _buildBody(context, state, l10n)),
                     if (state.details != null)
                       _TrainingDetailsActions(
+                        details: state.details!,
                         isCancelling:
                             state.status == TrainingDetailsStatus.cancelling,
                         onCancel: context
@@ -274,10 +275,12 @@ class _TrainingDetailsHeader extends StatelessWidget {
 
 class _TrainingDetailsActions extends StatelessWidget {
   const _TrainingDetailsActions({
+    required this.details,
     required this.isCancelling,
     required this.onCancel,
   });
 
+  final TrainingAcceptanceDetails details;
   final bool isCancelling;
   final VoidCallback onCancel;
 
@@ -289,7 +292,14 @@ class _TrainingDetailsActions extends StatelessWidget {
         Expanded(
           child: CustomButton(
             onPressed: () {
-              Navigator.of(context).pushNamed(AppRoutes.paymentDetails);
+              Navigator.of(context).pushNamed(
+                AppRoutes.paymentDetails,
+                arguments: PaymentDetailsArgs(
+                  applicationId: details.applicationId,
+                  programType: details.programType,
+                  duration: details.duration,
+                ),
+              );
             },
             text: l10n.trainingDetailsContinuePayment,
             textStyle: AppTextStyles.semiBold16(context).copyWith(

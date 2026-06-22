@@ -12,12 +12,16 @@ class PaymentSummaryCard extends StatelessWidget {
     required this.discountAmount,
     required this.finalAmount,
     required this.isCouponApplied,
+    this.currency = '﷼',
+    this.description = 'التدريب',
   });
 
   final double originalAmount;
   final double discountAmount;
   final double finalAmount;
   final bool isCouponApplied;
+  final String currency;
+  final String description;
 
   @override
   Widget build(BuildContext context) {
@@ -64,17 +68,17 @@ class PaymentSummaryCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'التدريب التعاوني (3 أشهر)',
-                    style: AppTextStyles.medium14(
-                      context,
-                    ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
+                    description,
+                    style: AppTextStyles.medium14(context).copyWith(
+                      color: AppColors.darkBlack.withValues(alpha: 0.5),
+                    ),
                   ),
 
                   Text(
-                    originalAmount.toStringAsFixed(0),
-                    style: AppTextStyles.medium14(
-                      context,
-                    ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
+                    _formatAmount(originalAmount),
+                    style: AppTextStyles.medium14(context).copyWith(
+                      color: AppColors.darkBlack.withValues(alpha: 0.5),
+                    ),
                   ),
                 ],
               ),
@@ -92,7 +96,7 @@ class PaymentSummaryCard extends StatelessWidget {
                       ).copyWith(color: AppColors.accent),
                     ),
                     Text(
-                      '${discountAmount.toStringAsFixed(1)}',
+                      _formatAmount(discountAmount),
                       style: AppTextStyles.semiBold11(
                         context,
                       ).copyWith(color: AppColors.accent),
@@ -117,7 +121,7 @@ class PaymentSummaryCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${finalAmount.toStringAsFixed(1)} ﷼',
+                    _formatAmount(finalAmount),
                     style: AppTextStyles.semiBold14(context).copyWith(
                       color: AppColors.darkBlack,
                       fontWeight: FontWeight.bold,
@@ -130,5 +134,13 @@ class PaymentSummaryCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _formatAmount(double amount) {
+    final formatted = amount % 1 == 0
+        ? amount.toStringAsFixed(0)
+        : amount.toStringAsFixed(2);
+    final suffix = currency.trim().isEmpty ? '﷼' : currency.trim();
+    return '$formatted $suffix';
   }
 }

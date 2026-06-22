@@ -68,6 +68,50 @@ class SubmitTrainingApplicationUseCase {
   }
 }
 
+class CalculatePaymentPriceUseCase {
+  const CalculatePaymentPriceUseCase(this._repository);
+
+  final TrainingApplicationsRepository _repository;
+
+  Future<PaymentPriceBreakdown> call({
+    required String programType,
+    required String duration,
+    String? couponCode,
+  }) {
+    return _repository.calculatePrice(
+      programType: programType,
+      duration: duration,
+      couponCode: couponCode,
+    );
+  }
+}
+
+class InitializePaymentUseCase {
+  const InitializePaymentUseCase(this._repository);
+
+  final TrainingApplicationsRepository _repository;
+
+  Future<PaymentInitializationResult> call({
+    required String applicationId,
+    required String couponCode,
+  }) {
+    return _repository.initializePayment(
+      applicationId: applicationId,
+      couponCode: couponCode,
+    );
+  }
+}
+
+class VerifyPaymentUseCase {
+  const VerifyPaymentUseCase(this._repository);
+
+  final TrainingApplicationsRepository _repository;
+
+  Future<PaymentVerificationResult> call(String chargeId) {
+    return _repository.verifyPayment(chargeId);
+  }
+}
+
 class GetTrainingDashboardUseCase {
   const GetTrainingDashboardUseCase(this._repository);
 

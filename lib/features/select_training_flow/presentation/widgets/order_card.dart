@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/svg_icon.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard({
@@ -19,6 +21,7 @@ class OrderCard extends StatelessWidget {
     this.onButtonClick,
     this.reasonText,
     this.onTap,
+    this.isGrouped = false,
   });
 
   final String title;
@@ -34,97 +37,83 @@ class OrderCard extends StatelessWidget {
   final VoidCallback? onButtonClick;
   final String? reasonText;
   final VoidCallback? onTap;
+  final bool isGrouped;
 
-  bool get _hasExpandedContent {
-    return recommendationText != null ||
-        messageText != null ||
-        buttonText != null ||
-        reasonText != null;
-  }
+  bool get _isAcceptedVariant =>
+      messageText != null && buttonText != null;
+
+  bool get _isRejectedVariant => reasonText != null && reasonText!.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
-    final card = Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.offWhite),
-      ),
-      child: _hasExpandedContent
-          ? _ExpandedStatusCard(
-              title: title,
-              subtitle: subtitle,
-              initials: initials,
-              statusLabel: statusLabel,
-              statusColor: statusColor,
-              statusBackgroundColor: statusBackgroundColor,
-              borderColor: borderColor,
-              recommendationText: recommendationText,
-              messageText: messageText,
-              buttonText: buttonText,
-              onButtonClick: onButtonClick,
-              reasonText: reasonText,
-            )
-          : _CompactStatusCard(
-              title: title,
-              subtitle: subtitle,
-              initials: initials,
-              statusLabel: statusLabel,
-              statusColor: statusColor,
-              statusBackgroundColor: statusBackgroundColor,
+    final Widget cardChild = _buildVariant(context);
+
+    final Widget child = isGrouped
+        ? cardChild
+        : Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: AppColors.offWhite, width: 1.w),
             ),
-    );
+            child: cardChild,
+          );
 
     if (onTap == null) {
-      return card;
+      return child;
     }
 
-    return GestureDetector(onTap: onTap, child: card);
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: child,
+    );
   }
-}
 
-class _CompactStatusCard extends StatelessWidget {
-  const _CompactStatusCard({
-    required this.title,
-    required this.subtitle,
-    required this.initials,
-    required this.statusLabel,
-    required this.statusColor,
-    required this.statusBackgroundColor,
-  });
+  Widget _buildVariant(BuildContext context) {
+    if (_isAcceptedVariant) {
+      return _AcceptedOrderCard(
+        title: title,
+        subtitle: subtitle,
+        initials: initials,
+        statusLabel: statusLabel,
+        statusColor: statusColor,
+        statusBackgroundColor: statusBackgroundColor,
+        borderColor: borderColor,
+        recommendationText: recommendationText,
+        messageText: messageText!,
+        buttonText: buttonText!,
+        onButtonClick: onButtonClick,
+      );
+    }
 
-  final String title;
-  final String subtitle;
-  final String initials;
-  final String statusLabel;
-  final Color statusColor;
-  final Color statusBackgroundColor;
+    if (_isRejectedVariant) {
+      return _RejectedOrderCard(
+        title: title,
+        subtitle: subtitle,
+        initials: initials,
+        statusLabel: statusLabel,
+        statusColor: statusColor,
+        statusBackgroundColor: statusBackgroundColor,
+        reasonText: reasonText!,
+      );
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        _InitialsBox(initials: initials),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: _OrderTitle(title: title, subtitle: subtitle),
-        ),
-        SizedBox(width: 12.w),
-        _StatusChip(
-          label: statusLabel,
-          color: statusColor,
-          backgroundColor: statusBackgroundColor,
-        ),
-      ],
+    return _PendingOrderCard(
+      title: title,
+      subtitle: subtitle,
+      initials: initials,
+      statusLabel: statusLabel,
+      statusColor: statusColor,
+      statusBackgroundColor: statusBackgroundColor,
     );
   }
 }
 
-class _ExpandedStatusCard extends StatelessWidget {
-  const _ExpandedStatusCard({
+class _AcceptedOrderCard extends StatelessWidget {
+  const _AcceptedOrderCard({
     required this.title,
     required this.subtitle,
     required this.initials,
@@ -133,10 +122,9 @@ class _ExpandedStatusCard extends StatelessWidget {
     required this.statusBackgroundColor,
     required this.borderColor,
     this.recommendationText,
-    this.messageText,
-    this.buttonText,
-    this.onButtonClick,
-    this.reasonText,
+    required this.messageText,
+    required this.buttonText,
+    required this.onButtonClick,
   });
 
   final String title;
@@ -147,18 +135,17 @@ class _ExpandedStatusCard extends StatelessWidget {
   final Color statusBackgroundColor;
   final Color borderColor;
   final String? recommendationText;
-  final String? messageText;
-  final String? buttonText;
+  final String messageText;
+  final String buttonText;
   final VoidCallback? onButtonClick;
-  final String? reasonText;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (recommendationText != null) ...[
+        if (recommendationText != null && recommendationText!.isNotEmpty) ...[
           _InlineBanner(
             text: recommendationText!,
             color: statusColor,
@@ -166,75 +153,197 @@ class _ExpandedStatusCard extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
         ],
-        Container(
-          padding: EdgeInsets.all(17.w),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(24.r),
-            border: Border.all(color: borderColor),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  _StatusChip(
-                    label: statusLabel,
-                    color: statusColor,
-                    backgroundColor: statusBackgroundColor,
+              _AcceptedStateIcon(color: statusColor),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Container(
+                  padding: EdgeInsets.all(17.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(24.r),
+                    border: Border.all(color: borderColor, width: 1.w),
                   ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: _OrderTitle(title: title, subtitle: subtitle),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _InitialsBox(
+                            initials: initials,
+                            size: 40.w,
+                            borderRadius: 12.r,
+                          ),
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: _OrderTitle(
+                              title: title,
+                              subtitle: subtitle,
+                            ),
+                          ),
+                          SizedBox(width: 12.w),
+                          _StatusChip(
+                            label: statusLabel,
+                            color: statusColor,
+                            backgroundColor: statusBackgroundColor,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 12.h),
+                      Text(
+                        messageText,
+                        textAlign: TextAlign.right,
+                        style: AppTextStyles.medium14(
+                          context,
+                        ).copyWith(color: statusColor, fontWeight: FontWeight.bold),
+                      ),
+                      SizedBox(height: 8.h),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          onPressed: onButtonClick,
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: statusColor, width: 1.w),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            minimumSize: Size.fromHeight(45.h),
+                          ),
+                          child: Text(
+                            buttonText,
+                            style: AppTextStyles.semiBold14(
+                              context,
+                            ).copyWith(color: statusColor, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(width: 12.w),
-                  _InitialsBox(initials: initials),
-                ],
+                ),
               ),
-              if (messageText != null) ...[
-                SizedBox(height: 12.h),
-                Text(
-                  messageText!,
-                  textAlign: TextAlign.right,
-                  style: AppTextStyles.medium14(
-                    context,
-                  ).copyWith(color: statusColor),
-                ),
-              ],
-              if (buttonText != null) ...[
-                SizedBox(height: 8.h),
-                OutlinedButton(
-                  onPressed: onButtonClick,
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: statusColor),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14.r),
-                    ),
-                    padding: EdgeInsets.symmetric(vertical: 12.h),
-                  ),
-                  child: Text(
-                    buttonText!,
-                    style: AppTextStyles.semiBold14(
-                      context,
-                    ).copyWith(color: statusColor),
-                  ),
-                ),
-              ],
-              if (reasonText != null) ...[
-                SizedBox(height: 12.h),
-                _InlineBanner(
-                  text: reasonText!,
-                  color: statusColor,
-                  backgroundColor: statusBackgroundColor,
-                ),
-              ],
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class _PendingOrderCard extends StatelessWidget {
+  const _PendingOrderCard({
+    required this.title,
+    required this.subtitle,
+    required this.initials,
+    required this.statusLabel,
+    required this.statusColor,
+    required this.statusBackgroundColor,
+  });
+
+  final String title;
+  final String subtitle;
+  final String initials;
+  final String statusLabel;
+  final Color statusColor;
+  final Color statusBackgroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Container(
+        padding: EdgeInsets.all(17.w),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: AppColors.offWhite, width: 1.w),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _InitialsBox(initials: initials, size: 60.w, borderRadius: 14.r),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: _OrderTitle(title: title, subtitle: subtitle),
+            ),
+            SizedBox(width: 12.w),
+            _StatusChip(
+              label: statusLabel,
+              color: statusColor,
+              backgroundColor: statusBackgroundColor,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RejectedOrderCard extends StatelessWidget {
+  const _RejectedOrderCard({
+    required this.title,
+    required this.subtitle,
+    required this.initials,
+    required this.statusLabel,
+    required this.statusColor,
+    required this.statusBackgroundColor,
+    required this.reasonText,
+  });
+
+  final String title;
+  final String subtitle;
+  final String initials;
+  final String statusLabel;
+  final Color statusColor;
+  final Color statusBackgroundColor;
+  final String reasonText;
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Container(
+        padding: EdgeInsets.all(17.w),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: AppColors.offWhite, width: 1.w),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _InitialsBox(initials: initials, size: 60.w, borderRadius: 14.r),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: _OrderTitle(title: title, subtitle: subtitle),
+                ),
+                SizedBox(width: 12.w),
+                _StatusChip(
+                  label: statusLabel,
+                  color: statusColor,
+                  backgroundColor: statusBackgroundColor,
+                ),
+              ],
+            ),
+            SizedBox(height: 12.h),
+            _InlineBanner(
+              text: reasonText,
+              color: const Color(0xFF64748B),
+              backgroundColor: AppColors.gray1,
+              fontSize: 12.sp,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -253,17 +362,21 @@ class _OrderTitle extends StatelessWidget {
       children: [
         Text(
           title,
-          textAlign: TextAlign.start,
+          textAlign: TextAlign.right,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.semiBold16(
             context,
-          ).copyWith(color: AppColors.darkBlack, height: 1.4),
+          ).copyWith(
+            color: AppColors.darkBlack,
+            height: 1.75,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         SizedBox(height: 4.h),
         Text(
           subtitle,
-          textAlign: TextAlign.start,
+          textAlign: TextAlign.right,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.regular12(context).copyWith(
@@ -277,20 +390,26 @@ class _OrderTitle extends StatelessWidget {
 }
 
 class _InitialsBox extends StatelessWidget {
-  const _InitialsBox({required this.initials});
+  const _InitialsBox({
+    required this.initials,
+    required this.size,
+    required this.borderRadius,
+  });
 
   final String initials;
+  final double size;
+  final double borderRadius;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 48.w,
-      height: 48.w,
+      width: size,
+      height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.gray4.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.gray3),
+        borderRadius: BorderRadius.circular(borderRadius),
+        border: Border.all(color: AppColors.gray3, width: 1.w),
       ),
       child: Text(
         initials,
@@ -299,7 +418,10 @@ class _InitialsBox extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: AppTextStyles.semiBold14(
           context,
-        ).copyWith(color: AppColors.darkBlack),
+        ).copyWith(
+          color: AppColors.darkBlack,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -330,7 +452,12 @@ class _StatusChip extends StatelessWidget {
         textAlign: TextAlign.center,
         style: AppTextStyles.semiBold14(
           context,
-        ).copyWith(color: color, fontSize: 12.sp, letterSpacing: 0.2),
+        ).copyWith(
+          color: color,
+          fontSize: 12.sp,
+          letterSpacing: 0.2,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -341,11 +468,13 @@ class _InlineBanner extends StatelessWidget {
     required this.text,
     required this.color,
     required this.backgroundColor,
+    this.fontSize,
   });
 
   final String text;
   final Color color;
   final Color backgroundColor;
+  final double? fontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -359,7 +488,43 @@ class _InlineBanner extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.right,
-        style: AppTextStyles.medium14(context).copyWith(color: color),
+        style: AppTextStyles.medium14(context).copyWith(
+          color: color,
+          fontSize: fontSize,
+        ),
+      ),
+    );
+  }
+}
+
+class _AcceptedStateIcon extends StatelessWidget {
+  const _AcceptedStateIcon({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 56.w,
+      height: 56.w,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            blurRadius: 1.5.r,
+            offset: Offset(0, 1.h),
+          ),
+        ],
+      ),
+      child: Center(
+        child: SvgIcon(
+          asset: AppAssets.tickCircle,
+          width: 24.w,
+          height: 24.w,
+          color: AppColors.white,
+        ),
       ),
     );
   }

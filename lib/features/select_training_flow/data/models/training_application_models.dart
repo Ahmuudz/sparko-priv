@@ -398,3 +398,140 @@ class TrainingAcceptanceDetailsArgs {
 
   final String applicationId;
 }
+
+class PaymentDetailsArgs {
+  const PaymentDetailsArgs({
+    required this.applicationId,
+    required this.programType,
+    required this.duration,
+  });
+
+  final String applicationId;
+  final String programType;
+  final String duration;
+}
+
+class PaymentPriceRequest {
+  const PaymentPriceRequest({
+    required this.programType,
+    required this.duration,
+    this.couponCode,
+  });
+
+  final String programType;
+  final String duration;
+  final String? couponCode;
+
+  Map<String, dynamic> toJson() {
+    final trimmedCoupon = couponCode?.trim();
+    return <String, dynamic>{
+      'programType': programType,
+      'duration': duration,
+      if (trimmedCoupon != null && trimmedCoupon.isNotEmpty)
+        'couponCode': trimmedCoupon,
+    };
+  }
+}
+
+class PaymentPriceBreakdown {
+  const PaymentPriceBreakdown({
+    required this.programType,
+    required this.duration,
+    required this.currency,
+    required this.originalPrice,
+    required this.discount,
+    required this.finalPrice,
+  });
+
+  final String programType;
+  final String duration;
+  final String currency;
+  final double originalPrice;
+  final double discount;
+  final double finalPrice;
+
+  factory PaymentPriceBreakdown.fromJson(Map<String, dynamic> json) {
+    return PaymentPriceBreakdown(
+      programType: json['programType'] as String? ?? '',
+      duration: json['duration'] as String? ?? '',
+      currency: json['currency'] as String? ?? '',
+      originalPrice: _doubleFromJson(json['originalPrice']),
+      discount: _doubleFromJson(json['discount']),
+      finalPrice: _doubleFromJson(json['finalPrice']),
+    );
+  }
+}
+
+class InitializePaymentRequest {
+  const InitializePaymentRequest({
+    required this.applicationId,
+    required this.couponCode,
+  });
+
+  final String applicationId;
+  final String couponCode;
+
+  Map<String, dynamic> toJson() {
+    final trimmedCoupon = couponCode.trim();
+    return <String, dynamic>{
+      'applicationId': applicationId,
+      if (trimmedCoupon.isNotEmpty) 'couponCode': trimmedCoupon,
+    };
+  }
+}
+
+class PaymentInitializationResult {
+  const PaymentInitializationResult({
+    required this.invoiceNumber,
+    required this.checkoutUrl,
+  });
+
+  final String invoiceNumber;
+  final String checkoutUrl;
+
+  factory PaymentInitializationResult.fromJson(Map<String, dynamic> json) {
+    return PaymentInitializationResult(
+      invoiceNumber: json['invoiceNumber'] as String? ?? '',
+      checkoutUrl: json['checkoutUrl'] as String? ?? '',
+    );
+  }
+}
+
+class PaymentVerificationResult {
+  const PaymentVerificationResult({
+    required this.tapChargeId,
+    required this.status,
+    required this.amount,
+    required this.currency,
+    required this.invoiceNumber,
+    required this.isCaptured,
+  });
+
+  final String tapChargeId;
+  final String status;
+  final double amount;
+  final String currency;
+  final String invoiceNumber;
+  final bool isCaptured;
+
+  factory PaymentVerificationResult.fromJson(Map<String, dynamic> json) {
+    return PaymentVerificationResult(
+      tapChargeId: json['tapChargeId'] as String? ?? '',
+      status: json['status'] as String? ?? '',
+      amount: _doubleFromJson(json['amount']),
+      currency: json['currency'] as String? ?? '',
+      invoiceNumber: json['invoiceNumber'] as String? ?? '',
+      isCaptured: json['isCaptured'] as bool? ?? false,
+    );
+  }
+}
+
+double _doubleFromJson(Object? value) {
+  if (value is num) {
+    return value.toDouble();
+  }
+  if (value is String) {
+    return double.tryParse(value) ?? 0;
+  }
+  return 0;
+}

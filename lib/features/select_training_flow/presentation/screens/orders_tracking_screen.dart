@@ -24,68 +24,156 @@ class OrdersTrackingScreen extends StatelessWidget {
       )..loadDashboard(),
       child: Scaffold(
         backgroundColor: AppColors.gray1,
-        body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-
-              children: [
-                SizedBox(height: 24.h),
-                Center(
-                  child: Text(
-                    'متابعة الطلبات',
-                    style: AppTextStyles.semiBold20(
-                      context,
-                    ).copyWith(color: AppColors.darkBlack),
+        body: Directionality(
+          textDirection: TextDirection.rtl,
+          child: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 24.h),
+                  Center(
+                    child: Text(
+                      'متابعة الطلبات',
+                      style: AppTextStyles.semiBold20(
+                        context,
+                      ).copyWith(
+                        color: AppColors.darkBlack,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                ),
-                SizedBox(height: 24.h),
-                Text(
-                  'حالة طلباتك',
-                  style: AppTextStyles.semiBold16(
-                    context,
-                  ).copyWith(color: AppColors.darkBlack),
-                ),
-                SizedBox(height: 12.h),
-                Expanded(
-                  child: BlocBuilder<OrdersTrackingCubit, OrdersTrackingState>(
-                    builder: (context, state) {
-                      if (state.status == OrdersTrackingStatus.loading) {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                      if (state.status == OrdersTrackingStatus.error) {
-                        return Center(
-                          child: Text(
-                            state.message ?? 'تعذر تحميل حالة الطلبات.',
-                            textAlign: TextAlign.center,
+                  SizedBox(height: 24.h),
+                  Text(
+                    'حالة طلباتك',
+                    style: AppTextStyles.semiBold16(
+                      context,
+                    ).copyWith(
+                      color: AppColors.darkBlack,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  Expanded(
+                    child: BlocBuilder<OrdersTrackingCubit, OrdersTrackingState>(
+                      builder: (context, state) {
+                        if (state.status == OrdersTrackingStatus.loading) {
+                          return const Center(child: CircularProgressIndicator());
+                        }
+                        if (state.status == OrdersTrackingStatus.error) {
+                          return Center(
+                            child: Text(
+                              state.message ?? 'تعذر تحميل حالة الطلبات.',
+                              textAlign: TextAlign.center,
+                            ),
+                          );
+                        }
+                        final preferences =
+                            state.dashboard?.preferences ??
+                            const <TrainingPreference>[];
+                        if (preferences.isEmpty) {
+                          return const Center(
+                            child: Text('لا توجد طلبات حالياً.'),
+                          );
+                        }
+
+                        // Split preferences into accepted and other
+                        final acceptedPreferences = preferences
+                            .where((p) =>
+                                p.status == PreferenceStatus.approved ||
+                                p.status == PreferenceStatus.pendingPayment)
+                            .toList();
+
+                        final otherPreferences = preferences
+                            .where((p) =>
+                                p.status == PreferenceStatus.pending ||
+                                p.status == PreferenceStatus.rejected)
+                            .toList();
+
+                        return SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          padding: EdgeInsets.only(bottom: 120.h),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Render accepted preferences (each is not grouped, gets its own box)
+                              if (acceptedPreferences.isNotEmpty) ...[
+                                ...acceptedPreferences.map((pref) {
+                                  return Padding(
+                                    padding: EdgeInsets.only(bottom: 12.h),
+                                    child: _PreferenceCard(
+                                      applicationId:
+                                          state.dashboard?.applicationId ?? '',
+                                      preference: pref,
+                                      isGrouped: false,
+                                    ),
+                                  );
+                                }),
+                              ],
+
+                              // Divider if both accepted and other preferences exist
+                              if (acceptedPreferences.isNotEmpty &&
+                                  otherPreferences.isNotEmpty) ...[
+                                Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 24.h),
+                                  child: Container(
+                                    height: 2.h,
+                                    color: AppColors.gray3,
+                                  ),
+                                ),
+                              ],
+
+                              // Render other preferences grouped in a single container
+                              if (otherPreferences.isNotEmpty) ...[
+                                Container(
+                                  width: double.infinity,
+                                  padding: EdgeInsets.all(16.w),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white,
+                                    borderRadius: BorderRadius.circular(16.r),
+                                    border: Border.all(
+                                      color: AppColors.offWhite,
+                                      width: 1.w,
+                                    ),
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      ...otherPreferences
+                                          .asMap()
+                                          .entries
+                                          .map((entry) {
+                                        final index = entry.key;
+                                        final pref = entry.value;
+                                        return Padding(
+                                          padding: EdgeInsets.only(
+                                            bottom: index ==
+                                                    otherPreferences.length - 1
+                                                ? 0
+                                                : 12.h,
+                                          ),
+                                          child: _PreferenceCard(
+                                            applicationId:
+                                                state.dashboard?.applicationId ??
+                                                    '',
+                                            preference: pref,
+                                            isGrouped: true,
+                                          ),
+                                        );
+                                      }),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         );
-                      }
-                      final preferences =
-                          state.dashboard?.preferences ??
-                          const <TrainingPreference>[];
-                      if (preferences.isEmpty) {
-                        return const Center(
-                          child: Text('لا توجد طلبات حالياً.'),
-                        );
-                      }
-                      return ListView.separated(
-                        physics: const BouncingScrollPhysics(),
-                        padding: EdgeInsets.only(bottom: 120.h),
-                        itemBuilder: (context, index) {
-                          return _PreferenceCard(
-                            applicationId: state.dashboard?.applicationId ?? '',
-                            preference: preferences[index],
-                          );
-                        },
-                        separatorBuilder: (_, _) => SizedBox(height: 12.h),
-                        itemCount: preferences.length,
-                      );
-                    },
+                      },
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -98,10 +186,12 @@ class _PreferenceCard extends StatelessWidget {
   const _PreferenceCard({
     required this.applicationId,
     required this.preference,
+    this.isGrouped = false,
   });
 
   final String applicationId;
   final TrainingPreference preference;
+  final bool isGrouped;
 
   @override
   Widget build(BuildContext context) {
@@ -122,6 +212,7 @@ class _PreferenceCard extends StatelessWidget {
       buttonText: style.showDetailsButton ? 'عرض التفاصيل' : null,
       onButtonClick: () => _openDetails(context),
       onTap: style.showDetailsButton ? () => _openDetails(context) : null,
+      isGrouped: isGrouped,
     );
   }
 

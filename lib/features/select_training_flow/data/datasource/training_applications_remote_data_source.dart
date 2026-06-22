@@ -19,6 +19,12 @@ abstract class TrainingApplicationsRemoteDataSource {
     required ProgramDuration requestedDuration,
   });
 
+  Future<PaymentPriceBreakdown> calculatePrice({
+    required String programType,
+    required String duration,
+    String? couponCode,
+  });
+
   Future<AvailableProgramsPage> getAvailablePrograms({
     required TrainingProgramType programType,
     required String specialization,
@@ -29,6 +35,13 @@ abstract class TrainingApplicationsRemoteDataSource {
   });
 
   Future<void> submit(SubmitTrainingApplicationRequest request);
+
+  Future<PaymentInitializationResult> initializePayment({
+    required String applicationId,
+    required String couponCode,
+  });
+
+  Future<PaymentVerificationResult> verifyPayment(String chargeId);
 
   Future<TrainingDashboard> getDashboard();
 
@@ -109,8 +122,52 @@ class TrainingApplicationsRemoteDataSourceImpl
   }
 
   @override
+  Future<PaymentPriceBreakdown> calculatePrice({
+    required String programType,
+    required String duration,
+    String? couponCode,
+  }) async {
+    final data = await _requestDirectMap(
+      () => _apiService.calculatePrice(
+        PaymentPriceRequest(
+          programType: programType,
+          duration: duration,
+          couponCode: couponCode,
+        ),
+      ),
+    );
+    return PaymentPriceBreakdown.fromJson(data);
+  }
+
+  @override
   Future<void> submit(SubmitTrainingApplicationRequest request) async {
     await _request(() => _apiService.submit(request));
+  }
+
+  @override
+  Future<PaymentInitializationResult> initializePayment({
+    required String applicationId,
+    required String couponCode,
+  }) async {
+    final response = await _request(
+      () => _apiService.initializePayment(
+        InitializePaymentRequest(
+          applicationId: applicationId,
+          couponCode: couponCode,
+        ),
+      ),
+    );
+    return PaymentInitializationResult.fromJson(
+      _requireData(response, 'Empty payment initialization payload'),
+    );
+  }
+
+  @override
+  Future<PaymentVerificationResult> verifyPayment(String chargeId) async {
+    final response = await _request(() => _apiService.verifyPayment(chargeId));
+    return PaymentVerificationResult.fromJson(
+      _requireData(response, 'Empty payment verification payload'),
+    );
   }
 
   @override
@@ -149,6 +206,33 @@ class TrainingApplicationsRemoteDataSourceImpl
       );
       envelope.ensureSuccess();
       return envelope;
+    } on DioException catch (error) {
+      final mappedError = error.error;
+      if (mappedError is AppException) {
+        throw mappedError;
+      }
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> _requestDirectMap(
+    Future<HttpResponse<dynamic>> Function() call,
+  ) async {
+    try {
+      final response = await call();
+      final body = response.data;
+      if (body is! Map<String, dynamic>) {
+        throw const ServerException('Unexpected response format');
+      }
+      if (body.containsKey('isSuccess')) {
+        final envelope = ApiResponseModel.fromJsonMap(
+          body,
+          httpStatus: response.response.statusCode ?? 0,
+        );
+        envelope.ensureSuccess();
+        return _requireData(envelope, 'Empty response payload');
+      }
+      return body;
     } on DioException catch (error) {
       final mappedError = error.error;
       if (mappedError is AppException) {

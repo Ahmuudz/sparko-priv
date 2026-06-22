@@ -23,7 +23,20 @@ abstract class TrainingApplicationsRepository {
     int pageSize,
   });
 
+  Future<PaymentPriceBreakdown> calculatePrice({
+    required String programType,
+    required String duration,
+    String? couponCode,
+  });
+
   Future<void> submit(SubmitTrainingApplicationRequest request);
+
+  Future<PaymentInitializationResult> initializePayment({
+    required String applicationId,
+    required String couponCode,
+  });
+
+  Future<PaymentVerificationResult> verifyPayment(String chargeId);
 
   Future<TrainingDashboard> getDashboard();
 

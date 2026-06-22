@@ -135,6 +135,15 @@ Future<void> configureDependencies() async {
     () =>
         SubmitTrainingApplicationUseCase(sl<TrainingApplicationsRepository>()),
   );
+  sl.registerLazySingleton<CalculatePaymentPriceUseCase>(
+    () => CalculatePaymentPriceUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<InitializePaymentUseCase>(
+    () => InitializePaymentUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<VerifyPaymentUseCase>(
+    () => VerifyPaymentUseCase(sl<TrainingApplicationsRepository>()),
+  );
   sl.registerLazySingleton<GetTrainingDashboardUseCase>(
     () => GetTrainingDashboardUseCase(sl<TrainingApplicationsRepository>()),
   );

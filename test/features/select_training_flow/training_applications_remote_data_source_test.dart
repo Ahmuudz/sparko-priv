@@ -81,11 +81,60 @@ void main() {
         completes,
       );
     });
+
+    test('calculates payment price with request body', () async {
+      final apiService = _TrainingApplicationsApiServiceFake();
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(apiService);
+
+      final price = await dataSource.calculatePrice(
+        programType: 'Cooperative',
+        duration: 'OneMonth',
+        couponCode: 'SPARKO15',
+      );
+
+      expect(price.finalPrice, 1020);
+      expect(apiService.lastPriceRequest?.toJson(), <String, dynamic>{
+        'programType': 'Cooperative',
+        'duration': 'OneMonth',
+        'couponCode': 'SPARKO15',
+      });
+    });
+
+    test('initializes payment with request body', () async {
+      final apiService = _TrainingApplicationsApiServiceFake();
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(apiService);
+
+      final result = await dataSource.initializePayment(
+        applicationId: 'application-1',
+        couponCode: 'SPARKO15',
+      );
+
+      expect(result.invoiceNumber, 'INV-12345');
+      expect(result.checkoutUrl, 'https://checkout.tap.company');
+      expect(apiService.lastInitializeRequest?.toJson(), <String, dynamic>{
+        'applicationId': 'application-1',
+        'couponCode': 'SPARKO15',
+      });
+    });
+
+    test('verifies payment with charge path parameter', () async {
+      final apiService = _TrainingApplicationsApiServiceFake();
+      final dataSource = TrainingApplicationsRemoteDataSourceImpl(apiService);
+
+      final result = await dataSource.verifyPayment('chg_TS07A542023');
+
+      expect(result.isCaptured, isTrue);
+      expect(apiService.lastVerifiedChargeId, 'chg_TS07A542023');
+    });
   });
 }
 
 class _TrainingApplicationsApiServiceFake
     implements TrainingApplicationsApiService {
+  PaymentPriceRequest? lastPriceRequest;
+  InitializePaymentRequest? lastInitializeRequest;
+  String? lastVerifiedChargeId;
+
   @override
   Future<HttpResponse<dynamic>> getAvailablePrograms({
     required String programType,
@@ -180,6 +229,57 @@ class _TrainingApplicationsApiServiceFake
       'isSuccess': true,
       'message': 'Success',
       'data': 'Cancelled',
+      'errors': null,
+      'statusCode': 200,
+      'errorCode': null,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> calculatePrice(PaymentPriceRequest body) async {
+    lastPriceRequest = body;
+    return _response(<String, dynamic>{
+      'programType': body.programType,
+      'duration': body.duration,
+      'currency': 'SAR',
+      'originalPrice': 1200,
+      'discount': 180,
+      'finalPrice': 1020,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> initializePayment(
+    InitializePaymentRequest body,
+  ) async {
+    lastInitializeRequest = body;
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': <String, dynamic>{
+        'invoiceNumber': 'INV-12345',
+        'checkoutUrl': 'https://checkout.tap.company',
+      },
+      'errors': null,
+      'statusCode': 200,
+      'errorCode': null,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> verifyPayment(String chargeId) async {
+    lastVerifiedChargeId = chargeId;
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': <String, dynamic>{
+        'tapChargeId': chargeId,
+        'status': 'CAPTURED',
+        'amount': 1200,
+        'currency': 'SAR',
+        'invoiceNumber': 'INV-12345',
+        'isCaptured': true,
+      },
       'errors': null,
       'statusCode': 200,
       'errorCode': null,
