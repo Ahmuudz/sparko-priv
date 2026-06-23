@@ -94,6 +94,24 @@ class ApiResponseModel<T> {
     );
   }
 
+  static ApiResponseModel<List<String>> fromJsonList(
+    dynamic responseBody, {
+    required int httpStatus,
+  }) {
+    if (responseBody is! Map<String, dynamic>) {
+      throw const ServerException('Unexpected response format');
+    }
+    final dataRaw = responseBody['data'];
+    return ApiResponseModel<List<String>>(
+      isSuccess: responseBody['isSuccess'] as bool? ?? false,
+      message: responseBody['message'] as String? ?? '',
+      data: dataRaw is List ? dataRaw.map((e) => e.toString()).toList() : null,
+      errors: _stringList(responseBody['errors']),
+      statusCode: responseBody['statusCode'] as int? ?? httpStatus,
+    );
+  }
+
+
   void ensureSuccess() {
     if (isSuccess) {
       return;

@@ -42,6 +42,10 @@ import 'package:sparko/features/profile/presentation/pages/create_ticket_screen.
 import 'package:sparko/features/profile/presentation/pages/ticket_details_screen.dart';
 import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
 import 'package:sparko/features/select_training_flow/presentation/models/training_program_selection.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sparko/core/di/injection_container.dart';
+import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
 
 /// Centralized route names and route generation.
 class AppRoutes {
@@ -181,21 +185,45 @@ class AppRoutes {
               TaskSubmissionScreen(task: settings.arguments as TaskItem),
         );
       case dailyTasksList:
+        final initialProgramName = settings.arguments as String?;
         return MaterialPageRoute<void>(
-          builder: (_) =>
-              DailyTasksListScreen(programName: settings.arguments as String?),
+          builder: (_) => BlocProvider<DailyTasksListCubit>(
+            create: (_) => sl<DailyTasksListCubit>(param1: initialProgramName)..load(),
+            child: DailyTasksListScreen(programName: initialProgramName),
+          ),
         );
       case dayTasks:
         final args = settings.arguments as Map<String, dynamic>;
+        final programId = args['programId'] as String? ?? '';
+        final rawDate = args['rawDate'] as String? ?? '';
         return MaterialPageRoute<void>(
-          builder: (_) => DayTasksScreen(
-            dayName: args['dayName'] as String,
-            date: args['date'] as String,
-            isEvaluated: args['isEvaluated'] as bool? ?? false,
+          builder: (_) => BlocProvider<DayTimelineCubit>(
+            create: (_) => sl<DayTimelineCubit>(
+              param1: <String, String>{
+                'programId': programId,
+                'targetDate': rawDate,
+              },
+            )..load(),
+            child: DayTasksScreen(
+              dayName: args['dayName'] as String,
+              date: args['date'] as String,
+            ),
           ),
         );
       case dayEvaluation:
         final args = settings.arguments as Map<String, dynamic>;
+        final cubit = args['cubit'] as DayTimelineCubit?;
+        if (cubit != null) {
+          return MaterialPageRoute<void>(
+            builder: (_) => BlocProvider<DayTimelineCubit>.value(
+              value: cubit,
+              child: DayEvaluationScreen(
+                dayName: args['dayName'] as String,
+                date: args['date'] as String,
+              ),
+            ),
+          );
+        }
         return MaterialPageRoute<void>(
           builder: (_) => DayEvaluationScreen(
             dayName: args['dayName'] as String,
