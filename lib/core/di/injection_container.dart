@@ -27,6 +27,14 @@ import 'package:sparko/features/select_training_flow/data/datasource/training_ap
 import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
 import 'package:sparko/features/select_training_flow/domain/repository/training_applications_repository.dart';
 import 'package:sparko/features/select_training_flow/domain/usecases/training_application_usecases.dart';
+import 'package:sparko/features/tasks/data/datasource/tasks_api_service.dart';
+import 'package:sparko/features/tasks/data/datasource/tasks_remote_data_source.dart';
+import 'package:sparko/features/tasks/data/repository/tasks_repository_impl.dart';
+import 'package:sparko/features/tasks/domain/repository/tasks_repository.dart';
+import 'package:sparko/features/tasks/domain/usecases/get_tasks_history_days_usecase.dart';
+import 'package:sparko/features/tasks/domain/usecases/get_day_timeline_usecase.dart';
+import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -154,5 +162,35 @@ Future<void> configureDependencies() async {
   );
   sl.registerLazySingleton<CancelTrainingAcceptanceUseCase>(
     () => CancelTrainingAcceptanceUseCase(sl<TrainingApplicationsRepository>()),
+  );
+
+  // Tasks Feature
+  sl.registerLazySingleton<TasksApiService>(() => TasksApiService(sl<Dio>()));
+  sl.registerLazySingleton<TasksRemoteDataSource>(
+    () => TasksRemoteDataSourceImpl(sl<TasksApiService>()),
+  );
+  sl.registerLazySingleton<TasksRepository>(
+    () => TasksRepositoryImpl(sl<TasksRemoteDataSource>()),
+  );
+  sl.registerLazySingleton<GetTasksHistoryDaysUseCase>(
+    () => GetTasksHistoryDaysUseCase(sl<TasksRepository>()),
+  );
+  sl.registerFactoryParam<DailyTasksListCubit, String?, void>(
+    (initialProgramName, _) => DailyTasksListCubit(
+      getHistoryDaysUseCase: sl<GetTasksHistoryDaysUseCase>(),
+      getDashboardUseCase: sl<GetTrainingDashboardUseCase>(),
+      getAcceptanceDetailsUseCase: sl<GetTrainingAcceptanceDetailsUseCase>(),
+      initialProgramName: initialProgramName,
+    ),
+  );
+  sl.registerLazySingleton<GetDayTimelineUseCase>(
+    () => GetDayTimelineUseCase(sl<TasksRepository>()),
+  );
+  sl.registerFactoryParam<DayTimelineCubit, Map<String, String>, void>(
+    (params, _) => DayTimelineCubit(
+      getTimelineUseCase: sl<GetDayTimelineUseCase>(),
+      programId: params?['programId'] ?? '',
+      targetDate: params?['targetDate'] ?? '',
+    ),
   );
 }

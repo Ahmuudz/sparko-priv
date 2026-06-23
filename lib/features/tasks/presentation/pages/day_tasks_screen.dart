@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/features/dashboard/presentation/widgets/custom_floating_nav_bar.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/core/widgets/custom_check_radio.dart';
+import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/day_timeline_state.dart';
+import 'package:sparko/features/tasks/data/models/timeline_models.dart';
+import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class DayTasksScreen extends StatelessWidget {
@@ -20,54 +26,29 @@ class DayTasksScreen extends StatelessWidget {
   final String date;
   final bool isEvaluated;
 
-  List<Map<String, dynamic>> _getTasksData(BuildContext context) {
-    return [
-      {
-        'id': '1',
-        'badge': '(1)',
-        'title': S.of(context).task1Title,
-        'time': S.of(context).task1Time,
-        'category': S.of(context).task1Category,
-        'isCompleted': true,
-      },
-      {
-        'id': '2',
-        'badge': '(2)',
-        'title': S.of(context).task2Title,
-        'time': S.of(context).task2Time,
-        'category': S.of(context).task2Category,
-        'isCompleted': true,
-      },
-      {
-        'id': '3',
-        'badge': '(3)',
-        'title': S.of(context).task3Title,
-        'time': S.of(context).task3Time,
-        'category': S.of(context).task3Category,
-        'isCompleted': true,
-      },
-      {
-        'id': '4',
-        'badge': '(4)', // Matches figma mockup skipping (4)
-        'title': S.of(context).task4Title,
-        'time': S.of(context).task4Time,
-        'category': S.of(context).task4Category,
-        'isCompleted': false,
-      },
-      {
-        'id': '5',
-        'badge': '(5)',
-        'title': S.of(context).task5Title,
-        'time': S.of(context).task5Time,
-        'category': S.of(context).task5Category,
-        'isCompleted': false,
-      },
-    ];
+  String _format24To12Hour(String time24, BuildContext context) {
+    try {
+      final parts = time24.split(':');
+      if (parts.length >= 2) {
+        final hour = int.parse(parts[0]);
+        final minute = int.parse(parts[1]);
+        final isRtl = Directionality.of(context) == TextDirection.rtl;
+        final isAm = hour < 12;
+        final hour12 = hour == 0 ? 12 : (hour > 12 ? hour - 12 : hour);
+        final minuteStr = minute.toString().padLeft(2, '0');
+        final hourStr = hour12.toString().padLeft(2, '0');
+        if (isAm) {
+          return isRtl ? '$hourStr:$minuteStr ص' : '$hourStr:$minuteStr AM';
+        } else {
+          return isRtl ? '$hourStr:$minuteStr م' : '$hourStr:$minuteStr PM';
+        }
+      }
+    } catch (_) {}
+    return time24;
   }
 
   @override
   Widget build(BuildContext context) {
-    final tasksData = _getTasksData(context);
     final String cleanDayName = dayName.replaceAll(RegExp(r'مهام يوم\s*'), '');
 
     return Scaffold(
@@ -75,71 +56,45 @@ class DayTasksScreen extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(height: 12.h),
+            BlocBuilder<DayTimelineCubit, DayTimelineState>(
+              builder: (context, state) {
+                Widget bodyContent;
 
-                // Top Header Row with Title and Back Button
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Row(
-                    children: [
-                      // Header Title: "قائمة مهام اليوم، السبت 01/03/2026"
-
-                      // Circular-ish Back Button
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).pop(),
-                        child: Container(
-                          width: 40.w,
-                          height: 40.h,
-                          decoration: BoxDecoration(
-                            color: AppColors.white,
-                            borderRadius: BorderRadius.circular(12.r),
-                            border: Border.all(color: AppColors.gray3),
-                          ),
-                          child: Icon(
-                            Directionality.of(context) == TextDirection.rtl
-                                ? Icons.arrow_back_rounded
-                                : Icons.arrow_forward_rounded,
-                            size: 20.sp,
-                            color: AppColors.neutralBlack,
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(width: 48.w),
-
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
+                if (state.status == DayTimelineStatus.loading ||
+                    state.status == DayTimelineStatus.initial) {
+                  bodyContent = const Center(child: CircularProgressIndicator());
+                } else if (state.status == DayTimelineStatus.error) {
+                  bodyContent = Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "${S.of(context).tasksTitle}، $cleanDayName ",
-                            style: AppTextStyles.semiBold14(context).copyWith(
-                              color: AppColors.darkBlack,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14.sp,
+                            state.errorMessage ?? 'تعذر تحميل قائمة المهام.',
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.medium14(context).copyWith(
+                              color: AppColors.gray4,
                             ),
                           ),
-                          Text(
-                            date,
-                            style: AppTextStyles.semiBold14(context).copyWith(
-                              color: AppColors.secondary,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14.sp,
-                            ),
+                          SizedBox(height: 12.h),
+                          CustomButton(
+                            onPressed: () => context.read<DayTimelineCubit>().load(),
+                            text: 'إعادة المحاولة',
+                            height: 40.h,
+                            borderRadius: 10.r,
+                            backgroundColor: AppColors.primary,
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+                  );
+                } else {
+                  final timeline = state.timeline;
+                  final tasksList = timeline?.tasks ?? const <TimelineTask>[];
+                  final evaluation = timeline?.dailyEvaluation;
 
-                SizedBox(height: 16.h),
-
-                // Scrollable tasks list
-                Expanded(
-                  child: ListView(
+                  bodyContent = ListView(
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.only(
                       left: 16.w,
@@ -148,19 +103,19 @@ class DayTasksScreen extends StatelessWidget {
                     ),
                     children: [
                       // List of task items
-                      ...tasksData.map((data) {
-                        final task = TaskItem(
-                          id: data['id'] as String,
-                          title: data['title'] as String,
-                          time: data['time'] as String,
-                          category: data['category'] as String,
-                          isCompleted: data['isCompleted'] as bool,
+                      ...tasksList.map((timelineTask) {
+                        final taskItem = TaskItem(
+                          id: timelineTask.id,
+                          title: timelineTask.title,
+                          time: _format24To12Hour(timelineTask.taskTime, context),
+                          category: timelineTask.category,
+                          isCompleted: timelineTask.status == 'Completed',
                         );
                         return Padding(
                           padding: EdgeInsets.only(bottom: 12.h),
                           child: DayTaskItemTile(
-                            task: task,
-                            badge: data['badge'] as String,
+                            task: taskItem,
+                            badge: '(${timelineTask.id})',
                           ),
                         );
                       }),
@@ -176,16 +131,80 @@ class DayTasksScreen extends StatelessWidget {
                             arguments: {
                               'dayName': dayName,
                               'date': date,
-                              'isEvaluated': isEvaluated,
+                              'cubit': context.read<DayTimelineCubit>(),
                             },
                           );
                         },
-                        child: _buildRatingBanner(context),
+                        child: _buildRatingBanner(context, evaluation),
                       ),
                     ],
-                  ),
-                ),
-              ],
+                  );
+                }
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(height: 12.h),
+
+                    // Top Header Row with Title and Back Button
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          // Circular-ish Back Button
+                          GestureDetector(
+                            onTap: () => Navigator.of(context).pop(),
+                            child: Container(
+                              width: 40.w,
+                              height: 40.h,
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(12.r),
+                                border: Border.all(color: AppColors.gray3),
+                              ),
+                              child: Icon(
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? Icons.arrow_back_rounded
+                                    : Icons.arrow_forward_rounded,
+                                size: 20.sp,
+                                color: AppColors.neutralBlack,
+                              ),
+                            ),
+                          ),
+
+                          SizedBox(width: 48.w),
+
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "${S.of(context).tasksTitle}، $cleanDayName ",
+                                style: AppTextStyles.semiBold14(context).copyWith(
+                                  color: AppColors.darkBlack,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14.sp,
+                                ),
+                              ),
+                              Text(
+                                date,
+                                style: AppTextStyles.semiBold14(context).copyWith(
+                                  color: AppColors.secondary,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14.sp,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    SizedBox(height: 16.h),
+
+                    Expanded(child: bodyContent),
+                  ],
+                );
+              },
             ),
 
             // Bottom Navigation Bar
@@ -209,17 +228,32 @@ class DayTasksScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRatingBanner(BuildContext context) {
-    final Color bannerBg = isEvaluated
+  Widget _buildRatingBanner(BuildContext context, DailyEvaluation? evaluation) {
+    final bool hasEvaluation = evaluation != null;
+
+    final Color bannerBg = hasEvaluation
         ? const Color(0xFF34DEA7)
         : const Color(0xFF64748B);
-    final String bannerTitle = isEvaluated
-        ? S.of(context).ratingTodayGood
-        : S.of(context).ratingTodayUnevaluated;
-    final String? bannerSubtext = isEvaluated
-        ? S.of(context).ratingTodaySubtext
+
+    String bannerTitle = S.of(context).ratingTodayUnevaluated;
+    if (hasEvaluation) {
+      final ratingStr = evaluation.rating.toLowerCase();
+      if (ratingStr == 'excellent') {
+        bannerTitle = '${S.of(context).evaluationDetailsTitle}: ${S.of(context).ratingExcellent}';
+      } else if (ratingStr == 'good') {
+        bannerTitle = '${S.of(context).evaluationDetailsTitle}: ${S.of(context).ratingGood}';
+      } else if (ratingStr == 'needsimprovement') {
+        bannerTitle = '${S.of(context).evaluationDetailsTitle}: ${S.of(context).ratingNeedsImprovement}';
+      } else {
+        bannerTitle = '${S.of(context).evaluationDetailsTitle}: ${evaluation.rating}';
+      }
+    }
+
+    final String? bannerSubtext = hasEvaluation
+        ? evaluation.generalFeedback
         : null;
-    final Color starColor = isEvaluated
+
+    final Color starColor = hasEvaluation
         ? const Color(0xFFFCD34D)
         : const Color(0xFF94A3B8);
 
@@ -262,7 +296,7 @@ class DayTasksScreen extends StatelessWidget {
                   ),
                   textAlign: TextAlign.start,
                 ),
-                if (bannerSubtext != null) ...[
+                if (bannerSubtext != null && bannerSubtext.isNotEmpty) ...[
                   SizedBox(height: 2.h),
                   Text(
                     bannerSubtext,

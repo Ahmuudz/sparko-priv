@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/day_timeline_state.dart';
+import 'package:sparko/features/tasks/data/models/timeline_models.dart';
+import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class DayEvaluationScreen extends StatelessWidget {
@@ -16,125 +21,103 @@ class DayEvaluationScreen extends StatelessWidget {
   final String date;
   final bool isEvaluated;
 
-  List<Map<String, dynamic>> _getTasksEvaluationData(BuildContext context) {
-    return [
-      {
-        'id': '1',
-        'title': S.of(context).task1Title,
+  Map<String, dynamic> _getTaskRatingInfo(String? ratingRaw, BuildContext context) {
+    if (ratingRaw == null || ratingRaw.isEmpty) {
+      return {
+        'stars': 3,
+        'ratingText': '',
+        'isEvaluated': false,
+      };
+    }
+    final cleanRating = ratingRaw.trim().toLowerCase();
+    if (cleanRating == 'excellent' || cleanRating == '3') {
+      return {
         'stars': 3,
         'ratingText': S.of(context).ratingExcellent,
-      },
-      {
-        'id': '2',
-        'title': S.of(context).task2Title,
+        'isEvaluated': true,
+      };
+    } else if (cleanRating == 'good' || cleanRating == '2') {
+      return {
         'stars': 2,
         'ratingText': S.of(context).ratingGood,
-      },
-      {
-        'id': '3',
-        'title': S.of(context).task3Title,
-        'stars': 3,
-        'ratingText': S.of(context).ratingExcellent,
-      },
-      {
-        'id': '4',
-        'title': S.of(context).task4Title,
+        'isEvaluated': true,
+      };
+    } else if (cleanRating == 'needsimprovement' || cleanRating == '1') {
+      return {
         'stars': 1,
         'ratingText': S.of(context).ratingNeedsImprovement,
-      },
-      {
-        'id': '5',
-        'title': S.of(context).task5Title,
-        'stars': 2,
-        'ratingText': S.of(context).ratingGood,
-      },
-    ];
+        'isEvaluated': true,
+      };
+    } else {
+      return {
+        'stars': 3,
+        'ratingText': ratingRaw,
+        'isEvaluated': true,
+      };
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final evaluationData = _getTasksEvaluationData(context);
     final String cleanDayName = dayName.replaceAll(RegExp(r'مهام يوم\s*'), '');
 
     return Scaffold(
       backgroundColor: AppColors.gray1,
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(height: 12.h),
+        child: BlocBuilder<DayTimelineCubit, DayTimelineState>(
+          builder: (context, state) {
+            Widget bodyContent;
 
-            // Top Header Row with Title and Back Button
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Row(
-                children: [
-                  // Circular-ish Back Button
-                  GestureDetector(
-                    onTap: () => Navigator.of(context).pop(),
-                    child: Container(
-                      width: 40.w,
-                      height: 40.h,
-                      decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(color: AppColors.gray3),
-                      ),
-                      child: Icon(
-                        Directionality.of(context) == TextDirection.rtl
-                            ? Icons.arrow_back_rounded
-                            : Icons.arrow_forward_rounded,
-                        size: 20.sp,
-                        color: AppColors.neutralBlack,
-                      ),
-                    ),
-                  ),
-
-                  SizedBox(width: 48.w),
-
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
+            if (state.status == DayTimelineStatus.loading ||
+                state.status == DayTimelineStatus.initial) {
+              bodyContent = const Center(child: CircularProgressIndicator());
+            } else if (state.status == DayTimelineStatus.error) {
+              bodyContent = Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        "${S.of(context).evaluationDetailsTitle}، $cleanDayName ",
-                        style: AppTextStyles.semiBold14(context).copyWith(
-                          color: AppColors.darkBlack,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14.sp,
+                        state.errorMessage ?? 'تعذر تحميل تفاصيل التقييم.',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.medium14(context).copyWith(
+                          color: AppColors.gray4,
                         ),
                       ),
-                      Text(
-                        date,
-                        style: AppTextStyles.semiBold14(context).copyWith(
-                          color: AppColors.secondary,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14.sp,
-                        ),
+                      SizedBox(height: 12.h),
+                       CustomButton(
+                        onPressed: () => context.read<DayTimelineCubit>().load(),
+                        text: 'إعادة المحاولة',
+                        height: 40.h,
+                        borderRadius: 10.r,
+                        backgroundColor: AppColors.primary,
                       ),
                     ],
                   ),
-                ],
-              ),
-            ),
+                ),
+              );
+            } else {
+              final timeline = state.timeline;
+              final tasksList = timeline?.tasks ?? const <TimelineTask>[];
+              final evaluation = timeline?.dailyEvaluation;
+              final bool hasEvaluation = evaluation != null;
 
-            SizedBox(height: 16.h),
-
-            // Scrollable content
-            Expanded(
-              child: ListView(
+              bodyContent = ListView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 24.h),
                 children: [
                   // List of evaluated task items
-                  ...evaluationData.map((data) {
+                  ...tasksList.map((timelineTask) {
+                    final ratingInfo = _getTaskRatingInfo(timelineTask.rating, context);
                     return Padding(
                       padding: EdgeInsets.only(bottom: 12.h),
                       child: _buildEvaluationTaskTile(
                         context,
-                        title: data['title'] as String,
-                        stars: isEvaluated ? (data['stars'] as int) : 3,
-                        ratingText: isEvaluated ? (data['ratingText'] as String) : "",
-                        isEvaluated: isEvaluated,
+                        title: timelineTask.title,
+                        stars: ratingInfo['stars'] as int,
+                        ratingText: ratingInfo['ratingText'] as String,
+                        isEvaluated: ratingInfo['isEvaluated'] as bool,
                       ),
                     );
                   }),
@@ -155,12 +138,27 @@ class DayEvaluationScreen extends StatelessWidget {
                       border: Border.all(color: AppColors.offWhite, width: 1.w),
                     ),
                     alignment: Alignment.topRight,
-                    child: Text(
-                      S.of(context).feedbackTitle,
-                      style: AppTextStyles.medium12(context).copyWith(
-                        color: const Color(0xFF64748B),
-                        fontSize: 12.sp,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          S.of(context).feedbackTitle,
+                          style: AppTextStyles.medium12(context).copyWith(
+                            color: const Color(0xFF64748B),
+                            fontSize: 12.sp,
+                          ),
+                        ),
+                        if (hasEvaluation && evaluation.generalFeedback.isNotEmpty) ...[
+                          SizedBox(height: 8.h),
+                          Text(
+                            evaluation.generalFeedback,
+                            style: AppTextStyles.regular14(context).copyWith(
+                              color: AppColors.darkBlack,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
 
@@ -206,14 +204,15 @@ class DayEvaluationScreen extends StatelessWidget {
                               ),
                               alignment: Alignment.centerRight,
                               child: Text(
-                                S.of(context).directSupervisor,
-                                style: AppTextStyles.regular14(context)
-                                    .copyWith(
-                                      color: AppColors.darkBlack.withOpacity(
-                                        0.4,
-                                      ),
-                                      fontSize: 14.sp,
-                                    ),
+                                hasEvaluation && evaluation.supervisorName.isNotEmpty
+                                    ? evaluation.supervisorName
+                                    : S.of(context).directSupervisor,
+                                style: AppTextStyles.regular14(context).copyWith(
+                                  color: hasEvaluation && evaluation.supervisorName.isNotEmpty
+                                      ? AppColors.darkBlack
+                                      : AppColors.darkBlack.withOpacity(0.4),
+                                  fontSize: 14.sp,
+                                ),
                               ),
                             ),
                           ],
@@ -249,14 +248,15 @@ class DayEvaluationScreen extends StatelessWidget {
                               ),
                               alignment: Alignment.centerRight,
                               child: Text(
-                                S.of(context).evaluationParticipant,
-                                style: AppTextStyles.regular14(context)
-                                    .copyWith(
-                                      color: AppColors.darkBlack.withOpacity(
-                                        0.4,
-                                      ),
-                                      fontSize: 14.sp,
-                                    ),
+                                hasEvaluation && evaluation.evaluatorName.isNotEmpty
+                                    ? evaluation.evaluatorName
+                                    : S.of(context).evaluationParticipant,
+                                style: AppTextStyles.regular14(context).copyWith(
+                                  color: hasEvaluation && evaluation.evaluatorName.isNotEmpty
+                                      ? AppColors.darkBlack
+                                      : AppColors.darkBlack.withOpacity(0.4),
+                                  fontSize: 14.sp,
+                                ),
                               ),
                             ),
                           ],
@@ -265,9 +265,74 @@ class DayEvaluationScreen extends StatelessWidget {
                     ),
                   ),
                 ],
-              ),
-            ),
-          ],
+              );
+            }
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: 12.h),
+
+                // Top Header Row with Title and Back Button
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    children: [
+                      // Circular-ish Back Button
+                      GestureDetector(
+                        onTap: () => Navigator.of(context).pop(),
+                        child: Container(
+                          width: 40.w,
+                          height: 40.h,
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(12.r),
+                            border: Border.all(color: AppColors.gray3),
+                          ),
+                          child: Icon(
+                            Directionality.of(context) == TextDirection.rtl
+                                ? Icons.arrow_back_rounded
+                                : Icons.arrow_forward_rounded,
+                            size: 20.sp,
+                            color: AppColors.neutralBlack,
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(width: 48.w),
+
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            "${S.of(context).evaluationDetailsTitle}، $cleanDayName ",
+                            style: AppTextStyles.semiBold14(context).copyWith(
+                              color: AppColors.darkBlack,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                          Text(
+                            date,
+                            style: AppTextStyles.semiBold14(context).copyWith(
+                              color: AppColors.secondary,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                SizedBox(height: 16.h),
+
+                // Scrollable content
+                Expanded(child: bodyContent),
+              ],
+            );
+          },
         ),
       ),
     );
