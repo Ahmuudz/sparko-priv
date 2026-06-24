@@ -22,6 +22,7 @@ class AuthSessionModel {
   final String? accessToken;
   final String? refreshToken;
   final String? refreshTokenExpiration;
+
   /// Preserved when we already know national id from the request (login).
   final String? nationalId;
 
@@ -40,7 +41,7 @@ class AuthSessionModel {
       userName: json['userName'] as String? ?? '',
       email: json['email'] as String? ?? '',
       roles: roles,
-      accessToken: json['token'] as String?,
+      accessToken: json['token'] as String? ?? json['accessToken'] as String?,
       refreshToken: json['refreshToken'] as String?,
       refreshTokenExpiration: json['refreshTokenExpiration'] as String?,
       nationalId: nationalIdHint,

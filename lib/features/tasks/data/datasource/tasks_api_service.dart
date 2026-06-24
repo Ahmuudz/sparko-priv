@@ -17,4 +17,15 @@ abstract class TasksApiService {
     @Path('programId') String programId,
     @Query('targetDate') String targetDate,
   );
+
+  @GET('/api/tasks/{taskId}/details')
+  Future<HttpResponse<dynamic>> getTaskDetails(@Path('taskId') String taskId);
+
+  @POST('/api/tasks/{taskId}/submit')
+  @MultiPart()
+  Future<HttpResponse<dynamic>> submitTask({
+    @Path('taskId') required String taskId,
+    @Part(name: 'Notes') required String notes,
+    @Part(name: 'Files') required List<MultipartFile> files,
+  });
 }

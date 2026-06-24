@@ -103,7 +103,9 @@ class DayTasksScreen extends StatelessWidget {
                     ),
                     children: [
                       // List of task items
-                      ...tasksList.map((timelineTask) {
+                      ...tasksList.asMap().entries.map((entry) {
+                        final index = entry.key;
+                        final timelineTask = entry.value;
                         final taskItem = TaskItem(
                           id: timelineTask.id,
                           title: timelineTask.title,
@@ -115,7 +117,7 @@ class DayTasksScreen extends StatelessWidget {
                           padding: EdgeInsets.only(bottom: 12.h),
                           child: DayTaskItemTile(
                             task: taskItem,
-                            badge: '(${timelineTask.id})',
+                            badge: '(${index + 1})',
                           ),
                         );
                       }),
@@ -336,8 +338,11 @@ class DayTaskItemTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        Navigator.pushNamed(context, AppRoutes.taskDetails, arguments: task);
+      onTap: () async {
+        await Navigator.pushNamed(context, AppRoutes.taskDetails, arguments: task);
+        if (context.mounted) {
+          context.read<DayTimelineCubit>().load();
+        }
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 13.h),

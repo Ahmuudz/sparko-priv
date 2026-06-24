@@ -37,10 +37,13 @@ import 'package:sparko/features/tasks/data/datasource/tasks_api_service.dart';
 import 'package:sparko/features/tasks/data/datasource/tasks_remote_data_source.dart';
 import 'package:sparko/features/tasks/data/repository/tasks_repository_impl.dart';
 import 'package:sparko/features/tasks/domain/repository/tasks_repository.dart';
+import 'package:sparko/features/tasks/domain/usecases/get_task_details_usecase.dart';
 import 'package:sparko/features/tasks/domain/usecases/get_tasks_history_days_usecase.dart';
 import 'package:sparko/features/tasks/domain/usecases/get_day_timeline_usecase.dart';
+import 'package:sparko/features/tasks/domain/usecases/submit_task_usecase.dart';
 import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/task_details_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -232,11 +235,24 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<GetDayTimelineUseCase>(
     () => GetDayTimelineUseCase(sl<TasksRepository>()),
   );
+  sl.registerLazySingleton<GetTaskDetailsUseCase>(
+    () => GetTaskDetailsUseCase(sl<TasksRepository>()),
+  );
+  sl.registerLazySingleton<SubmitTaskUseCase>(
+    () => SubmitTaskUseCase(sl<TasksRepository>()),
+  );
   sl.registerFactoryParam<DayTimelineCubit, Map<String, String>, void>(
     (params, _) => DayTimelineCubit(
       getTimelineUseCase: sl<GetDayTimelineUseCase>(),
       programId: params['programId'] ?? '',
       targetDate: params['targetDate'] ?? '',
+    ),
+  );
+  sl.registerFactoryParam<TaskDetailsCubit, String, void>(
+    (taskId, _) => TaskDetailsCubit(
+      getTaskDetailsUseCase: sl<GetTaskDetailsUseCase>(),
+      submitTaskUseCase: sl<SubmitTaskUseCase>(),
+      taskId: taskId,
     ),
   );
 }
