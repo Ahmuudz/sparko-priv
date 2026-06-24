@@ -18,12 +18,14 @@ void main() {
       expect(storage.accessToken, 'access');
       expect(storage.refreshToken, 'refresh');
       expect(storage.refreshTokenExpiration, 'expires');
+      expect(storage.isLoggedIn, isTrue);
 
       await storage.clear();
 
       expect(storage.accessToken, isNull);
       expect(storage.refreshToken, isNull);
       expect(storage.refreshTokenExpiration, isNull);
+      expect(storage.isLoggedIn, isFalse);
     });
   });
 }

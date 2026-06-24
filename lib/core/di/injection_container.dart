@@ -22,6 +22,15 @@ import 'package:sparko/features/auth/domain/usecases/reset_password_usecase.dart
 import 'package:sparko/features/auth/domain/usecases/send_otp_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/verify_otp_usecase.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:sparko/features/profile/data/datasource/profile_api_service.dart';
+import 'package:sparko/features/profile/data/datasource/profile_remote_data_source.dart';
+import 'package:sparko/features/profile/data/repository/profile_repository_impl.dart';
+import 'package:sparko/features/profile/domain/repository/profile_repository.dart';
+import 'package:sparko/features/profile/domain/usecases/profile_usecases.dart';
+import 'package:sparko/features/profile/presentation/cubit/create_ticket_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/support_tickets_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/ticket_details_cubit.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
 import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
@@ -31,10 +40,13 @@ import 'package:sparko/features/tasks/data/datasource/tasks_api_service.dart';
 import 'package:sparko/features/tasks/data/datasource/tasks_remote_data_source.dart';
 import 'package:sparko/features/tasks/data/repository/tasks_repository_impl.dart';
 import 'package:sparko/features/tasks/domain/repository/tasks_repository.dart';
+import 'package:sparko/features/tasks/domain/usecases/get_task_details_usecase.dart';
 import 'package:sparko/features/tasks/domain/usecases/get_tasks_history_days_usecase.dart';
 import 'package:sparko/features/tasks/domain/usecases/get_day_timeline_usecase.dart';
+import 'package:sparko/features/tasks/domain/usecases/submit_task_usecase.dart';
 import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/task_details_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -116,6 +128,71 @@ Future<void> configureDependencies() async {
     ),
   );
 
+  // Profile Feature
+  sl.registerLazySingleton<ProfileApiService>(
+    () => ProfileApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(sl<ProfileApiService>()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl<ProfileRemoteDataSource>()),
+  );
+  sl.registerLazySingleton<GetCurrentProfileUseCase>(
+    () => GetCurrentProfileUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfileLanguageUseCase>(
+    () => UpdateProfileLanguageUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UploadProfileAvatarUseCase>(
+    () => UploadProfileAvatarUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfileDetailsUseCase>(
+    () => UpdateProfileDetailsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfileNotificationsUseCase>(
+    () => UpdateProfileNotificationsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfilePrivacyUseCase>(
+    () => UpdateProfilePrivacyUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<GetSupportTicketsUseCase>(
+    () => GetSupportTicketsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<GetSupportTicketDetailsUseCase>(
+    () => GetSupportTicketDetailsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<CreateSupportTicketUseCase>(
+    () => CreateSupportTicketUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerFactory<ProfileCubit>(
+    () => ProfileCubit(
+      getCurrentProfileUseCase: sl<GetCurrentProfileUseCase>(),
+      updateLanguageUseCase: sl<UpdateProfileLanguageUseCase>(),
+      uploadAvatarUseCase: sl<UploadProfileAvatarUseCase>(),
+      updateDetailsUseCase: sl<UpdateProfileDetailsUseCase>(),
+      updateNotificationsUseCase: sl<UpdateProfileNotificationsUseCase>(),
+      updatePrivacyUseCase: sl<UpdateProfilePrivacyUseCase>(),
+      logoutUseCase: sl<LogoutUseCase>(),
+    ),
+  );
+  sl.registerFactory<SupportTicketsCubit>(
+    () => SupportTicketsCubit(
+      getSupportTicketsUseCase: sl<GetSupportTicketsUseCase>(),
+    ),
+  );
+  sl.registerFactoryParam<TicketDetailsCubit, String, void>(
+    (ticketId, _) => TicketDetailsCubit(
+      getSupportTicketDetailsUseCase: sl<GetSupportTicketDetailsUseCase>(),
+      ticketId: ticketId,
+    ),
+  );
+  sl.registerFactory<CreateTicketCubit>(
+    () => CreateTicketCubit(
+      createSupportTicketUseCase: sl<CreateSupportTicketUseCase>(),
+    ),
+  );
+
   // Training Applications Feature
   sl.registerLazySingleton<TrainingApplicationsApiService>(
     () => TrainingApplicationsApiService(sl<Dio>()),
@@ -186,11 +263,24 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<GetDayTimelineUseCase>(
     () => GetDayTimelineUseCase(sl<TasksRepository>()),
   );
+  sl.registerLazySingleton<GetTaskDetailsUseCase>(
+    () => GetTaskDetailsUseCase(sl<TasksRepository>()),
+  );
+  sl.registerLazySingleton<SubmitTaskUseCase>(
+    () => SubmitTaskUseCase(sl<TasksRepository>()),
+  );
   sl.registerFactoryParam<DayTimelineCubit, Map<String, String>, void>(
     (params, _) => DayTimelineCubit(
       getTimelineUseCase: sl<GetDayTimelineUseCase>(),
-      programId: params?['programId'] ?? '',
-      targetDate: params?['targetDate'] ?? '',
+      programId: params['programId'] ?? '',
+      targetDate: params['targetDate'] ?? '',
+    ),
+  );
+  sl.registerFactoryParam<TaskDetailsCubit, String, void>(
+    (taskId, _) => TaskDetailsCubit(
+      getTaskDetailsUseCase: sl<GetTaskDetailsUseCase>(),
+      submitTaskUseCase: sl<SubmitTaskUseCase>(),
+      taskId: taskId,
     ),
   );
 }

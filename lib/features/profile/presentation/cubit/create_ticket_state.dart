@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:file_picker/file_picker.dart';
 
 enum CreateTicketStatus { initial, loading, success, failure }
 
@@ -8,6 +9,7 @@ class CreateTicketState extends Equatable {
     this.description = '',
     this.attachmentName,
     this.attachmentPath,
+    this.attachment,
     this.status = CreateTicketStatus.initial,
     this.errorMessage,
     this.typeError,
@@ -18,6 +20,7 @@ class CreateTicketState extends Equatable {
   final String description;
   final String? attachmentName;
   final String? attachmentPath;
+  final PlatformFile? attachment;
   final CreateTicketStatus status;
   final String? errorMessage;
   final String? typeError;
@@ -28,16 +31,23 @@ class CreateTicketState extends Equatable {
     String? description,
     String? attachmentName,
     String? attachmentPath,
+    PlatformFile? attachment,
     CreateTicketStatus? status,
     String? errorMessage,
     String? typeError,
     String? descriptionError,
+    bool clearAttachment = false,
   }) {
     return CreateTicketState(
       ticketType: ticketType ?? this.ticketType,
       description: description ?? this.description,
-      attachmentName: attachmentName ?? this.attachmentName,
-      attachmentPath: attachmentPath ?? this.attachmentPath,
+      attachmentName: clearAttachment
+          ? null
+          : attachmentName ?? this.attachmentName,
+      attachmentPath: clearAttachment
+          ? null
+          : attachmentPath ?? this.attachmentPath,
+      attachment: clearAttachment ? null : attachment ?? this.attachment,
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
       typeError: typeError,
@@ -47,13 +57,14 @@ class CreateTicketState extends Equatable {
 
   @override
   List<Object?> get props => [
-        ticketType,
-        description,
-        attachmentName,
-        attachmentPath,
-        status,
-        errorMessage,
-        typeError,
-        descriptionError,
-      ];
+    ticketType,
+    description,
+    attachmentName,
+    attachmentPath,
+    attachment,
+    status,
+    errorMessage,
+    typeError,
+    descriptionError,
+  ];
 }

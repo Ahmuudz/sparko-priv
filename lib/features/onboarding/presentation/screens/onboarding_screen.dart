@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sparko/core/constants/onboarding_data.dart';
 import 'package:sparko/core/constants/app_assets.dart';
+import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/routes/app_routes.dart';
@@ -20,6 +21,7 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
+  static const String _hasSeenOnboardingKey = 'has_seen_onboarding';
   int _currentPage = 0;
 
   void _goToFirstPage() {
@@ -30,12 +32,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  void _goToNextPage() {
+  Future<void> _goToNextPage() async {
     if (_currentPage < onboardingPages.length) {
+      if (_currentPage == onboardingPages.length - 1) {
+        await _markOnboardingSeen();
+      }
+      if (!mounted) {
+        return;
+      }
       setState(() {
         _currentPage++;
       });
     }
+  }
+
+  Future<void> _markOnboardingSeen() {
+    return sl<SharedPreferences>().setBool(_hasSeenOnboardingKey, true);
   }
 
   void _goToPreviousPage() {
@@ -78,16 +90,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       showLogo: true,
                       onBack: _goToPreviousPage,
                       trailingAction: GestureDetector(
-                        onTap: () {
+                        onTap: () async {
+                          final navigator = Navigator.of(context);
+                          await _markOnboardingSeen();
+                          if (!mounted) {
+                            return;
+                          }
                           _goToFirstPage();
-                          Navigator.pushNamed(context, AppRoutes.entry);
+                          navigator.pushNamed(AppRoutes.entry);
                         },
                         child: Text(
                           S.of(context).skip,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                color: AppColors.gray4,
-                                fontSize: 12,
-                              ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: AppColors.gray4, fontSize: 12),
                         ),
                       ),
                     ),
@@ -106,7 +121,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           borderRadius: BorderRadius.circular(100),
                           color: index == _currentPage
                               ? AppColors.primary
-                              : AppColors.primary.withOpacity(0.3),
+                              : AppColors.primary.withValues(alpha: 0.3),
                         ),
                       ),
                     ),
@@ -133,7 +148,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           textAlign: TextAlign.center,
                           softWrap: true,
                           style: AppTextStyles.regular13(context).copyWith(
-                            color: AppColors.darkBlack.withOpacity(0.5),
+                            color: AppColors.darkBlack.withValues(alpha: 0.5),
                             fontSize: 12.sp,
                           ),
                         ),
@@ -146,9 +161,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     height: 48.sp,
                     onPressed: _goToNextPage,
                     text: S.of(context).next,
-                    textStyle: AppTextStyles.semiBold16(context).copyWith(
-                      color: AppColors.white,
-                    ),
+                    textStyle: AppTextStyles.semiBold16(
+                      context,
+                    ).copyWith(color: AppColors.white),
                   ),
                 ],
               ),

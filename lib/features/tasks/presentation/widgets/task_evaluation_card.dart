@@ -10,12 +10,20 @@ class TaskEvaluationCard extends StatelessWidget {
     super.key,
     required this.isSubmitted,
     required this.taskId,
+    this.evaluation,
   });
 
   final bool isSubmitted;
   final String taskId;
+  final String? evaluation;
 
   String _getTaskRatingLabel(String id, BuildContext context) {
+    final rawEvaluation = evaluation?.toLowerCase();
+    if (rawEvaluation == 'excellent') return S.of(context).ratingExcellent;
+    if (rawEvaluation == 'good') return S.of(context).ratingGood;
+    if (rawEvaluation == 'needsimprovement') {
+      return S.of(context).ratingNeedsImprovement;
+    }
     if (id == '2' || id == '5') return S.of(context).ratingGood;
     if (id == '4') return S.of(context).ratingNeedsImprovement;
     return S.of(context).ratingExcellent;
@@ -86,6 +94,7 @@ class TaskEvaluationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ratingLabel = _getTaskRatingLabel(taskId, context);
+    final hasEvaluation = evaluation != null && evaluation!.isNotEmpty;
 
     return Container(
       padding: EdgeInsets.all(16.w),
@@ -107,7 +116,7 @@ class TaskEvaluationCard extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              if (!isSubmitted) ...[
+              if (!hasEvaluation) ...[
                 SizedBox(height: 8.h),
                 Container(
                   padding: EdgeInsets.symmetric(
@@ -137,21 +146,21 @@ class TaskEvaluationCard extends StatelessWidget {
                 context,
                 S.of(context).ratingExcellent,
                 3,
-                isSubmitted && ratingLabel == S.of(context).ratingExcellent,
+                hasEvaluation && ratingLabel == S.of(context).ratingExcellent,
               ),
               SizedBox(height: 8.h),
               _buildEvaluationTile(
                 context,
                 S.of(context).ratingGood,
                 2,
-                isSubmitted && ratingLabel == S.of(context).ratingGood,
+                hasEvaluation && ratingLabel == S.of(context).ratingGood,
               ),
               SizedBox(height: 8.h),
               _buildEvaluationTile(
                 context,
                 S.of(context).ratingNeedsImprovement,
                 1,
-                isSubmitted &&
+                hasEvaluation &&
                     ratingLabel == S.of(context).ratingNeedsImprovement,
               ),
             ],

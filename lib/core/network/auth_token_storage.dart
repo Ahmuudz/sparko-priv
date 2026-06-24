@@ -7,6 +7,7 @@ class AuthTokenStorage {
   static const String _refreshTokenKey = 'auth_refresh_token';
   static const String _refreshTokenExpirationKey =
       'auth_refresh_token_expiration';
+  static const String _isLoggedInKey = 'auth_is_logged_in';
 
   final SharedPreferences _preferences;
 
@@ -18,6 +19,8 @@ class AuthTokenStorage {
     return _preferences.getString(_refreshTokenExpirationKey);
   }
 
+  bool get isLoggedIn => _preferences.getBool(_isLoggedInKey) ?? false;
+
   Future<void> saveTokens({
     required String accessToken,
     String? refreshToken,
@@ -26,16 +29,19 @@ class AuthTokenStorage {
     await _preferences.setString(_accessTokenKey, accessToken);
     await _setOrRemove(_refreshTokenKey, refreshToken);
     await _setOrRemove(_refreshTokenExpirationKey, refreshTokenExpiration);
+    await _preferences.setBool(_isLoggedInKey, true);
   }
 
-  Future<void> saveAccessToken(String accessToken) {
-    return _preferences.setString(_accessTokenKey, accessToken);
+  Future<void> saveAccessToken(String accessToken) async {
+    await _preferences.setString(_accessTokenKey, accessToken);
+    await _preferences.setBool(_isLoggedInKey, true);
   }
 
   Future<void> clear() async {
     await _preferences.remove(_accessTokenKey);
     await _preferences.remove(_refreshTokenKey);
     await _preferences.remove(_refreshTokenExpirationKey);
+    await _preferences.setBool(_isLoggedInKey, false);
   }
 
   Future<void> _setOrRemove(String key, String? value) {

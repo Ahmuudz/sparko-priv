@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/constants/app_assets.dart';
@@ -32,14 +33,14 @@ class CreateTicketScreen extends StatelessWidget {
     final bool isRtl = _isRtl(context);
 
     return BlocProvider<CreateTicketCubit>(
-      create: (_) => CreateTicketCubit(),
+      create: (_) => sl<CreateTicketCubit>(),
       child: BlocConsumer<CreateTicketCubit, CreateTicketState>(
         listenWhen: (previous, current) => previous.status != current.status,
         listener: (context, state) {
           if (state.status == CreateTicketStatus.success) {
             Future.delayed(const Duration(seconds: 2), () {
               if (context.mounted) {
-                Navigator.of(context).pop();
+                Navigator.of(context).pop(true);
               }
             });
           } else if (state.status == CreateTicketStatus.failure &&
@@ -55,9 +56,10 @@ class CreateTicketScreen extends StatelessWidget {
         builder: (context, state) {
           final cubit = context.read<CreateTicketCubit>();
 
-          final List<String> ticketTypes = isRtl
-              ? ['استفسار عام', 'مشكلة تقنية', 'تعديل بيانات', 'أخرى']
-              : ['General Inquiry', 'Technical Issue', 'Modify Data', 'Other'];
+          final List<String> ticketTypes = [
+            S.of(context).supportTicketNeedHelpTitle,
+            S.of(context).supportTicketEditDataTitle,
+          ];
 
           return Directionality(
             textDirection: isRtl ? ui.TextDirection.rtl : ui.TextDirection.ltr,
@@ -156,8 +158,9 @@ class CreateTicketScreen extends StatelessWidget {
                                         vertical: 12.h,
                                       ),
                                       enabledBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(20.r),
+                                        borderRadius: BorderRadius.circular(
+                                          20.r,
+                                        ),
                                         borderSide: BorderSide(
                                           color: state.descriptionError != null
                                               ? AppColors.error
@@ -166,22 +169,25 @@ class CreateTicketScreen extends StatelessWidget {
                                         ),
                                       ),
                                       focusedBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(20.r),
+                                        borderRadius: BorderRadius.circular(
+                                          20.r,
+                                        ),
                                         borderSide: const BorderSide(
                                           color: AppColors.primary,
                                         ),
                                       ),
                                       errorBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(20.r),
+                                        borderRadius: BorderRadius.circular(
+                                          20.r,
+                                        ),
                                         borderSide: const BorderSide(
                                           color: AppColors.error,
                                         ),
                                       ),
                                       focusedErrorBorder: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(20.r),
+                                        borderRadius: BorderRadius.circular(
+                                          20.r,
+                                        ),
                                         borderSide: const BorderSide(
                                           color: AppColors.error,
                                         ),
@@ -193,8 +199,9 @@ class CreateTicketScreen extends StatelessWidget {
                                     S.of(context).attachmentsTitle,
                                     style: AppTextStyles.medium12(context)
                                         .copyWith(
-                                          color: AppColors.darkBlack
-                                              .withValues(alpha: 0.5),
+                                          color: AppColors.darkBlack.withValues(
+                                            alpha: 0.5,
+                                          ),
                                           fontWeight: FontWeight.bold,
                                         ),
                                   ),
@@ -219,8 +226,9 @@ class CreateTicketScreen extends StatelessWidget {
                                             Container(
                                               padding: EdgeInsets.all(12.w),
                                               decoration: BoxDecoration(
-                                                color: const Color(0xFFDBD300)
-                                                    .withValues(alpha: 0.08),
+                                                color: const Color(
+                                                  0xFFDBD300,
+                                                ).withValues(alpha: 0.08),
                                                 shape: BoxShape.circle,
                                               ),
                                               child: SvgIcon(
@@ -235,22 +243,24 @@ class CreateTicketScreen extends StatelessWidget {
                                               S
                                                   .of(context)
                                                   .attachDocumentOrImage,
-                                              style: AppTextStyles.semiBold14(
-                                                context,
-                                              ).copyWith(
-                                                color: AppColors.slateBlack,
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              style:
+                                                  AppTextStyles.semiBold14(
+                                                    context,
+                                                  ).copyWith(
+                                                    color: AppColors.slateBlack,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                             ),
                                             SizedBox(height: 4.h),
                                             Text(
                                               S.of(context).clickToBrowseOrDrag,
-                                              style: AppTextStyles.regular12(
-                                                context,
-                                              ).copyWith(
-                                                color: AppColors.darkBlack
-                                                    .withValues(alpha: 0.5),
-                                              ),
+                                              style:
+                                                  AppTextStyles.regular12(
+                                                    context,
+                                                  ).copyWith(
+                                                    color: AppColors.darkBlack
+                                                        .withValues(alpha: 0.5),
+                                                  ),
                                             ),
                                           ],
                                         ),
@@ -265,8 +275,9 @@ class CreateTicketScreen extends StatelessWidget {
                                         horizontal: 16.w,
                                       ),
                                       decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(14.r),
+                                        borderRadius: BorderRadius.circular(
+                                          14.r,
+                                        ),
                                         border: Border.all(
                                           color: const Color(0xFFE2E8F0),
                                           width: 1.w,
@@ -283,11 +294,12 @@ class CreateTicketScreen extends StatelessWidget {
                                           Expanded(
                                             child: Text(
                                               state.attachmentName!,
-                                              style: AppTextStyles.medium14(
-                                                context,
-                                              ).copyWith(
-                                                color: AppColors.slateBlack,
-                                              ),
+                                              style:
+                                                  AppTextStyles.medium14(
+                                                    context,
+                                                  ).copyWith(
+                                                    color: AppColors.slateBlack,
+                                                  ),
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
@@ -307,8 +319,9 @@ class CreateTicketScreen extends StatelessWidget {
                                       height: 52.h,
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(14.r),
+                                        borderRadius: BorderRadius.circular(
+                                          14.r,
+                                        ),
                                         border: Border.all(
                                           color: const Color(0xFFE2E8F0),
                                           width: 1.w,
@@ -426,9 +439,9 @@ class _CreateTicketTabs extends StatelessWidget {
                 child: Text(
                   S.of(context).supportTicketsTab,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.semiBold16(context).copyWith(
-                    color: AppColors.slateBlack,
-                  ),
+                  style: AppTextStyles.semiBold16(
+                    context,
+                  ).copyWith(color: AppColors.slateBlack),
                 ),
               ),
             ),
@@ -441,11 +454,14 @@ class _CreateTicketTabs extends StatelessWidget {
                 onTap: onLiveChatTap,
                 borderRadius: BorderRadius.circular(14.r),
                 child: Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 6.h,
+                  ),
                   child: Row(
-                    textDirection:
-                        isRtl ? ui.TextDirection.rtl : ui.TextDirection.ltr,
+                    textDirection: isRtl
+                        ? ui.TextDirection.rtl
+                        : ui.TextDirection.ltr,
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -466,9 +482,9 @@ class _CreateTicketTabs extends StatelessWidget {
                               S.of(context).liveChat,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.semiBold14(context).copyWith(
-                                color: AppColors.gray4,
-                              ),
+                              style: AppTextStyles.semiBold14(
+                                context,
+                              ).copyWith(color: AppColors.gray4),
                             ),
                             SizedBox(height: 2.h),
                             Text(
@@ -476,8 +492,9 @@ class _CreateTicketTabs extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles.medium11(context).copyWith(
-                                color:
-                                    AppColors.darkBlack.withValues(alpha: 0.5),
+                                color: AppColors.darkBlack.withValues(
+                                  alpha: 0.5,
+                                ),
                               ),
                             ),
                           ],

@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:sparko/features/tasks/data/models/timeline_models.dart';
 
 abstract class TasksRepository {
@@ -5,5 +6,11 @@ abstract class TasksRepository {
   Future<TimelineResponse> getTimeline({
     required String programId,
     required String targetDate,
+  });
+  Future<TaskDetailsResponse> getTaskDetails(String taskId);
+  Future<void> submitTask({
+    required String taskId,
+    required String notes,
+    required List<PlatformFile> files,
   });
 }

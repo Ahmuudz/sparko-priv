@@ -25,6 +25,7 @@ class ApiClient {
       ),
     );
 
+    authInterceptor.bindDio(dio);
     dio.interceptors.add(authInterceptor);
     dio.interceptors.add(errorMapper);
 

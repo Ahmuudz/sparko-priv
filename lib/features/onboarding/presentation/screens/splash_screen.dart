@@ -1,8 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/constants/app_assets.dart';
+import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,7 +16,8 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen>
-  with TickerProviderStateMixin {
+    with TickerProviderStateMixin {
+  static const String _hasSeenOnboardingKey = 'has_seen_onboarding';
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
@@ -52,7 +56,21 @@ class _SplashScreenState extends State<SplashScreen>
       return;
     }
 
-    await Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
+    final preferences = sl<SharedPreferences>();
+    final tokenStorage = sl<AuthTokenStorage>();
+    final hasSeenOnboarding =
+        preferences.getBool(_hasSeenOnboardingKey) ?? false;
+    final hasSession =
+        tokenStorage.isLoggedIn &&
+        (tokenStorage.accessToken?.isNotEmpty ?? false);
+
+    final targetRoute = !hasSeenOnboarding
+        ? AppRoutes.onboarding
+        : hasSession
+        ? AppRoutes.dashboard
+        : AppRoutes.login;
+
+    await Navigator.of(context).pushReplacementNamed(targetRoute);
   }
 
   @override

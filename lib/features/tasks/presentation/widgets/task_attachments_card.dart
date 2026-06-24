@@ -5,6 +5,7 @@ import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/features/tasks/data/models/timeline_models.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class TaskAttachmentsCard extends StatelessWidget {
@@ -18,6 +19,9 @@ class TaskAttachmentsCard extends StatelessWidget {
     required this.onUploadTap,
     required this.onClearUpload,
     required this.onSubmit,
+    required this.onNotesChanged,
+    this.attachments = const <TaskAttachment>[],
+    this.isSubmitting = false,
   });
 
   final bool isSubmitted;
@@ -28,6 +32,9 @@ class TaskAttachmentsCard extends StatelessWidget {
   final VoidCallback onUploadTap;
   final VoidCallback onClearUpload;
   final VoidCallback onSubmit;
+  final ValueChanged<String> onNotesChanged;
+  final List<TaskAttachment> attachments;
+  final bool isSubmitting;
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +43,7 @@ class TaskAttachmentsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: AppColors.offWhite,
-          width: 1.w,
-        ),
+        border: Border.all(color: AppColors.offWhite, width: 1.w),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,9 +69,7 @@ class TaskAttachmentsCard extends StatelessWidget {
                   gap: 4.w,
                 ),
                 child: Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 24.h,
-                  ),
+                  padding: EdgeInsets.symmetric(vertical: 24.h),
                   alignment: Alignment.center,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -87,9 +89,7 @@ class TaskAttachmentsCard extends StatelessWidget {
                       SizedBox(height: 12.h),
                       Text(
                         S.of(context).pdfPickerTitle,
-                        style: AppTextStyles.semiBold14(
-                          context,
-                        ).copyWith(
+                        style: AppTextStyles.semiBold14(context).copyWith(
                           color: AppColors.slateBlack,
                           fontWeight: FontWeight.bold,
                         ),
@@ -99,9 +99,7 @@ class TaskAttachmentsCard extends StatelessWidget {
                         S.of(context).pdfPickerSubtitle,
                         style: AppTextStyles.regular12(
                           context,
-                        ).copyWith(
-                          color: AppColors.darkBlack.withOpacity(0.5),
-                        ),
+                        ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                       ),
                     ],
                   ),
@@ -112,15 +110,10 @@ class TaskAttachmentsCard extends StatelessWidget {
               SizedBox(height: 12.h),
               Container(
                 height: 52.h,
-                padding: EdgeInsets.symmetric(
-                  horizontal: 16.w,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14.r),
-                  border: Border.all(
-                    color: AppColors.offWhite,
-                    width: 1.w,
-                  ),
+                  border: Border.all(color: AppColors.offWhite, width: 1.w),
                 ),
                 child: Row(
                   children: [
@@ -137,9 +130,7 @@ class TaskAttachmentsCard extends StatelessWidget {
                         uploadedFileName!,
                         style: AppTextStyles.medium14(
                           context,
-                        ).copyWith(
-                          color: AppColors.slateBlack,
-                        ),
+                        ).copyWith(color: AppColors.slateBlack),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -189,43 +180,34 @@ class TaskAttachmentsCard extends StatelessWidget {
             SizedBox(height: 8.h),
             Container(
               height: 132.h,
-              padding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-                vertical: 8.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: AppColors.offWhite,
-                  width: 1.w,
-                ),
+                border: Border.all(color: AppColors.offWhite, width: 1.w),
               ),
               child: Column(
                 children: [
                   Expanded(
                     child: TextField(
                       controller: notesController,
+                      onChanged: onNotesChanged,
                       maxLines: null,
                       maxLength: 120,
                       style: AppTextStyles.regular12(
                         context,
-                      ).copyWith(
-                        color: AppColors.slateBlack,
-                      ),
-                      buildCounter: (
-                        context, {
-                        required currentLength,
-                        required isFocused,
-                        maxLength,
-                      }) =>
-                          null,
+                      ).copyWith(color: AppColors.slateBlack),
+                      buildCounter:
+                          (
+                            context, {
+                            required currentLength,
+                            required isFocused,
+                            maxLength,
+                          }) => null,
                       decoration: InputDecoration(
                         hintText: S.of(context).notesPlaceholder,
                         hintStyle: AppTextStyles.regular12(
                           context,
-                        ).copyWith(
-                          color: AppColors.darkBlack.withOpacity(0.5),
-                        ),
+                        ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.zero,
                       ),
@@ -237,9 +219,7 @@ class TaskAttachmentsCard extends StatelessWidget {
                       "$charCount/120",
                       style: AppTextStyles.regular11(
                         context,
-                      ).copyWith(
-                        color: AppColors.darkBlack.withOpacity(0.5),
-                      ),
+                      ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
                     ),
                   ),
                 ],
@@ -249,112 +229,70 @@ class TaskAttachmentsCard extends StatelessWidget {
 
             // Confirm submission button
             Opacity(
-              opacity: (uploadedFileName == null || isFileError) ? 0.5 : 1.0,
+              opacity: (uploadedFileName == null || isFileError || isSubmitting)
+                  ? 0.5
+                  : 1.0,
               child: CustomButton(
-                onPressed: (uploadedFileName == null || isFileError)
+                onPressed:
+                    (uploadedFileName == null || isFileError || isSubmitting)
                     ? () {}
                     : onSubmit,
-                text: S.of(context).confirmSubmissionButtonText,
+                text: isSubmitting
+                    ? S.of(context).loading
+                    : S.of(context).confirmSubmissionButtonText,
                 backgroundColor: const Color(0xFF34DEA7),
                 borderRadius: 16.r,
                 height: 48.h,
               ),
             ),
           ] else ...[
-            // Completed/Submitted State details
-            Container(
-              padding: EdgeInsets.symmetric(vertical: 8.h),
-              decoration: const BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    color: AppColors.gray1,
-                  ),
+            ...attachments.map((attachment) {
+              return Container(
+                padding: EdgeInsets.symmetric(vertical: 8.h),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: AppColors.gray1)),
                 ),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(10.w),
-                    decoration: BoxDecoration(
-                      color: AppColors.gray1,
-                      shape: BoxShape.circle,
+                child: Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(10.w),
+                      decoration: BoxDecoration(
+                        color: AppColors.gray1,
+                        shape: BoxShape.circle,
+                      ),
+                      child: SvgPicture.asset(AppAssets.paper),
                     ),
-                    child: SvgPicture.asset(
-                      AppAssets.paper,
-                    ),
-                  ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          S.of(context).downloadLabel,
-                          style: AppTextStyles.medium12(
-                            context,
-                          ).copyWith(
-                            color: const Color(0xFF1E293B),
-                            fontWeight: FontWeight.bold,
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            attachment.fileName.isNotEmpty
+                                ? attachment.fileName
+                                : S.of(context).downloadLabel,
+                            style: AppTextStyles.medium12(context).copyWith(
+                              color: const Color(0xFF1E293B),
+                              fontWeight: FontWeight.bold,
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
-                        ),
-                        Text(
-                          S.of(context).fileSizePDF,
-                          style: AppTextStyles.regular11(
-                            context,
-                          ).copyWith(
-                            color: const Color(0xFF94A3B8),
+                          Text(
+                            attachment.fileSizeMb > 0
+                                ? '${attachment.fileSizeMb.toStringAsFixed(1)} MB'
+                                : attachment.fileType,
+                            style: AppTextStyles.regular11(
+                              context,
+                            ).copyWith(color: const Color(0xFF94A3B8)),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 8.h),
-            Container(
-              padding: EdgeInsets.symmetric(vertical: 8.h),
-              child: Row(
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(10.w),
-                    decoration: BoxDecoration(
-                      color: AppColors.gray1,
-                      shape: BoxShape.circle,
-                    ),
-                    child: SvgPicture.asset(
-                      AppAssets.paper,
-                    ),
-                  ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          S.of(context).downloadLabel,
-                          style: AppTextStyles.medium12(
-                            context,
-                          ).copyWith(
-                            color: const Color(0xFF1E293B),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          S.of(context).fileSizePDF,
-                          style: AppTextStyles.regular11(
-                            context,
-                          ).copyWith(
-                            color: const Color(0xFF94A3B8),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 200.h),
+                  ],
+                ),
+              );
+            }),
+            SizedBox(height: attachments.isEmpty ? 16.h : 24.h),
 
             // Read-only notes display
             Text(
@@ -371,18 +309,15 @@ class TaskAttachmentsCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.gray1,
                 borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: AppColors.offWhite,
-                  width: 1.w,
-                ),
+                border: Border.all(color: AppColors.offWhite, width: 1.w),
               ),
               child: Text(
                 notesController.text.isNotEmpty
                     ? notesController.text
                     : S.of(context).manualSubmissionNotes,
-                style: AppTextStyles.regular12(context).copyWith(
-                  color: AppColors.darkBlack.withOpacity(0.8),
-                ),
+                style: AppTextStyles.regular12(
+                  context,
+                ).copyWith(color: AppColors.darkBlack.withOpacity(0.8)),
               ),
             ),
           ],
