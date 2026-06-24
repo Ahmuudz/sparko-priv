@@ -35,4 +35,21 @@ abstract class ProfileApiService {
   Future<HttpResponse<dynamic>> updatePrivacy(
     @Body() Map<String, dynamic> body,
   );
+
+  @GET('/api/SupportTicket')
+  Future<HttpResponse<dynamic>> getSupportTickets();
+
+  @GET('/api/SupportTicket/{id}')
+  Future<HttpResponse<dynamic>> getSupportTicketDetails(
+    @Path('id') String id,
+    @Query('Ticketid') String ticketId,
+  );
+
+  @POST('/api/SupportTicket')
+  @MultiPart()
+  Future<HttpResponse<dynamic>> createSupportTicket({
+    @Part(name: 'Type') required String type,
+    @Part(name: 'Description') required String description,
+    @Part(name: 'Attachment') MultipartFile? attachment,
+  });
 }

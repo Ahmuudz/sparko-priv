@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 
 abstract class ProfileRepository {
@@ -15,5 +16,15 @@ abstract class ProfileRepository {
   Future<void> updatePrivacy({
     required bool isIdentityHidden,
     required bool allowPhotosInFinalReport,
+  });
+
+  Future<List<SupportTicketModel>> getSupportTickets();
+
+  Future<SupportTicketModel> getSupportTicketDetails(String id);
+
+  Future<void> createSupportTicket({
+    required String type,
+    required String description,
+    PlatformFile? attachment,
   });
 }

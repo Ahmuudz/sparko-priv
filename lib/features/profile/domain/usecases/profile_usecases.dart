@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 import 'package:sparko/features/profile/domain/repository/profile_repository.dart';
 
@@ -64,6 +65,44 @@ class UpdateProfilePrivacyUseCase {
     return _repository.updatePrivacy(
       isIdentityHidden: isIdentityHidden,
       allowPhotosInFinalReport: allowPhotosInFinalReport,
+    );
+  }
+}
+
+class GetSupportTicketsUseCase {
+  const GetSupportTicketsUseCase(this._repository);
+
+  final ProfileRepository _repository;
+
+  Future<List<SupportTicketModel>> call() {
+    return _repository.getSupportTickets();
+  }
+}
+
+class GetSupportTicketDetailsUseCase {
+  const GetSupportTicketDetailsUseCase(this._repository);
+
+  final ProfileRepository _repository;
+
+  Future<SupportTicketModel> call(String id) {
+    return _repository.getSupportTicketDetails(id);
+  }
+}
+
+class CreateSupportTicketUseCase {
+  const CreateSupportTicketUseCase(this._repository);
+
+  final ProfileRepository _repository;
+
+  Future<void> call({
+    required String type,
+    required String description,
+    PlatformFile? attachment,
+  }) {
+    return _repository.createSupportTicket(
+      type: type,
+      description: description,
+      attachment: attachment,
     );
   }
 }

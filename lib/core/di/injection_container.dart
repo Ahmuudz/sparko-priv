@@ -27,7 +27,10 @@ import 'package:sparko/features/profile/data/datasource/profile_remote_data_sour
 import 'package:sparko/features/profile/data/repository/profile_repository_impl.dart';
 import 'package:sparko/features/profile/domain/repository/profile_repository.dart';
 import 'package:sparko/features/profile/domain/usecases/profile_usecases.dart';
+import 'package:sparko/features/profile/presentation/cubit/create_ticket_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/support_tickets_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/ticket_details_cubit.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
 import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
@@ -153,6 +156,15 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<UpdateProfilePrivacyUseCase>(
     () => UpdateProfilePrivacyUseCase(sl<ProfileRepository>()),
   );
+  sl.registerLazySingleton<GetSupportTicketsUseCase>(
+    () => GetSupportTicketsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<GetSupportTicketDetailsUseCase>(
+    () => GetSupportTicketDetailsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<CreateSupportTicketUseCase>(
+    () => CreateSupportTicketUseCase(sl<ProfileRepository>()),
+  );
   sl.registerFactory<ProfileCubit>(
     () => ProfileCubit(
       getCurrentProfileUseCase: sl<GetCurrentProfileUseCase>(),
@@ -162,6 +174,22 @@ Future<void> configureDependencies() async {
       updateNotificationsUseCase: sl<UpdateProfileNotificationsUseCase>(),
       updatePrivacyUseCase: sl<UpdateProfilePrivacyUseCase>(),
       logoutUseCase: sl<LogoutUseCase>(),
+    ),
+  );
+  sl.registerFactory<SupportTicketsCubit>(
+    () => SupportTicketsCubit(
+      getSupportTicketsUseCase: sl<GetSupportTicketsUseCase>(),
+    ),
+  );
+  sl.registerFactoryParam<TicketDetailsCubit, String, void>(
+    (ticketId, _) => TicketDetailsCubit(
+      getSupportTicketDetailsUseCase: sl<GetSupportTicketDetailsUseCase>(),
+      ticketId: ticketId,
+    ),
+  );
+  sl.registerFactory<CreateTicketCubit>(
+    () => CreateTicketCubit(
+      createSupportTicketUseCase: sl<CreateSupportTicketUseCase>(),
     ),
   );
 

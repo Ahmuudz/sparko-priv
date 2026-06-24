@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:retrofit/dio.dart';
 import 'package:sparko/core/error/exceptions.dart';
 import 'package:sparko/features/auth/data/models/api_response_model.dart';
 import 'package:sparko/features/profile/data/datasource/profile_api_service.dart';
+import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/data/models/user_profile_model.dart';
 
 abstract class ProfileRemoteDataSource {
@@ -20,6 +23,16 @@ abstract class ProfileRemoteDataSource {
   Future<void> updatePrivacy({
     required bool isIdentityHidden,
     required bool allowPhotosInFinalReport,
+  });
+
+  Future<List<SupportTicketModel>> getSupportTickets();
+
+  Future<SupportTicketModel> getSupportTicketDetails(String id);
+
+  Future<void> createSupportTicket({
+    required String type,
+    required String description,
+    PlatformFile? attachment,
   });
 }
 
@@ -83,13 +96,46 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     );
   }
 
+  @override
+  Future<List<SupportTicketModel>> getSupportTickets() async {
+    final response = await _requestList(_apiService.getSupportTickets);
+    return response
+        .whereType<Map<String, dynamic>>()
+        .map(SupportTicketModel.fromJson)
+        .toList(growable: false);
+  }
+
+  @override
+  Future<SupportTicketModel> getSupportTicketDetails(String id) async {
+    final response = await _request(
+      () => _apiService.getSupportTicketDetails(id, id),
+    );
+    final data = _requireData(response, 'Empty ticket details payload');
+    return SupportTicketModel.fromJson(data);
+  }
+
+  @override
+  Future<void> createSupportTicket({
+    required String type,
+    required String description,
+    PlatformFile? attachment,
+  }) async {
+    await _requestBool(
+      () => _apiService.createSupportTicket(
+        type: type,
+        description: description,
+        attachment: attachment == null ? null : _multipartFile(attachment),
+      ),
+    );
+  }
+
   Future<ApiResponseModel<Map<String, dynamic>>> _request(
     Future<HttpResponse<dynamic>> Function() call,
   ) async {
     try {
       final response = await call();
       final envelope = ApiResponseModel.fromJsonMap(
-        response.data,
+        _normalizeResponseData(response.data),
         httpStatus: response.response.statusCode ?? 0,
       );
       envelope.ensureSuccess();
@@ -109,7 +155,7 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     try {
       final response = await call();
       final envelope = ApiResponseModel.fromJsonBool(
-        response.data,
+        _normalizeResponseData(response.data),
         httpStatus: response.response.statusCode ?? 0,
       );
       envelope.ensureSuccess();
@@ -129,7 +175,7 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     try {
       final response = await call();
       final envelope = ApiResponseModel.fromJsonString(
-        response.data,
+        _normalizeResponseData(response.data),
         httpStatus: response.response.statusCode ?? 0,
       );
       envelope.ensureSuccess();
@@ -141,6 +187,41 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
       }
       rethrow;
     }
+  }
+
+  Future<List<dynamic>> _requestList(
+    Future<HttpResponse<dynamic>> Function() call,
+  ) async {
+    try {
+      final response = await call();
+      final body = _normalizeResponseData(response.data);
+      if (body is! Map<String, dynamic>) {
+        throw const ServerException('Unexpected response format');
+      }
+      final envelope = ApiResponseModel<List<dynamic>>(
+        isSuccess: body['isSuccess'] as bool? ?? false,
+        message: body['message'] as String? ?? '',
+        data: body['data'] is List ? body['data'] as List<dynamic> : null,
+        errors: const <String>[],
+        statusCode:
+            body['statusCode'] as int? ?? response.response.statusCode ?? 0,
+      );
+      envelope.ensureSuccess();
+      return envelope.data ?? const <dynamic>[];
+    } on DioException catch (error) {
+      final mappedError = error.error;
+      if (mappedError is AppException) {
+        throw mappedError;
+      }
+      rethrow;
+    }
+  }
+
+  dynamic _normalizeResponseData(dynamic data) {
+    if (data is String) {
+      return jsonDecode(data);
+    }
+    return data;
   }
 
   Map<String, dynamic> _requireData(

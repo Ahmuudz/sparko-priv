@@ -103,6 +103,31 @@ void main() {
 
       expect(avatarUrl, 'https://cdn.example.com/new-avatar.png');
     });
+
+    test('maps support tickets response', () async {
+      final dataSource = ProfileRemoteDataSourceImpl(_ProfileApiServiceFake());
+
+      final tickets = await dataSource.getSupportTickets();
+
+      expect(tickets, hasLength(1));
+      expect(tickets.first.id, 'ticket-1');
+      expect(tickets.first.type, '1');
+      expect(tickets.first.description, 'Need support');
+      expect(tickets.first.attachments.first.name, 'file.pdf');
+    });
+
+    test('sends create support ticket multipart fields', () async {
+      final apiService = _ProfileApiServiceFake();
+      final dataSource = ProfileRemoteDataSourceImpl(apiService);
+
+      await dataSource.createSupportTicket(
+        type: '2',
+        description: 'Update my data',
+      );
+
+      expect(apiService.lastTicketType, '2');
+      expect(apiService.lastTicketDescription, 'Update my data');
+    });
   });
 }
 
@@ -111,6 +136,8 @@ class _ProfileApiServiceFake implements ProfileApiService {
   Map<String, dynamic>? lastDetailsBody;
   Map<String, dynamic>? lastNotificationsBody;
   Map<String, dynamic>? lastPrivacyBody;
+  String? lastTicketType;
+  String? lastTicketDescription;
 
   @override
   Future<HttpResponse<dynamic>> getCurrentProfile() async {
@@ -178,6 +205,66 @@ class _ProfileApiServiceFake implements ProfileApiService {
       'errors': null,
       'statusCode': 200,
     });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> getSupportTickets() async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'id': 'ticket-1',
+          'type': '1',
+          'description': 'Need support',
+          'status': 'Active',
+          'createdAt': '2026-06-24T12:00:00Z',
+          'attachments': <Map<String, dynamic>>[
+            <String, dynamic>{
+              'fileName': 'file.pdf',
+              'fileSizeMb': 2.4,
+              'fileUrl': 'https://cdn.example.com/file.pdf',
+            },
+          ],
+          'response': 'Done',
+        },
+      ],
+      'errors': null,
+      'statusCode': 200,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> getSupportTicketDetails(
+    String id,
+    String ticketId,
+  ) async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': <String, dynamic>{
+        'id': id,
+        'type': '1',
+        'description': 'Need support',
+        'status': 'Active',
+        'createdAt': '2026-06-24T12:00:00Z',
+        'attachments': const <Map<String, dynamic>>[],
+        'response': 'Done',
+      },
+      'errors': null,
+      'statusCode': 200,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> createSupportTicket({
+    required String type,
+    required String description,
+    MultipartFile? attachment,
+  }) async {
+    lastTicketType = type;
+    lastTicketDescription = description;
+    return _boolResponse();
   }
 
   HttpResponse<dynamic> _boolResponse() {
