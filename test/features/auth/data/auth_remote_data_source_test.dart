@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:retrofit/dio.dart';
+import 'package:sparko/core/error/exceptions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/features/auth/data/datasource/auth_api_service.dart';
@@ -29,6 +30,48 @@ void main() {
 
       expect(result, isFalse);
     });
+
+    test('logout clears auth tokens after success', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final preferences = await SharedPreferences.getInstance();
+      final tokenStorage = AuthTokenStorage(preferences);
+      await tokenStorage.saveTokens(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        refreshTokenExpiration: 'expires',
+      );
+      final dataSource = AuthRemoteDataSourceImpl(
+        const _ProfileApiServiceFake(false),
+        tokenStorage,
+      );
+
+      await dataSource.logout();
+
+      expect(tokenStorage.accessToken, isNull);
+      expect(tokenStorage.refreshToken, isNull);
+      expect(tokenStorage.refreshTokenExpiration, isNull);
+    });
+
+    test('logout clears auth tokens when endpoint fails', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final preferences = await SharedPreferences.getInstance();
+      final tokenStorage = AuthTokenStorage(preferences);
+      await tokenStorage.saveTokens(
+        accessToken: 'access',
+        refreshToken: 'refresh',
+        refreshTokenExpiration: 'expires',
+      );
+      final dataSource = AuthRemoteDataSourceImpl(
+        const _ProfileApiServiceFake(false, logoutThrows: true),
+        tokenStorage,
+      );
+
+      await expectLater(dataSource.logout(), throwsA(isA<ServerException>()));
+
+      expect(tokenStorage.accessToken, isNull);
+      expect(tokenStorage.refreshToken, isNull);
+      expect(tokenStorage.refreshTokenExpiration, isNull);
+    });
   });
 }
 
@@ -44,9 +87,13 @@ Future<AuthRemoteDataSource> _buildDataSource({
 }
 
 class _ProfileApiServiceFake implements AuthApiService {
-  const _ProfileApiServiceFake(this.isFirstTimeLogin);
+  const _ProfileApiServiceFake(
+    this.isFirstTimeLogin, {
+    this.logoutThrows = false,
+  });
 
   final bool isFirstTimeLogin;
+  final bool logoutThrows;
 
   @override
   Future<HttpResponse<dynamic>> getCurrentProfile() async {
@@ -70,8 +117,17 @@ class _ProfileApiServiceFake implements AuthApiService {
   }
 
   @override
-  Future<HttpResponse<dynamic>> logout(Map<String, dynamic> body) {
-    throw UnimplementedError();
+  Future<HttpResponse<dynamic>> logout(Map<String, dynamic> body) async {
+    if (logoutThrows) {
+      throw const ServerException('Logout failed');
+    }
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': true,
+      'errors': null,
+      'statusCode': 200,
+    });
   }
 
   @override

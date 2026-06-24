@@ -146,8 +146,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       await _tokenStorage.saveAccessToken(accessToken);
     }
 
-    await _request(() => _apiService.logout(<String, dynamic>{}));
-    await _tokenStorage.clear();
+    try {
+      await _request(() => _apiService.logout(<String, dynamic>{}));
+    } finally {
+      await _tokenStorage.clear();
+    }
   }
 
   Future<ApiResponseModel<Map<String, dynamic>>> _request(

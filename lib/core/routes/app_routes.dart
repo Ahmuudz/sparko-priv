@@ -44,6 +44,7 @@ import 'package:sparko/features/select_training_flow/data/models/training_applic
 import 'package:sparko/features/select_training_flow/presentation/models/training_program_selection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sparko/core/di/injection_container.dart';
+import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
 
@@ -188,7 +189,8 @@ class AppRoutes {
         final initialProgramName = settings.arguments as String?;
         return MaterialPageRoute<void>(
           builder: (_) => BlocProvider<DailyTasksListCubit>(
-            create: (_) => sl<DailyTasksListCubit>(param1: initialProgramName)..load(),
+            create: (_) =>
+                sl<DailyTasksListCubit>(param1: initialProgramName)..load(),
             child: DailyTasksListScreen(programName: initialProgramName),
           ),
         );
@@ -233,17 +235,26 @@ class AppRoutes {
         );
       case accountDetails:
         return MaterialPageRoute<void>(
-          builder: (_) => const AccountDetailsScreen(),
+          builder: (_) => BlocProvider<ProfileCubit>(
+            create: (_) => sl<ProfileCubit>()..loadProfile(),
+            child: const AccountDetailsScreen(),
+          ),
         );
       case languageSelection:
         return MaterialPageRoute<void>(
-          builder: (_) => const LanguageSelectionScreen(),
+          builder: (_) => BlocProvider<ProfileCubit>(
+            create: (_) => sl<ProfileCubit>()..loadProfile(),
+            child: const LanguageSelectionScreen(),
+          ),
         );
       case support:
         return MaterialPageRoute<void>(builder: (_) => const SupportScreen());
       case privacyAndSecurity:
         return MaterialPageRoute<void>(
-          builder: (_) => const PrivacyAndSecurityScreen(),
+          builder: (_) => BlocProvider<ProfileCubit>(
+            create: (_) => sl<ProfileCubit>()..loadProfile(),
+            child: const PrivacyAndSecurityScreen(),
+          ),
         );
       case supportChat:
         return MaterialPageRoute<void>(

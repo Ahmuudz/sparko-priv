@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/features/dashboard/presentation/widgets/custom_floating_nav_bar.dart';
 import 'package:sparko/features/home/presentation/pages/home_screen.dart';
+import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/profile_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
@@ -29,7 +32,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
         },
       ),
       const OrdersTrackingScreen(),
-      const ProfileScreen(),
+      BlocProvider<ProfileCubit>(
+        create: (_) => sl<ProfileCubit>()..loadProfile(),
+        child: const ProfileScreen(),
+      ),
     ];
 
     return Scaffold(
@@ -38,12 +44,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         children: [
           // Current page view
           Positioned.fill(
-            child: IndexedStack(
-              index: _selectedIndex,
-              children: pages,
-            ),
+            child: IndexedStack(index: _selectedIndex, children: pages),
           ),
-          
+
           // Floating bottom navigation bar
           Align(
             alignment: Alignment.bottomCenter,

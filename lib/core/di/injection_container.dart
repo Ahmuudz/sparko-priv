@@ -22,6 +22,12 @@ import 'package:sparko/features/auth/domain/usecases/reset_password_usecase.dart
 import 'package:sparko/features/auth/domain/usecases/send_otp_usecase.dart';
 import 'package:sparko/features/auth/domain/usecases/verify_otp_usecase.dart';
 import 'package:sparko/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:sparko/features/profile/data/datasource/profile_api_service.dart';
+import 'package:sparko/features/profile/data/datasource/profile_remote_data_source.dart';
+import 'package:sparko/features/profile/data/repository/profile_repository_impl.dart';
+import 'package:sparko/features/profile/domain/repository/profile_repository.dart';
+import 'package:sparko/features/profile/domain/usecases/profile_usecases.dart';
+import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
 import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
@@ -116,6 +122,46 @@ Future<void> configureDependencies() async {
     ),
   );
 
+  // Profile Feature
+  sl.registerLazySingleton<ProfileApiService>(
+    () => ProfileApiService(sl<Dio>()),
+  );
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(sl<ProfileApiService>()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl<ProfileRemoteDataSource>()),
+  );
+  sl.registerLazySingleton<GetCurrentProfileUseCase>(
+    () => GetCurrentProfileUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfileLanguageUseCase>(
+    () => UpdateProfileLanguageUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UploadProfileAvatarUseCase>(
+    () => UploadProfileAvatarUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfileDetailsUseCase>(
+    () => UpdateProfileDetailsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfileNotificationsUseCase>(
+    () => UpdateProfileNotificationsUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<UpdateProfilePrivacyUseCase>(
+    () => UpdateProfilePrivacyUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerFactory<ProfileCubit>(
+    () => ProfileCubit(
+      getCurrentProfileUseCase: sl<GetCurrentProfileUseCase>(),
+      updateLanguageUseCase: sl<UpdateProfileLanguageUseCase>(),
+      uploadAvatarUseCase: sl<UploadProfileAvatarUseCase>(),
+      updateDetailsUseCase: sl<UpdateProfileDetailsUseCase>(),
+      updateNotificationsUseCase: sl<UpdateProfileNotificationsUseCase>(),
+      updatePrivacyUseCase: sl<UpdateProfilePrivacyUseCase>(),
+      logoutUseCase: sl<LogoutUseCase>(),
+    ),
+  );
+
   // Training Applications Feature
   sl.registerLazySingleton<TrainingApplicationsApiService>(
     () => TrainingApplicationsApiService(sl<Dio>()),
@@ -189,8 +235,8 @@ Future<void> configureDependencies() async {
   sl.registerFactoryParam<DayTimelineCubit, Map<String, String>, void>(
     (params, _) => DayTimelineCubit(
       getTimelineUseCase: sl<GetDayTimelineUseCase>(),
-      programId: params?['programId'] ?? '',
-      targetDate: params?['targetDate'] ?? '',
+      programId: params['programId'] ?? '',
+      targetDate: params['targetDate'] ?? '',
     ),
   );
 }
