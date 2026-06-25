@@ -479,8 +479,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
 
     return Column(
       crossAxisAlignment: isRtl
-          ? CrossAxisAlignment.end
-          : CrossAxisAlignment.start,
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.end,
       children: [
         Text(
           S.of(context).trainingFocus,
