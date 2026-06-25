@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:sparko/core/theme/app_colors.dart';
 
 class SvgIcon extends StatelessWidget {
   const SvgIcon({
@@ -26,18 +25,14 @@ class SvgIcon extends StatelessWidget {
       height: resolvedHeight,
       child: FittedBox(
         fit: BoxFit.contain,
-        child: color != null
-            ? SvgPicture.asset(
-                asset,
-                width: resolvedWidth,
-                height: resolvedHeight,
-                color: color,
-              )
-            : SvgPicture.asset(
-                asset,
-                width: resolvedWidth,
-                height: resolvedHeight,
-              ),
+        child: SvgPicture.asset(
+          asset,
+          width: resolvedWidth,
+          height: resolvedHeight,
+          colorFilter: color != null
+              ? ColorFilter.mode(color!, BlendMode.srcIn)
+              : null,
+        ),
       ),
     );
   }

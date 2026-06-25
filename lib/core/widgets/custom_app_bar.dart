@@ -29,14 +29,11 @@ class CustomAppBar extends StatelessWidget {
   final bool centerTitle;
   final Widget? prefixTitleIcon;
   final Widget? trailingAction;
-  
 
   static double _balanceWidth(BuildContext context) => 52.sp;
 
   Widget _back(BuildContext context) {
-    return ArrowBackButton(
-      onTap: onBack ?? () => Navigator.pop(context),
-    );
+    return ArrowBackButton(onTap: onBack ?? () => Navigator.pop(context));
   }
 
   @override
@@ -56,48 +53,51 @@ class CustomAppBar extends StatelessWidget {
           )
         : SizedBox(width: balance);
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+    return Stack(
+      alignment: Alignment.center,
       children: <Widget>[
-        startSide,
-        Expanded(
-          child: showLogo
-              ? Center(
-                  child: SvgIcon(
-                    asset: 'assets/images/Group.svg',
-                    height: 40.sp,
-                    width: 84.56.sp,
-                    color: AppColors.primary,
+        // Title / Logo — always truly centered on the full width
+        if (showLogo)
+          Center(
+            child: SvgIcon(
+              asset: 'assets/images/Group.svg',
+              height: 40.sp,
+              width: 84.56.sp,
+              color: AppColors.primary,
+            ),
+          )
+        else if (title != null && title!.isNotEmpty)
+          Center(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (prefixTitleIcon != null) ...[
+                  prefixTitleIcon!,
+                  SizedBox(width: 8.sp),
+                ],
+                Text(
+                  title!,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.semiBold20(context).copyWith(
+                    color: AppColors.darkBlack,
+                    fontWeight: FontWeight.w600,
                   ),
-                )
-              : title != null && title!.isNotEmpty
-              ? Padding(
-                  padding: EdgeInsetsDirectional.only(start: centerTitle ? 0.0 : 16.sp),
-                  child: Align(
-                    alignment: centerTitle ? Alignment.center : AlignmentDirectional.centerStart,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: centerTitle ? MainAxisAlignment.center : MainAxisAlignment.start,
-                      children: [
-                        if (prefixTitleIcon != null) ...[
-                          prefixTitleIcon!,
-                          SizedBox(width: 8.sp),
-                        ],
-                        Text(
-                          title!,
-                          textAlign: centerTitle ? TextAlign.center : TextAlign.start,
-                          style: AppTextStyles.semiBold20(context).copyWith(
-                            color: AppColors.darkBlack,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ),
+
+        // Start side (back button) pinned to the left/right edge
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: startSide,
         ),
-        endSide,
+
+        // End side (trailing action) pinned to the opposite edge
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: endSide,
+        ),
       ],
     );
   }
