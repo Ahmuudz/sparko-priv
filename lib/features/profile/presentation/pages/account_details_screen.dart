@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,6 +16,9 @@ import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_state.dart';
 import 'package:sparko/features/profile/presentation/widgets/training_focus_card.dart';
+import 'package:sparko/core/utils/constants.dart';
+import 'package:sparko/core/di/injection_container.dart';
+import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class AccountDetailsScreen extends StatefulWidget {
@@ -278,11 +282,22 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
 
   Widget _buildAvatarImage(String? avatarUrl) {
     final url = avatarUrl?.trim();
-    if (url != null && url.startsWith('http')) {
+    if (url != null && url.isNotEmpty) {
+      final String fullUrl = url.startsWith('http')
+          ? url
+          : '${AppConstants.baseUrl}${url.startsWith('/') ? '' : '/'}$url';
+      final token = sl<AuthTokenStorage>().accessToken;
       return Image.network(
-        url,
+        fullUrl,
+        headers: token != null && token.isNotEmpty
+            ? {'Authorization': 'Bearer $token'}
+            : null,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) {
+        errorBuilder: (_, error, _) {
+          if (kDebugMode) {
+            debugPrint('Failed to load avatar image from: $fullUrl');
+            debugPrint('Image loading error detail: $error');
+          }
           return Image.asset(AppAssets.majedPic, fit: BoxFit.cover);
         },
       );

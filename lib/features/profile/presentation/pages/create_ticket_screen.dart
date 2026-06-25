@@ -23,9 +23,7 @@ class CreateTicketScreen extends StatelessWidget {
   }
 
   void _openLiveChat(BuildContext context) {
-    Navigator.of(context).pushReplacementNamed(
-      '/support-chat', // AppRoutes.supportChat
-    );
+    Navigator.pop(context, 'chat');
   }
 
   @override
@@ -419,35 +417,6 @@ class _CreateTicketTabs extends StatelessWidget {
         textDirection: isRtl ? ui.TextDirection.rtl : ui.TextDirection.ltr,
         children: [
           Expanded(
-            child: GestureDetector(
-              onTap: onTicketsTap,
-              child: Container(
-                height: double.infinity,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.gray1,
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(color: AppColors.gray3),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 4,
-                      offset: const Offset(0, 1),
-                    ),
-                  ],
-                ),
-                child: Text(
-                  S.of(context).supportTicketsTab,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.semiBold16(
-                    context,
-                  ).copyWith(color: AppColors.slateBlack),
-                ),
-              ),
-            ),
-          ),
-          SizedBox(width: 24.w),
-          Expanded(
             child: Material(
               color: Colors.transparent,
               child: InkWell(
@@ -502,6 +471,35 @@ class _CreateTicketTabs extends StatelessWidget {
                       ),
                     ],
                   ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(width: 24.w),
+          Expanded(
+            child: GestureDetector(
+              onTap: onTicketsTap,
+              child: Container(
+                height: double.infinity,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.gray1,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(color: AppColors.gray3),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 4,
+                      offset: const Offset(0, 1),
+                    ),
+                  ],
+                ),
+                child: Text(
+                  S.of(context).supportTicketsTab,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.semiBold16(
+                    context,
+                  ).copyWith(color: AppColors.slateBlack),
                 ),
               ),
             ),

@@ -37,13 +37,13 @@ class StudentIdCard extends StatelessWidget {
             begin: Alignment.topRight,
             end: Alignment.bottomLeft,
             colors: [
-              Color(0xFF39C499), // rgb(57, 196, 153)
               Color(0xFF037B47), // rgb(3, 123, 71)
+              Color(0xFF39C499), // rgb(57, 196, 153)
             ],
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF037B47).withOpacity(0.2),
+              color: const Color(0xFF037B47).withValues(alpha: 0.2),
               blurRadius: 15,
               offset: const Offset(0, 8),
             ),
@@ -89,7 +89,7 @@ class StudentIdCard extends StatelessWidget {
                     Text(
                       S.of(context).cardIssuedAfterJoining,
                       style: AppTextStyles.regular14(context).copyWith(
-                        color: AppColors.white.withOpacity(0.8),
+                        color: AppColors.white.withValues(alpha: 0.8),
                         fontSize: 14.sp,
                       ),
                       textAlign: TextAlign.center,
@@ -169,7 +169,7 @@ class StudentIdCard extends StatelessWidget {
 
               // Bottom Banner: "عرض البطاقة" (Show Card) stretching fully edge-to-edge
               Container(
-                color: Colors.black.withOpacity(0.2),
+                color: Colors.black.withValues(alpha: 0.2),
                 padding: EdgeInsets.symmetric(vertical: 9.h, horizontal: 20.w),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,

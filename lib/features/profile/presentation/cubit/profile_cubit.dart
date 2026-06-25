@@ -91,6 +91,8 @@ class ProfileCubit extends Cubit<ProfileState> {
     return _save(() async {
       final body = <String, dynamic>{
         'fullName': fullName,
+        'name': fullName,
+        'userName': fullName,
         'nationalId': nationalId,
         'phoneNumber': phoneNumber,
         'email': email,

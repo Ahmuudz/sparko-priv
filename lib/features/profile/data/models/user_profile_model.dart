@@ -22,7 +22,10 @@ class UserProfileModel extends UserProfile {
 
   factory UserProfileModel.fromJson(Map<String, dynamic> json) {
     return UserProfileModel(
-      fullName: _string(json, 'fullName'),
+      fullName: _nullableString(json, 'fullName') ??
+          _nullableString(json, 'name') ??
+          _nullableString(json, 'userName') ??
+          '',
       nationalId: _string(json, 'nationalId'),
       phoneNumber: _string(json, 'phoneNumber'),
       email: _string(json, 'email'),
@@ -47,7 +50,10 @@ class UserProfileModel extends UserProfile {
       avatarUrl:
           _nullableString(json, 'avatarUrl') ??
           _nullableString(json, 'profileImageUrl') ??
-          _nullableString(json, 'profilePictureUrl'),
+          _nullableString(json, 'profilePictureUrl') ??
+          _nullableString(json, 'imageUrl') ??
+          _nullableString(json, 'image') ??
+          _nullableString(json, 'avatar'),
       spkId:
           _nullableString(json, 'spkId') ?? _nullableString(json, 'sparkoId'),
     );

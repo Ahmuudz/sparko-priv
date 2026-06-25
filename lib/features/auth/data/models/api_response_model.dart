@@ -85,10 +85,19 @@ class ApiResponseModel<T> {
     if (responseBody is! Map<String, dynamic>) {
       throw const ServerException('Unexpected response format');
     }
+    final rawData = responseBody['data'];
+    String? parsedData;
+    if (rawData is String) {
+      parsedData = rawData;
+    } else if (rawData is Map) {
+      parsedData = rawData['imageUrl']?.toString() ??
+          rawData['avatarUrl']?.toString() ??
+          rawData['url']?.toString();
+    }
     return ApiResponseModel<String>(
       isSuccess: responseBody['isSuccess'] as bool? ?? false,
       message: responseBody['message'] as String? ?? '',
-      data: responseBody['data'] as String?,
+      data: parsedData,
       errors: _stringList(responseBody['errors']),
       statusCode: responseBody['statusCode'] as int? ?? httpStatus,
     );
