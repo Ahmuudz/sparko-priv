@@ -78,5 +78,20 @@ void main() {
       expect(parsed.data, '/recommendationletters/file.pdf');
       expect(() => parsed.ensureSuccess(), returnsNormally);
     });
+
+    test('fromJsonString parses map imageUrl payload', () {
+      final raw = <String, dynamic>{
+        'isSuccess': true,
+        'message': 'Success',
+        'data': <String, dynamic>{'imageUrl': '/avatars/file.jpg'},
+        'errors': null,
+        'statusCode': 200,
+      };
+
+      final parsed = ApiResponseModel.fromJsonString(raw, httpStatus: 200);
+
+      expect(parsed.data, '/avatars/file.jpg');
+      expect(() => parsed.ensureSuccess(), returnsNormally);
+    });
   });
 }

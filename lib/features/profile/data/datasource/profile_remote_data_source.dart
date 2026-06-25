@@ -6,6 +6,7 @@ import 'package:retrofit/dio.dart';
 import 'package:sparko/core/error/exceptions.dart';
 import 'package:sparko/features/auth/data/models/api_response_model.dart';
 import 'package:sparko/features/profile/data/datasource/profile_api_service.dart';
+import 'package:http_parser/http_parser.dart';
 import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/data/models/user_profile_model.dart';
 
@@ -235,14 +236,59 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     return data;
   }
 
+  String _safeFilename(String filename) {
+    final dotIndex = filename.lastIndexOf('.');
+    if (dotIndex != -1) {
+      final ext = filename.substring(dotIndex).toLowerCase();
+      if (ext == '.jpeg' || ext == '.heic') {
+        return '${filename.substring(0, dotIndex)}.jpg';
+      }
+      return '${filename.substring(0, dotIndex)}$ext';
+    }
+    return filename;
+  }
+
+  MediaType? _getMediaType(String filename) {
+    final name = filename.toLowerCase();
+    if (name.endsWith('.png')) {
+      return MediaType('image', 'png');
+    }
+    if (name.endsWith('.jpg') || name.endsWith('.jpeg') || name.endsWith('.heic')) {
+      return MediaType('image', 'jpeg');
+    }
+    if (name.endsWith('.gif')) {
+      return MediaType('image', 'gif');
+    }
+    if (name.endsWith('.pdf')) {
+      return MediaType('application', 'pdf');
+    }
+    if (name.endsWith('.doc')) {
+      return MediaType('application', 'msword');
+    }
+    if (name.endsWith('.docx')) {
+      return MediaType('application', 'vnd.openxmlformats-officedocument.wordprocessingml.document');
+    }
+    return null;
+  }
+
   MultipartFile _multipartFile(PlatformFile file) {
     final path = file.path;
+    final filename = _safeFilename(file.name);
+    final mediaType = _getMediaType(filename);
     if (path != null && path.isNotEmpty) {
-      return MultipartFile.fromFileSync(path, filename: file.name);
+      return MultipartFile.fromFileSync(
+        path,
+        filename: filename,
+        contentType: mediaType,
+      );
     }
     final bytes = file.bytes;
     if (bytes != null) {
-      return MultipartFile.fromBytes(bytes, filename: file.name);
+      return MultipartFile.fromBytes(
+        bytes,
+        filename: filename,
+        contentType: mediaType,
+      );
     }
     throw const ServerException('Unable to read selected file');
   }
