@@ -33,10 +33,7 @@ class ProfileMenuTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(24.r),
-          border: Border.all(
-            color: AppColors.gray3,
-            width: 1.w,
-          ),
+          border: Border.all(color: AppColors.gray3, width: 1.w),
         ),
         child: Row(
           children: [
@@ -44,7 +41,11 @@ class ProfileMenuTile extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(12.w),
               decoration: BoxDecoration(
-                color: iconBgColor ?? const Color(0xFFDBD300).withOpacity(0.08), // Soft yellow/gold tint
+                color:
+                    iconBgColor ??
+                    const Color(
+                      0xFFDBD300,
+                    ).withOpacity(0.08), // Soft yellow/gold tint
                 borderRadius: BorderRadius.circular(14.r),
               ),
               child: icon,
@@ -79,13 +80,14 @@ class ProfileMenuTile extends StatelessWidget {
             SizedBox(width: 12.w),
 
             // 3. Trailing Control (on the far-left under RTL)
-            trailing ?? Icon(
-              Directionality.of(context) == TextDirection.rtl
-                  ? Icons.arrow_back_ios_new_rounded
-                  : Icons.arrow_forward_ios_rounded,
-              size: 14.sp,
-              color: AppColors.gray4.withOpacity(0.5),
-            ),
+            trailing ??
+                Icon(
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.arrow_forward_ios_rounded
+                      : Icons.arrow_back_ios_new_rounded,
+                  size: 14.sp,
+                  color: AppColors.gray4.withOpacity(0.5),
+                ),
           ],
         ),
       ),

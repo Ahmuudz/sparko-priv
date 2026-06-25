@@ -215,6 +215,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               height: 16.h,
                             ),
                           ),
+                          Icon(
+                            Directionality.of(context) == TextDirection.rtl
+                                ? Icons.arrow_forward_ios_rounded
+                                : Icons.arrow_back_ios_new_rounded,
+                            size: 14.sp,
+                            color: AppColors.gray4.withOpacity(0.5),
+                          ),
                         ],
                       ),
                     ),
