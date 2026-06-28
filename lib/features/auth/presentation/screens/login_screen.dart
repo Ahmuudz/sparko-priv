@@ -75,12 +75,27 @@ class _LoginScreenState extends State<LoginScreen> {
             });
           }
           if (state.status == AuthStatus.success) {
-            final targetRoute = state.isFirstTimeLogin == true
-                ? AppRoutes.intro
-                : AppRoutes.dashboard;
-            Navigator.of(
-              context,
-            ).pushNamedAndRemoveUntil(targetRoute, (route) => false);
+            final userStatus = state.userStatus?.toLowerCase();
+            if (userStatus == 'pending' ||
+                userStatus == 'waiting' ||
+                userStatus == 'waitingforapprove') {
+              Navigator.of(context).pushNamedAndRemoveUntil(
+                AppRoutes.waitingForApproveScreen,
+                (route) => false,
+              );
+            } else if (userStatus == 'rejected') {
+              Navigator.of(context).pushNamedAndRemoveUntil(
+                AppRoutes.rejectedScreen,
+                (route) => false,
+              );
+            } else {
+              final targetRoute = state.isFirstTimeLogin == true
+                  ? AppRoutes.intro
+                  : AppRoutes.dashboard;
+              Navigator.of(
+                context,
+              ).pushNamedAndRemoveUntil(targetRoute, (route) => false);
+            }
           }
         },
         builder: (context, state) {

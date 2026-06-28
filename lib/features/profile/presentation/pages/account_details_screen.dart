@@ -298,11 +298,24 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
             debugPrint('Failed to load avatar image from: $fullUrl');
             debugPrint('Image loading error detail: $error');
           }
-          return Image.asset(AppAssets.majedPic, fit: BoxFit.cover);
+          return _buildAvatarPlaceholder();
         },
       );
     }
-    return Image.asset(AppAssets.majedPic, fit: BoxFit.cover);
+    return _buildAvatarPlaceholder();
+  }
+
+  Widget _buildAvatarPlaceholder() {
+    return Container(
+      color: AppColors.gray2,
+      child: Center(
+        child: Icon(
+          Icons.person,
+          color: AppColors.gray4,
+          size: 50.w,
+        ),
+      ),
+    );
   }
 
   Widget _buildAccountFields() {

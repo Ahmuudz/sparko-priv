@@ -5,7 +5,9 @@ import 'package:sparko/core/di/injection_container.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/features/dashboard/presentation/widgets/custom_floating_nav_bar.dart';
 import 'package:sparko/features/home/presentation/pages/home_screen.dart';
+import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/profile_screen.dart';
 import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
@@ -23,13 +25,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      const HomePage(),
-      TasksScreen(
-        onTabChanged: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+      BlocProvider<HomeCubit>(
+        create: (_) => sl<HomeCubit>()..loadHomeSummary(),
+        child: const HomePage(),
+      ),
+      BlocProvider<TasksCubit>(
+        create: (_) => sl<TasksCubit>()..loadProgramsProgress(),
+        child: TasksScreen(
+          onTabChanged: (index) {
+            setState(() {
+              _selectedIndex = index;
+            });
+          },
+        ),
       ),
       const OrdersTrackingScreen(),
       BlocProvider<ProfileCubit>(

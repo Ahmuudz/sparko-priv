@@ -58,14 +58,16 @@ class AuthCubit extends Cubit<AuthState> {
       if (accessToken == null || accessToken.isEmpty) {
         throw const ServerException('Missing access token');
       }
-      final isFirstTimeLogin = await _getIsFirstTimeLoginUseCase(
+      final authProfile = await _getIsFirstTimeLoginUseCase(
         accessToken: accessToken,
       );
       emit(
         AuthState(
           status: AuthStatus.success,
           user: user,
-          isFirstTimeLogin: isFirstTimeLogin,
+          isFirstTimeLogin: authProfile.isFirstTimeLogin,
+          userStatus: authProfile.status,
+          isRegistrationComplete: authProfile.isRegistrationComplete,
         ),
       );
     } on AppException catch (error) {

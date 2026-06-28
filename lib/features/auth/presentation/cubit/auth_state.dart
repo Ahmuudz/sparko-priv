@@ -11,27 +11,43 @@ class AuthState extends Equatable {
     this.user,
     this.message,
     this.isFirstTimeLogin,
+    this.userStatus,
+    this.isRegistrationComplete,
   });
 
   final AuthStatus status;
   final User? user;
   final String? message;
   final bool? isFirstTimeLogin;
+  final String? userStatus;
+  final bool? isRegistrationComplete;
 
   AuthState copyWith({
     AuthStatus? status,
     User? user,
     String? message,
     bool? isFirstTimeLogin,
+    String? userStatus,
+    bool? isRegistrationComplete,
   }) {
     return AuthState(
       status: status ?? this.status,
       user: user ?? this.user,
       message: message ?? this.message,
       isFirstTimeLogin: isFirstTimeLogin ?? this.isFirstTimeLogin,
+      userStatus: userStatus ?? this.userStatus,
+      isRegistrationComplete:
+          isRegistrationComplete ?? this.isRegistrationComplete,
     );
   }
 
   @override
-  List<Object?> get props => <Object?>[status, user, message, isFirstTimeLogin];
+  List<Object?> get props => <Object?>[
+        status,
+        user,
+        message,
+        isFirstTimeLogin,
+        userStatus,
+        isRegistrationComplete,
+      ];
 }

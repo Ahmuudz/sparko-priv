@@ -18,7 +18,7 @@ abstract class AuthRemoteDataSource {
     required bool acceptTermsAndConditions,
   });
 
-  Future<bool> getIsFirstTimeLogin({required String accessToken});
+  Future<ProfileModel> getIsFirstTimeLogin({required String accessToken});
 
   Future<UserModel> register(TraineeRegistrationParams params);
 
@@ -67,14 +67,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<bool> getIsFirstTimeLogin({required String accessToken}) async {
+  Future<ProfileModel> getIsFirstTimeLogin({required String accessToken}) async {
     if (accessToken.isNotEmpty && _tokenStorage.accessToken != accessToken) {
       await _tokenStorage.saveAccessToken(accessToken);
     }
 
     final response = await _request(_apiService.getCurrentProfile);
     final data = _requireMapData(response, 'Empty profile payload');
-    return ProfileModel.fromJson(data).isFirstTimeLogin;
+    return ProfileModel.fromJson(data);
   }
 
   @override

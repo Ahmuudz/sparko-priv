@@ -1,5 +1,6 @@
 import '../entities/trainee_registration_params.dart';
 import '../entities/user.dart';
+import '../entities/auth_profile.dart';
 
 /// Domain contract for authentication operations (aligned with `/api/auth/*`).
 abstract class AuthRepository {
@@ -9,7 +10,7 @@ abstract class AuthRepository {
     required bool acceptTermsAndConditions,
   });
 
-  Future<bool> getIsFirstTimeLogin({required String accessToken});
+  Future<AuthProfile> getIsFirstTimeLogin({required String accessToken});
 
   Future<User> register(TraineeRegistrationParams params);
 

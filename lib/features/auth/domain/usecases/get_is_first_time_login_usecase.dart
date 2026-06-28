@@ -1,4 +1,5 @@
 import '../repository/auth_repository.dart';
+import '../entities/auth_profile.dart';
 
 /// Reads the current profile flag used to route users after login.
 class GetIsFirstTimeLoginUseCase {
@@ -6,7 +7,7 @@ class GetIsFirstTimeLoginUseCase {
 
   final AuthRepository _repository;
 
-  Future<bool> call({required String accessToken}) {
+  Future<AuthProfile> call({required String accessToken}) {
     return _repository.getIsFirstTimeLogin(accessToken: accessToken);
   }
 }

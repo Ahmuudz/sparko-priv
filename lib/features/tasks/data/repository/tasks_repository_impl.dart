@@ -1,6 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:sparko/features/tasks/data/datasource/tasks_remote_data_source.dart';
 import 'package:sparko/features/tasks/data/models/timeline_models.dart';
+import 'package:sparko/features/tasks/domain/entities/program_progress.dart';
 import 'package:sparko/features/tasks/domain/repository/tasks_repository.dart';
 
 class TasksRepositoryImpl implements TasksRepository {
@@ -40,5 +41,10 @@ class TasksRepositoryImpl implements TasksRepository {
       notes: notes,
       files: files,
     );
+  }
+
+  @override
+  Future<List<ProgramProgress>> getProgramsProgress() {
+    return _remoteDataSource.getProgramsProgress();
   }
 }

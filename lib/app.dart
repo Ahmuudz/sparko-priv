@@ -24,6 +24,7 @@ class SparkoApp extends StatelessWidget {
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (context, localeState) {
             return MaterialApp(
+              navigatorKey: sl<GlobalKey<NavigatorState>>(),
               debugShowCheckedModeBanner: false,
               title: AppConstants.appName,
               theme: AppTheme.lightTheme,

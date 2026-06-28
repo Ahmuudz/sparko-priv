@@ -1,5 +1,6 @@
 import '../../domain/entities/trainee_registration_params.dart';
 import '../../domain/entities/user.dart';
+import '../../domain/entities/auth_profile.dart';
 import '../../domain/repository/auth_repository.dart';
 import '../datasource/auth_remote_data_source.dart';
 
@@ -24,7 +25,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<bool> getIsFirstTimeLogin({required String accessToken}) {
+  Future<AuthProfile> getIsFirstTimeLogin({required String accessToken}) {
     return _remoteDataSource.getIsFirstTimeLogin(accessToken: accessToken);
   }
 
