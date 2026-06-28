@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:sparko/features/select_training_flow/data/models/digital_card_models.dart';
 import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
 import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
 
@@ -43,4 +44,11 @@ abstract class TrainingApplicationsRepository {
   Future<TrainingAcceptanceDetails> getAcceptanceDetails(String applicationId);
 
   Future<void> cancelAcceptance(String applicationId);
+
+  Future<DigitalCard> getDigitalCard();
+
+  Future<String> uploadDigitalCardPhoto(PlatformFile photo);
+
+  Future<DigitalCardVerification> verifyDigitalCard(String spkId);
 }
+

@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
+import 'package:sparko/features/select_training_flow/data/models/digital_card_models.dart';
 import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
 import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
 import 'package:sparko/features/select_training_flow/domain/repository/training_applications_repository.dart';
@@ -100,5 +101,20 @@ class TrainingApplicationsRepositoryImpl
   @override
   Future<void> cancelAcceptance(String applicationId) {
     return _remoteDataSource.cancelAcceptance(applicationId);
+  }
+
+  @override
+  Future<DigitalCard> getDigitalCard() {
+    return _remoteDataSource.getDigitalCard();
+  }
+
+  @override
+  Future<String> uploadDigitalCardPhoto(PlatformFile photo) {
+    return _remoteDataSource.uploadDigitalCardPhoto(photo);
+  }
+
+  @override
+  Future<DigitalCardVerification> verifyDigitalCard(String spkId) {
+    return _remoteDataSource.verifyDigitalCard(spkId);
   }
 }
