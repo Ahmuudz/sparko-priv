@@ -28,4 +28,7 @@ abstract class TasksApiService {
     @Part(name: 'Notes') required String notes,
     @Part(name: 'Files') required List<MultipartFile> files,
   });
+
+  @GET('/api/user-dashboard/programs/progress')
+  Future<HttpResponse<dynamic>> getProgramsProgress();
 }

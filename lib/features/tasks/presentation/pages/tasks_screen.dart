@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
 import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/widgets/app_snackbar.dart';
+import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/generated/l10n.dart';
+import 'package:sparko/features/tasks/presentation/cubit/tasks_cubit.dart';
+import 'package:sparko/features/tasks/presentation/cubit/tasks_state.dart';
 
 class TaskItem {
   const TaskItem({
@@ -56,128 +60,162 @@ class TasksScreen extends StatelessWidget {
 
             SizedBox(height: 12.h),
 
-            // Phase Cards list
+            // Phase Cards list (Dynamic)
             Expanded(
-              child: ListView(
-                padding: EdgeInsets.only(
-                  left: 16.w,
-                  right: 16.w,
-                  bottom: 110.h, // Space for the bottom floating nav bar
-                ),
-                physics: const BouncingScrollPhysics(),
-                children: [
-                  // 1. Start Phase Card (Orange, 10% progress)
-                  PhaseCard(
-                    title: S.of(context).tasksStartPhase,
-                    programName: S.of(context).tasksProgramName,
-                    duration: S.of(context).tasksProgramDuration,
-                    progressPercent: 10,
-                    iconAsset: AppAssets.arrowLogin,
-                    tintColor: AppColors.primary,
-                    onTap: () async {
-                      final result = await Navigator.pushNamed(
-                        context,
-                        AppRoutes.dailyTasksList,
-                        arguments: S.of(context).tasksProgramName,
-                      );
-                      if (result is int &&
-                          onTabChanged != null &&
-                          context.mounted) {
-                        onTabChanged!(result);
-                      }
-                    },
-                  ),
-                  SizedBox(height: 12.h),
-
-                  // 2. Practice Phase Card (Yellow, 50% progress)
-                  PhaseCard(
-                    title: S.of(context).tasksPracticePhase,
-                    programName: S.of(context).tasksProgramName,
-                    duration: S.of(context).tasksProgramDuration,
-                    progressPercent: 50,
-                    iconAsset: AppAssets.famiconsReload,
-                    tintColor: AppColors.warning,
-                    onTap: () async {
-                      final result = await Navigator.pushNamed(
-                        context,
-                        AppRoutes.dailyTasksList,
-                        arguments: S.of(context).tasksProgramName,
-                      );
-                      if (result is int &&
-                          onTabChanged != null &&
-                          context.mounted) {
-                        onTabChanged!(result);
-                      }
-                    },
-                  ),
-                  SizedBox(height: 12.h),
-
-                  // 3. Complete Phase Card (Teal, 100% progress + Report button)
-                  PhaseCard(
-                    title: S.of(context).tasksPassedPhase,
-                    programName: S.of(context).tasksProgramName,
-                    duration: S.of(context).tasksProgramDuration,
-                    progressPercent: 100,
-                    iconAsset: AppAssets.tickCircle,
-                    tintColor: AppColors.accent,
-                    onTap: () async {
-                      final result = await Navigator.pushNamed(
-                        context,
-                        AppRoutes.dailyTasksList,
-                        arguments: S.of(context).tasksProgramName,
-                      );
-                      if (result is int &&
-                          onTabChanged != null &&
-                          context.mounted) {
-                        onTabChanged!(result);
-                      }
-                    },
-                    extraWidget: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        // Total Hours Text
-                        Text(
-                          S.of(context).tasksTotalHours,
-                          style: AppTextStyles.medium12(context).copyWith(
-                            color: const Color(0xFF292D32),
-                            fontSize: 12.sp,
-                          ),
-                        ),
-                        // Issue Final Report Button
-                        GestureDetector(
-                          onTap: () {
-                            AppSnackBar.show(
-                              context,
-                              S.of(context).tasksIssueReportMessage,
-                              type: AppSnackBarType.success,
-                            );
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12.w,
-                              vertical: 8.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.accent,
-                              borderRadius: BorderRadius.circular(12.r),
-                              border: Border.all(
-                                color: const Color(0xFFA7F3D0),
-                                width: 1.w,
+              child: BlocBuilder<TasksCubit, TasksState>(
+                builder: (context, state) {
+                  if (state.status == TasksStatus.loading ||
+                      state.status == TasksStatus.initial) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                      ),
+                    );
+                  } else if (state.status == TasksStatus.error) {
+                    return Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              state.errorMessage ?? 'حدث خطأ أثناء تحميل البيانات.',
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.medium14(context).copyWith(
+                                color: AppColors.gray4,
                               ),
                             ),
-                            child: Text(
-                              S.of(context).tasksIssueReport,
+                            SizedBox(height: 12.h),
+                            CustomButton(
+                              onPressed: () => context
+                                  .read<TasksCubit>()
+                                  .loadProgramsProgress(),
+                              text: 'إعادة المحاولة',
+                              height: 40.h,
+                              borderRadius: 10.r,
+                              backgroundColor: AppColors.primary,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+
+                  final programs = state.programsProgress;
+                  if (programs.isEmpty) {
+                    return Center(
+                      child: Text(
+                        'لا توجد برامج تدريبية حالياً.',
+                        style: AppTextStyles.medium14(context).copyWith(
+                          color: AppColors.gray4,
+                        ),
+                      ),
+                    );
+                  }
+
+                  return ListView.builder(
+                    padding: EdgeInsets.only(
+                      left: 16.w,
+                      right: 16.w,
+                      bottom: 110.h, // Space for the bottom floating nav bar
+                    ),
+                    physics: const BouncingScrollPhysics(),
+                    itemCount: programs.length,
+                    itemBuilder: (context, index) {
+                      final item = programs[index];
+                      final percent = item.progressPercentage;
+
+                      // Dynamic card properties based on progress percentage
+                      final String title;
+                      final String iconAsset;
+                      final Color tintColor;
+                      Widget? extraWidget;
+
+                      if (percent < 50) {
+                        title = S.of(context).tasksStartPhase;
+                        iconAsset = AppAssets.arrowLogin;
+                        tintColor = AppColors.primary;
+                      } else if (percent < 100) {
+                        title = S.of(context).tasksPracticePhase;
+                        iconAsset = AppAssets.famiconsReload;
+                        tintColor = AppColors.warning;
+                      } else {
+                        title = S.of(context).tasksPassedPhase;
+                        iconAsset = AppAssets.tickCircle;
+                        tintColor = AppColors.accent;
+                        extraWidget = Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            // Total Hours Text
+                            Text(
+                              S.of(context).tasksTotalHours,
                               style: AppTextStyles.medium12(context).copyWith(
-                                color: AppColors.white,
+                                color: const Color(0xFF292D32),
                                 fontSize: 12.sp,
                               ),
                             ),
-                          ),
+                            // Issue Final Report Button
+                            GestureDetector(
+                              onTap: () {
+                                AppSnackBar.show(
+                                  context,
+                                  S.of(context).tasksIssueReportMessage,
+                                  type: AppSnackBarType.success,
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 12.w,
+                                  vertical: 8.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.accent,
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  border: Border.all(
+                                    color: const Color(0xFFA7F3D0),
+                                    width: 1.w,
+                                  ),
+                                ),
+                                child: Text(
+                                  S.of(context).tasksIssueReport,
+                                  style: AppTextStyles.medium12(context).copyWith(
+                                    color: AppColors.white,
+                                    fontSize: 12.sp,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      }
+
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 12.h),
+                        child: PhaseCard(
+                          title: title,
+                          programName: item.programName,
+                          duration: item.duration,
+                          progressPercent: percent,
+                          iconAsset: iconAsset,
+                          tintColor: tintColor,
+                          extraWidget: extraWidget,
+                          onTap: () async {
+                            final result = await Navigator.pushNamed(
+                              context,
+                              AppRoutes.dailyTasksList,
+                              arguments: item.programName,
+                            );
+                            if (result is int &&
+                                onTabChanged != null &&
+                                context.mounted) {
+                              onTabChanged!(result);
+                            }
+                          },
                         ),
-                      ],
-                    ),
-                  ),
-                ],
+                      );
+                    },
+                  );
+                },
               ),
             ),
           ],

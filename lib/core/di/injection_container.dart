@@ -48,6 +48,14 @@ import 'package:sparko/features/tasks/domain/usecases/submit_task_usecase.dart';
 import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/task_details_cubit.dart';
+import 'package:sparko/features/tasks/domain/usecases/get_programs_progress_usecase.dart';
+import 'package:sparko/features/tasks/presentation/cubit/tasks_cubit.dart';
+import 'package:sparko/features/home/data/datasource/home_api_service.dart';
+import 'package:sparko/features/home/data/datasource/home_remote_data_source.dart';
+import 'package:sparko/features/home/data/repository/home_repository_impl.dart';
+import 'package:sparko/features/home/domain/repository/home_repository.dart';
+import 'package:sparko/features/home/domain/usecases/get_home_summary_usecase.dart';
+import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -286,5 +294,26 @@ Future<void> configureDependencies() async {
       submitTaskUseCase: sl<SubmitTaskUseCase>(),
       taskId: taskId,
     ),
+  );
+  sl.registerLazySingleton<GetProgramsProgressUseCase>(
+    () => GetProgramsProgressUseCase(sl<TasksRepository>()),
+  );
+  sl.registerFactory<TasksCubit>(
+    () => TasksCubit(getProgramsProgressUseCase: sl<GetProgramsProgressUseCase>()),
+  );
+
+  // Home Feature
+  sl.registerLazySingleton<HomeApiService>(() => HomeApiService(sl<Dio>()));
+  sl.registerLazySingleton<HomeRemoteDataSource>(
+    () => HomeRemoteDataSourceImpl(sl<HomeApiService>()),
+  );
+  sl.registerLazySingleton<HomeRepository>(
+    () => HomeRepositoryImpl(sl<HomeRemoteDataSource>()),
+  );
+  sl.registerLazySingleton<GetHomeSummaryUseCase>(
+    () => GetHomeSummaryUseCase(sl<HomeRepository>()),
+  );
+  sl.registerFactory<HomeCubit>(
+    () => HomeCubit(getHomeSummaryUseCase: sl<GetHomeSummaryUseCase>()),
   );
 }

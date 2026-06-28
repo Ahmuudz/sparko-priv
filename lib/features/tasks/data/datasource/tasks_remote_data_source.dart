@@ -8,6 +8,8 @@ import 'package:sparko/features/tasks/data/datasource/tasks_api_service.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:sparko/features/tasks/data/models/timeline_models.dart';
 
+import 'package:sparko/features/tasks/data/models/program_progress_model.dart';
+
 abstract class TasksRemoteDataSource {
   Future<List<String>> getHistoryDays(String programId);
   Future<TimelineResponse> getTimeline({
@@ -20,6 +22,7 @@ abstract class TasksRemoteDataSource {
     required String notes,
     required List<PlatformFile> files,
   });
+  Future<List<ProgramProgressModel>> getProgramsProgress();
 }
 
 class TasksRemoteDataSourceImpl implements TasksRemoteDataSource {
@@ -209,5 +212,58 @@ class TasksRemoteDataSourceImpl implements TasksRemoteDataSource {
         })
         .where((date) => date.isNotEmpty)
         .toList(growable: false);
+  }
+
+  @override
+  Future<List<ProgramProgressModel>> getProgramsProgress() async {
+    try {
+      final response = await _apiService.getProgramsProgress();
+      final body = _normalizeResponseData(response.data);
+      if (body is! Map<String, dynamic>) {
+        throw const ServerException('Unexpected response format');
+      }
+
+      final isSuccess = body['isSuccess'] as bool? ?? false;
+      if (!isSuccess) {
+        final errors = _parseErrors(body['errors']);
+        final message = body['message'] as String? ?? '';
+        final detail = errors.isNotEmpty ? errors.join('\n') : message;
+        throw ServerException(detail.isNotEmpty ? detail : 'Request failed');
+      }
+
+      final rawData = body['data'];
+      if (rawData is! List) {
+        return const <ProgramProgressModel>[];
+      }
+
+      return rawData
+          .whereType<Map<String, dynamic>>()
+          .map(ProgramProgressModel.fromJson)
+          .toList(growable: false);
+    } on Exception catch (error) {
+      if (error is AppException) rethrow;
+      throw ServerException(error.toString());
+    }
+  }
+
+  List<String> _parseErrors(dynamic raw) {
+    if (raw == null) return <String>[];
+    if (raw is List) {
+      return raw.map((item) {
+        if (item is Map) {
+          final field = item['field'];
+          final messages = item['messages'];
+          if (messages is List && messages.isNotEmpty) {
+            final details = messages.map((m) => m.toString()).join('\n');
+            if (field is String && field.isNotEmpty) {
+              return '$field: $details';
+            }
+            return details;
+          }
+        }
+        return item.toString();
+      }).toList(growable: false);
+    }
+    return <String>[];
   }
 }

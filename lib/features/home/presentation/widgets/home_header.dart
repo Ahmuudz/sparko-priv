@@ -1,9 +1,13 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/core/utils/constants.dart';
+import 'package:sparko/core/di/injection_container.dart';
+import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -12,11 +16,51 @@ class HomeHeader extends StatelessWidget {
     required this.name,
     required this.notificationCount,
     required this.onNotificationPressed,
+    this.photoUrl,
   });
 
   final String name;
   final int notificationCount;
   final VoidCallback onNotificationPressed;
+  final String? photoUrl;
+
+  Widget _buildAvatarImage(String? avatarUrl) {
+    final url = avatarUrl?.trim();
+    if (url != null && url.isNotEmpty) {
+      final String fullUrl = url.startsWith('http')
+          ? url
+          : '${AppConstants.baseUrl}${url.startsWith('/') ? '' : '/'}$url';
+      final token = sl<AuthTokenStorage>().accessToken;
+      return Image.network(
+        fullUrl,
+        headers: token != null && token.isNotEmpty
+            ? {'Authorization': 'Bearer $token'}
+            : null,
+        fit: BoxFit.cover,
+        errorBuilder: (_, error, _) {
+          if (kDebugMode) {
+            debugPrint('Failed to load avatar image from: $fullUrl');
+            debugPrint('Image loading error detail: $error');
+          }
+          return _buildAvatarPlaceholder();
+        },
+      );
+    }
+    return _buildAvatarPlaceholder();
+  }
+
+  Widget _buildAvatarPlaceholder() {
+    return Container(
+      color: AppColors.gray2,
+      child: Center(
+        child: Icon(
+          Icons.person,
+          color: AppColors.gray4,
+          size: 22.w,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +73,9 @@ class HomeHeader extends StatelessWidget {
           height: 44.h,
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            image: DecorationImage(
-              image: AssetImage(AppAssets.majedPic),
-              fit: BoxFit.cover,
-            ),
+          ),
+          child: ClipOval(
+            child: _buildAvatarImage(photoUrl),
           ),
         ),
         SizedBox(width: 12.w),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,6 +11,9 @@ import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/app_dialog_helper.dart';
 import 'package:sparko/generated/l10n.dart';
 import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/core/utils/constants.dart';
+import 'package:sparko/core/di/injection_container.dart';
+import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_state.dart';
@@ -39,6 +43,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
           type: AppSnackBarType.success,
         );
       },
+    );
+  }
+
+  Widget _buildAvatarImage(String? avatarUrl) {
+    final url = avatarUrl?.trim();
+    if (url != null && url.isNotEmpty) {
+      final String fullUrl = url.startsWith('http')
+          ? url
+          : '${AppConstants.baseUrl}${url.startsWith('/') ? '' : '/'}$url';
+      final token = sl<AuthTokenStorage>().accessToken;
+      return Image.network(
+        fullUrl,
+        headers: token != null && token.isNotEmpty
+            ? {'Authorization': 'Bearer $token'}
+            : null,
+        fit: BoxFit.cover,
+        errorBuilder: (_, error, _) {
+          if (kDebugMode) {
+            debugPrint('Failed to load avatar image from: $fullUrl');
+            debugPrint('Image loading error detail: $error');
+          }
+          return _buildAvatarPlaceholder();
+        },
+      );
+    }
+    return _buildAvatarPlaceholder();
+  }
+
+  Widget _buildAvatarPlaceholder() {
+    return Container(
+      color: AppColors.gray2,
+      child: Center(
+        child: Icon(
+          Icons.person,
+          color: AppColors.gray4,
+          size: 22.w,
+        ),
+      ),
     );
   }
 
@@ -94,20 +136,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       child: Row(
                         children: [
-                          // User initials rounded card avatar (rendered on far-right under RTL)
+                          // User profile card avatar (rendered on far-right under RTL)
                           Container(
                             width: 44.w,
                             height: 44.h,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              gradient: LinearGradient(
-                                colors: [
-                                  AppColors.primary,
-                                  AppColors.primary.withOpacity(0.6),
-                                ],
-                                begin: Alignment.topRight,
-                                end: Alignment.bottomLeft,
-                              ),
                               boxShadow: [
                                 BoxShadow(
                                   color: AppColors.primary.withOpacity(0.15),
@@ -116,15 +150,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                               ],
                             ),
-                            child: Center(
-                              child: Text(
-                                profile.initials,
-                                style: AppTextStyles.semiBold16(context)
-                                    .copyWith(
-                                      color: AppColors.white,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                              ),
+                            child: ClipOval(
+                              child: _buildAvatarImage(profile.avatarUrl),
                             ),
                           ),
                           SizedBox(width: 12.w),
