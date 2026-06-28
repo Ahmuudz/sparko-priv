@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -53,6 +54,9 @@ final GetIt sl = GetIt.instance;
 /// Registers app-wide dependencies.
 Future<void> configureDependencies() async {
   // Core
+  final navigatorKey = GlobalKey<NavigatorState>();
+  sl.registerSingleton<GlobalKey<NavigatorState>>(navigatorKey);
+
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerSingleton<SharedPreferences>(sharedPreferences);
 

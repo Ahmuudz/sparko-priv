@@ -18,6 +18,9 @@ class UserProfileModel extends UserProfile {
     super.allowPhotosInFinalReport,
     super.avatarUrl,
     super.spkId,
+    super.isFirstTimeLogin,
+    super.status,
+    super.isRegistrationComplete,
   });
 
   factory UserProfileModel.fromJson(Map<String, dynamic> json) {
@@ -56,6 +59,19 @@ class UserProfileModel extends UserProfile {
           _nullableString(json, 'avatar'),
       spkId:
           _nullableString(json, 'spkId') ?? _nullableString(json, 'sparkoId'),
+      isFirstTimeLogin: _bool(json, 'isFirstTimeLogin'),
+      status: _nullableString(json, 'status') ??
+          _nullableString(json, 'userStatus') ??
+          _nullableString(json, 'approvalStatus'),
+      isRegistrationComplete: _bool(
+        json,
+        'isRegistrationComplete',
+        fallback: _bool(
+          json,
+          'registrationComplete',
+          fallback: _bool(json, 'isCompleted', fallback: true),
+        ),
+      ),
     );
   }
 

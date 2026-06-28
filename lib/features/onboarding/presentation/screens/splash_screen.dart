@@ -7,6 +7,7 @@ import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
+import 'package:sparko/features/profile/domain/usecases/profile_usecases.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -64,13 +65,47 @@ class _SplashScreenState extends State<SplashScreen>
         tokenStorage.isLoggedIn &&
         (tokenStorage.accessToken?.isNotEmpty ?? false);
 
-    final targetRoute = !hasSeenOnboarding
-        ? AppRoutes.onboarding
-        : hasSession
-        ? AppRoutes.dashboard
-        : AppRoutes.login;
+    if (!hasSeenOnboarding) {
+      await Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
+      return;
+    }
 
-    await Navigator.of(context).pushReplacementNamed(targetRoute);
+    if (hasSession) {
+      try {
+        final profile = await sl<GetCurrentProfileUseCase>().call();
+        if (!mounted) return;
+
+        final status = profile.status?.toLowerCase();
+        final isFirstTimeLogin = profile.isFirstTimeLogin;
+
+        if (status == 'pending' ||
+            status == 'waiting' ||
+            status == 'waitingforapprove') {
+          await Navigator.of(context)
+              .pushReplacementNamed(AppRoutes.waitingForApproveScreen);
+        } else if (status == 'rejected') {
+          await Navigator.of(context)
+              .pushReplacementNamed(AppRoutes.rejectedScreen);
+        } else if (isFirstTimeLogin) {
+          await Navigator.of(context).pushReplacementNamed(AppRoutes.intro);
+        } else {
+          await Navigator.of(context)
+              .pushReplacementNamed(AppRoutes.dashboard);
+        }
+      } catch (e) {
+        if (!mounted) return;
+
+        if (!tokenStorage.isLoggedIn) {
+          await Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+        } else {
+          await Navigator.of(context)
+              .pushReplacementNamed(AppRoutes.dashboard);
+        }
+      }
+      return;
+    }
+
+    await Navigator.of(context).pushReplacementNamed(AppRoutes.login);
   }
 
   @override

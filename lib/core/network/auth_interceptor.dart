@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:sparko/core/di/injection_container.dart';
+import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/network/auth_token_storage.dart';
 import 'package:sparko/core/utils/constants.dart';
 
@@ -62,6 +65,11 @@ class AuthInterceptor extends Interceptor {
     final refreshedAccessToken = await _refreshAccessToken();
     final dio = _dio;
     if (refreshedAccessToken == null || dio == null) {
+      await _tokenStorage.clear();
+      sl<GlobalKey<NavigatorState>>().currentState?.pushNamedAndRemoveUntil(
+        AppRoutes.login,
+        (route) => false,
+      );
       handler.next(err);
       return;
     }

@@ -18,7 +18,7 @@ void main() {
         accessToken: 'access',
       );
 
-      expect(result, isTrue);
+      expect(result.isFirstTimeLogin, isTrue);
     });
 
     test('maps profile isFirstTimeLogin false', () async {
@@ -28,7 +28,7 @@ void main() {
         accessToken: 'access',
       );
 
-      expect(result, isFalse);
+      expect(result.isFirstTimeLogin, isFalse);
     });
 
     test('logout clears auth tokens after success', () async {

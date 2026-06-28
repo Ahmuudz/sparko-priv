@@ -18,6 +18,9 @@ class UserProfile extends Equatable {
     this.allowPhotosInFinalReport = true,
     this.avatarUrl,
     this.spkId,
+    this.isFirstTimeLogin = false,
+    this.status,
+    this.isRegistrationComplete = true,
   });
 
   final String fullName;
@@ -36,6 +39,9 @@ class UserProfile extends Equatable {
   final bool allowPhotosInFinalReport;
   final String? avatarUrl;
   final String? spkId;
+  final bool isFirstTimeLogin;
+  final String? status;
+  final bool isRegistrationComplete;
 
   String get displayName =>
       fullName.trim().isEmpty ? 'Sparko' : fullName.trim();
@@ -80,6 +86,9 @@ class UserProfile extends Equatable {
     bool? allowPhotosInFinalReport,
     String? avatarUrl,
     String? spkId,
+    bool? isFirstTimeLogin,
+    String? status,
+    bool? isRegistrationComplete,
   }) {
     return UserProfile(
       fullName: fullName ?? this.fullName,
@@ -100,6 +109,9 @@ class UserProfile extends Equatable {
           allowPhotosInFinalReport ?? this.allowPhotosInFinalReport,
       avatarUrl: avatarUrl ?? this.avatarUrl,
       spkId: spkId ?? this.spkId,
+      isFirstTimeLogin: isFirstTimeLogin ?? this.isFirstTimeLogin,
+      status: status ?? this.status,
+      isRegistrationComplete: isRegistrationComplete ?? this.isRegistrationComplete,
     );
   }
 
@@ -121,5 +133,8 @@ class UserProfile extends Equatable {
     allowPhotosInFinalReport,
     avatarUrl,
     spkId,
+    isFirstTimeLogin,
+    status,
+    isRegistrationComplete,
   ];
 }
