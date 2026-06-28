@@ -7,6 +7,7 @@ import 'package:sparko/features/dashboard/presentation/widgets/custom_floating_n
 import 'package:sparko/features/home/presentation/pages/home_screen.dart';
 import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/profile_screen.dart';
@@ -25,8 +26,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      BlocProvider<HomeCubit>(
-        create: (_) => sl<HomeCubit>()..loadHomeSummary(),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<HomeCubit>(
+            create: (_) => sl<HomeCubit>()..loadHomeSummary(),
+          ),
+          BlocProvider<AlertsCubit>(
+            create: (_) => sl<AlertsCubit>()..loadNotifications(),
+          ),
+        ],
         child: const HomePage(),
       ),
       BlocProvider<TasksCubit>(
