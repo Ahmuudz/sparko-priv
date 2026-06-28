@@ -1,32 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:sparko/core/routes/app_routes.dart';
-import 'package:sparko/core/theme/app_colors.dart';
-import 'package:sparko/core/widgets/app_snackbar.dart';
-import 'package:sparko/features/home/presentation/widgets/home_header.dart';
-import 'package:sparko/features/home/presentation/widgets/quick_actions_section.dart';
-import 'package:sparko/features/home/presentation/widgets/student_id_card.dart';
-import 'package:sparko/features/home/presentation/widgets/today_tasks_card.dart';
-import 'package:sparko/generated/l10n.dart';
-
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
 import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/app_dialog_helper.dart';
 import 'package:sparko/core/widgets/app_snackbar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
-import 'package:sparko/core/widgets/app_dialog_helper.dart';
 import 'package:sparko/core/widgets/svg_icon.dart';
-import 'package:sparko/core/constants/app_assets.dart';
+import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
+import 'package:sparko/features/alerts/presentation/cubit/alerts_state.dart';
+import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
+import 'package:sparko/features/home/presentation/cubit/home_state.dart';
 import 'package:sparko/features/home/presentation/widgets/home_header.dart';
 import 'package:sparko/features/home/presentation/widgets/quick_actions_section.dart';
 import 'package:sparko/features/home/presentation/widgets/student_id_card.dart';
 import 'package:sparko/features/home/presentation/widgets/today_tasks_card.dart';
 import 'package:sparko/generated/l10n.dart';
-import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
-import 'package:sparko/features/home/presentation/cubit/home_state.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -83,12 +74,19 @@ class HomePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // 1. Top Greeting Header
-                  HomeHeader(
-                    name: summary.traineeName,
-                    photoUrl: summary.photoUrl,
-                    notificationCount: 1,
-                    onNotificationPressed: () {
-                      Navigator.of(context).pushNamed(AppRoutes.alerts);
+                  BlocBuilder<AlertsCubit, AlertsState>(
+                    builder: (context, alertsState) {
+                      return HomeHeader(
+                        name: summary.traineeName,
+                        photoUrl: summary.photoUrl,
+                        notificationCount: alertsState.unreadCount,
+                        onNotificationPressed: () async {
+                          await Navigator.of(context).pushNamed(AppRoutes.alerts);
+                          if (context.mounted) {
+                            context.read<AlertsCubit>().loadNotifications();
+                          }
+                        },
+                      );
                     },
                   ),
                   

@@ -56,6 +56,12 @@ import 'package:sparko/features/home/data/repository/home_repository_impl.dart';
 import 'package:sparko/features/home/domain/repository/home_repository.dart';
 import 'package:sparko/features/home/domain/usecases/get_home_summary_usecase.dart';
 import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
+import 'package:sparko/features/alerts/data/datasource/alerts_api_service.dart';
+import 'package:sparko/features/alerts/data/datasource/alerts_remote_data_source.dart';
+import 'package:sparko/features/alerts/data/repository/alerts_repository_impl.dart';
+import 'package:sparko/features/alerts/domain/repository/alerts_repository.dart';
+import 'package:sparko/features/alerts/domain/usecases/alerts_usecases.dart';
+import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -315,5 +321,30 @@ Future<void> configureDependencies() async {
   );
   sl.registerFactory<HomeCubit>(
     () => HomeCubit(getHomeSummaryUseCase: sl<GetHomeSummaryUseCase>()),
+  );
+
+  // Alerts Feature
+  sl.registerLazySingleton<AlertsApiService>(() => AlertsApiService(sl<Dio>()));
+  sl.registerLazySingleton<AlertsRemoteDataSource>(
+    () => AlertsRemoteDataSourceImpl(sl<AlertsApiService>()),
+  );
+  sl.registerLazySingleton<AlertsRepository>(
+    () => AlertsRepositoryImpl(sl<AlertsRemoteDataSource>()),
+  );
+  sl.registerLazySingleton<GetNotificationsUseCase>(
+    () => GetNotificationsUseCase(sl<AlertsRepository>()),
+  );
+  sl.registerLazySingleton<MarkNotificationAsReadUseCase>(
+    () => MarkNotificationAsReadUseCase(sl<AlertsRepository>()),
+  );
+  sl.registerLazySingleton<MarkAllNotificationsAsReadUseCase>(
+    () => MarkAllNotificationsAsReadUseCase(sl<AlertsRepository>()),
+  );
+  sl.registerFactory<AlertsCubit>(
+    () => AlertsCubit(
+      getNotificationsUseCase: sl<GetNotificationsUseCase>(),
+      markNotificationAsReadUseCase: sl<MarkNotificationAsReadUseCase>(),
+      markAllNotificationsAsReadUseCase: sl<MarkAllNotificationsAsReadUseCase>(),
+    ),
   );
 }
