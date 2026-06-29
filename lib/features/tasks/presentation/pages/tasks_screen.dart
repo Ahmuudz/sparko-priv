@@ -104,10 +104,14 @@ class TasksScreen extends StatelessWidget {
                   final programs = state.programsProgress;
                   if (programs.isEmpty) {
                     return Center(
-                      child: Text(
-                        'لا توجد برامج تدريبية حالياً.',
-                        style: AppTextStyles.medium14(context).copyWith(
-                          color: AppColors.gray4,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
+                        child: Text(
+                          state.errorMessage ?? 'لا توجد برامج تدريبية حالياً.',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.medium14(context).copyWith(
+                            color: AppColors.gray4,
+                          ),
                         ),
                       ),
                     );
