@@ -12,24 +12,14 @@ import 'package:sparko/core/widgets/custom_app_bar.dart';
 import 'package:sparko/core/widgets/custom_button.dart';
 import 'package:sparko/features/profile/presentation/cubit/support_tickets_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/support_tickets_state.dart';
+import 'package:sparko/features/profile/presentation/cubit/support_chat_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/support_chat_state.dart';
 import 'package:sparko/features/profile/presentation/widgets/support_tabs.dart';
 import 'package:sparko/features/profile/presentation/widgets/support_ticket_card.dart';
 import 'package:sparko/features/profile/presentation/widgets/support_chat_bubble.dart';
 import 'package:sparko/features/profile/presentation/widgets/support_chat_composer.dart';
 import 'package:sparko/generated/l10n.dart';
 import 'package:sparko/features/profile/presentation/pages/ticket_details_screen.dart';
-
-class SupportMessage {
-  final String text;
-  final bool isUser;
-  final DateTime timestamp;
-
-  SupportMessage({
-    required this.text,
-    required this.isUser,
-    required this.timestamp,
-  });
-}
 
 class SupportScreen extends StatefulWidget {
   const SupportScreen({super.key});
@@ -42,37 +32,9 @@ class _SupportScreenState extends State<SupportScreen> {
   int _selectedTabIndex = 0; // 0: Tickets, 1: Chat
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  
-  late List<SupportMessage> _messages;
-  bool _isMessagesInitialized = false;
 
   bool _isRtl(BuildContext context) {
     return Localizations.localeOf(context).languageCode == 'ar';
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_isMessagesInitialized) {
-      _messages = [
-        SupportMessage(
-          text: S.of(context).firstMockMessage,
-          isUser: true,
-          timestamp: DateTime(2026, 3, 20, 23, 8),
-        ),
-        SupportMessage(
-          text: S.of(context).secondMockMessage,
-          isUser: true,
-          timestamp: DateTime(2026, 3, 20, 23, 8),
-        ),
-        SupportMessage(
-          text: S.of(context).thirdMockMessage,
-          isUser: false,
-          timestamp: DateTime(2026, 3, 20, 23, 11),
-        ),
-      ];
-      _isMessagesInitialized = true;
-    }
   }
 
   @override
@@ -98,37 +60,34 @@ class _SupportScreenState extends State<SupportScreen> {
     final String text = _messageController.text.trim();
     if (text.isEmpty) return;
 
-    setState(() {
-      _messages.add(
-        SupportMessage(
-          text: text,
-          isUser: true,
-          timestamp: DateTime.now(),
-        ),
-      );
-    });
-
+    context.read<SupportChatCubit>().sendMessage(text);
     _messageController.clear();
-    _scrollToBottom();
+  }
 
-    // Trigger mock auto-reply after 1.5 seconds to show API readiness
-    Timer(const Duration(milliseconds: 1500), () {
-      if (!mounted) return;
-      setState(() {
-        _messages.add(
-          SupportMessage(
-            text: S.of(context).supportAutoReply,
-            isUser: false,
-            timestamp: DateTime.now(),
-          ),
-        );
-      });
-      _scrollToBottom();
+  void _selectTab(int index) {
+    if (_selectedTabIndex == index) {
+      return;
+    }
+
+    final wasChatSelected = _selectedTabIndex == 1;
+    setState(() {
+      _selectedTabIndex = index;
     });
+
+    if (wasChatSelected && index != 1) {
+      unawaited(context.read<SupportChatCubit>().disconnect());
+    }
+
+    if (index == 1) {
+      context.read<SupportChatCubit>().initialize();
+      _scrollToBottom();
+    }
   }
 
   String _formatTime(DateTime time) {
-    final int hour = time.hour > 12 ? time.hour - 12 : (time.hour == 0 ? 12 : time.hour);
+    final int hour = time.hour > 12
+        ? time.hour - 12
+        : (time.hour == 0 ? 12 : time.hour);
     final String minutes = time.minute.toString().padLeft(2, '0');
     final String amPm = time.hour >= 12 ? 'PM' : 'AM';
     return "$hour:$minutes $amPm";
@@ -165,12 +124,7 @@ class _SupportScreenState extends State<SupportScreen> {
                         isRtl: isRtl,
                         selectedIndex: _selectedTabIndex,
                         onTabChanged: (index) {
-                          setState(() {
-                            _selectedTabIndex = index;
-                          });
-                          if (index == 1) {
-                            _scrollToBottom();
-                          }
+                          _selectTab(index);
                         },
                       ),
                       SizedBox(height: 16.h),
@@ -191,21 +145,26 @@ class _SupportScreenState extends State<SupportScreen> {
                             ],
                           ),
                           child: _selectedTabIndex == 0
-                              ? BlocBuilder<SupportTicketsCubit, SupportTicketsState>(
+                              ? BlocBuilder<
+                                  SupportTicketsCubit,
+                                  SupportTicketsState
+                                >(
                                   builder: (context, state) {
-                                    if (state.status == SupportTicketsStatus.loading) {
+                                    if (state.status ==
+                                        SupportTicketsStatus.loading) {
                                       return const Center(
                                         child: CircularProgressIndicator(),
                                       );
                                     }
-                                    if (state.status == SupportTicketsStatus.failure) {
+                                    if (state.status ==
+                                        SupportTicketsStatus.failure) {
                                       return Center(
                                         child: Text(
                                           state.errorMessage ?? '',
                                           textAlign: TextAlign.center,
-                                          style: AppTextStyles.medium14(context).copyWith(
-                                            color: AppColors.error,
-                                          ),
+                                          style: AppTextStyles.medium14(
+                                            context,
+                                          ).copyWith(color: AppColors.error),
                                         ),
                                       );
                                     }
@@ -214,32 +173,50 @@ class _SupportScreenState extends State<SupportScreen> {
                                         for (final ticket in state.tickets) ...[
                                           SupportTicketCard(
                                             isRtl: isRtl,
-                                            title: ticket.displayType(S.of(context)),
-                                            statusText: ticket.displayStatus(S.of(context)),
+                                            title: ticket.displayType(
+                                              S.of(context),
+                                            ),
+                                            statusText: ticket.displayStatus(
+                                              S.of(context),
+                                            ),
                                             isActive: ticket.isActive,
-                                            dateLabel: S.of(context).ticketDateLabel,
+                                            dateLabel: S
+                                                .of(context)
+                                                .ticketDateLabel,
                                             dateValue: ticket.displayDate,
                                             onTap: () async {
-                                              final result = await Navigator.pushNamed(
-                                                context,
-                                                AppRoutes.supportTicketDetails,
-                                                arguments: TicketDetailsArgs(
-                                                  ticketId: ticket.id,
-                                                  title: ticket.displayType(S.of(context)),
-                                                  date: ticket.displayDate,
-                                                  status: ticket.displayStatus(S.of(context)),
-                                                  description: ticket.description,
-                                                  attachments: ticket.attachments
-                                                      .map((item) => item.toDetailsMap())
-                                                      .toList(growable: false),
-                                                  response: ticket.response,
-                                                ),
-                                              );
-                                              if (result == 'chat' && context.mounted) {
-                                                setState(() {
-                                                  _selectedTabIndex = 1;
-                                                });
-                                                _scrollToBottom();
+                                              final result =
+                                                  await Navigator.pushNamed(
+                                                    context,
+                                                    AppRoutes
+                                                        .supportTicketDetails,
+                                                    arguments: TicketDetailsArgs(
+                                                      ticketId: ticket.id,
+                                                      title: ticket.displayType(
+                                                        S.of(context),
+                                                      ),
+                                                      date: ticket.displayDate,
+                                                      status: ticket
+                                                          .displayStatus(
+                                                            S.of(context),
+                                                          ),
+                                                      description:
+                                                          ticket.description,
+                                                      attachments: ticket
+                                                          .attachments
+                                                          .map(
+                                                            (item) => item
+                                                                .toDetailsMap(),
+                                                          )
+                                                          .toList(
+                                                            growable: false,
+                                                          ),
+                                                      response: ticket.response,
+                                                    ),
+                                                  );
+                                              if (result == 'chat' &&
+                                                  context.mounted) {
+                                                _selectTab(1);
                                               }
                                             },
                                           ),
@@ -261,12 +238,11 @@ class _SupportScreenState extends State<SupportScreen> {
                                   AppRoutes.createTicket,
                                 );
                                 if (created == 'chat' && context.mounted) {
-                                  setState(() {
-                                    _selectedTabIndex = 1;
-                                  });
-                                  _scrollToBottom();
+                                  _selectTab(1);
                                 } else if (created == true && context.mounted) {
-                                  context.read<SupportTicketsCubit>().loadTickets();
+                                  context
+                                      .read<SupportTicketsCubit>()
+                                      .loadTickets();
                                 }
                               },
                               text: S.of(context).createNewTicket,
@@ -292,44 +268,96 @@ class _SupportScreenState extends State<SupportScreen> {
   }
 
   Widget _buildChatBody(BuildContext context) {
-    return Column(
-      children: [
-        // Mock Date Label
-        Center(
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-            decoration: BoxDecoration(
-              color: AppColors.gray1,
-              borderRadius: BorderRadius.circular(100.r),
-            ),
-            child: Text(
-              S.of(context).mockDate,
-              style: AppTextStyles.medium12(context).copyWith(
-                color: AppColors.gray4,
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
+    return BlocConsumer<SupportChatCubit, SupportChatState>(
+      listenWhen: (prev, curr) => prev.messages.length != curr.messages.length,
+      listener: (context, state) {
+        _scrollToBottom();
+      },
+      builder: (context, state) {
+        if (state.status == SupportChatStatus.loading) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (state.status == SupportChatStatus.failure &&
+            state.messages.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: EdgeInsets.all(16.w),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.error_outline_rounded,
+                    size: 32.sp,
+                    color: AppColors.error,
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    state.errorMessage ?? '',
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.medium14(
+                      context,
+                    ).copyWith(color: AppColors.error),
+                  ),
+                  SizedBox(height: 8.h),
+                  TextButton(
+                    onPressed: () {
+                      context.read<SupportChatCubit>().initialize();
+                    },
+                    child: Text(S.of(context).technicalSupport),
+                  ),
+                ],
               ),
             ),
-          ),
-        ),
-        SizedBox(height: 16.h),
-        // Messages list
-        Expanded(
-          child: ListView.builder(
-            controller: _scrollController,
-            physics: const BouncingScrollPhysics(),
-            itemCount: _messages.length,
-            itemBuilder: (context, index) {
-              final message = _messages[index];
-              return SupportChatBubble(
-                text: message.text,
-                isUser: message.isUser,
-                timeStr: _formatTime(message.timestamp),
-              );
-            },
-          ),
-        ),
-      ],
+          );
+        }
+
+        final messages = state.messages;
+
+        return Column(
+          children: [
+            // Mock Date Label
+            Center(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                decoration: BoxDecoration(
+                  color: AppColors.gray1,
+                  borderRadius: BorderRadius.circular(100.r),
+                ),
+                child: Text(
+                  S.of(context).mockDate,
+                  style: AppTextStyles.medium12(context).copyWith(
+                    color: AppColors.gray4,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            // Messages list
+            Expanded(
+              child: ListView.builder(
+                controller: _scrollController,
+                physics: const BouncingScrollPhysics(),
+                itemCount: messages.length,
+                itemBuilder: (context, index) {
+                  final message = messages[index];
+                  final roomId = context.read<SupportChatCubit>().roomId;
+                  final isUserMessage =
+                      message.isUser ||
+                      (roomId != null && message.isSentBy(roomId));
+                  return SupportChatBubble(
+                    text: message.messageText,
+                    isUser: isUserMessage,
+                    timeStr: _formatTime(message.sentAt),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

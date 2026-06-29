@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:sparko/features/profile/data/models/chat_message_model.dart';
 import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 import 'package:sparko/features/profile/domain/repository/profile_repository.dart';
@@ -106,3 +107,24 @@ class CreateSupportTicketUseCase {
     );
   }
 }
+
+class GetChatHistoryUseCase {
+  const GetChatHistoryUseCase(this._repository);
+
+  final ProfileRepository _repository;
+
+  Future<List<ChatMessageModel>> call(String roomId) {
+    return _repository.getChatHistory(roomId);
+  }
+}
+
+class SendChatMessageUseCase {
+  const SendChatMessageUseCase(this._repository);
+
+  final ProfileRepository _repository;
+
+  Future<void> call({required String roomId, required String messageText}) {
+    return _repository.sendChatMessage(roomId, messageText);
+  }
+}
+

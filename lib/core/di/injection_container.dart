@@ -32,6 +32,7 @@ import 'package:sparko/features/profile/presentation/cubit/create_ticket_cubit.d
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/support_tickets_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/ticket_details_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/support_chat_cubit.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
 import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
@@ -60,6 +61,7 @@ import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
 import 'package:sparko/features/alerts/data/datasource/alerts_api_service.dart';
 import 'package:sparko/features/alerts/data/datasource/alerts_remote_data_source.dart';
 import 'package:sparko/features/alerts/data/repository/alerts_repository_impl.dart';
+import 'package:sparko/features/alerts/data/services/notifications_realtime_service.dart';
 import 'package:sparko/features/alerts/domain/repository/alerts_repository.dart';
 import 'package:sparko/features/alerts/domain/usecases/alerts_usecases.dart';
 import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
@@ -144,6 +146,7 @@ Future<void> configureDependencies() async {
       resetPasswordUseCase: sl<ResetPasswordUseCase>(),
       logoutUseCase: sl<LogoutUseCase>(),
       getIsFirstTimeLoginUseCase: sl<GetIsFirstTimeLoginUseCase>(),
+      alertsCubit: sl<AlertsCubit>(),
     ),
   );
 
@@ -193,6 +196,7 @@ Future<void> configureDependencies() async {
       updateNotificationsUseCase: sl<UpdateProfileNotificationsUseCase>(),
       updatePrivacyUseCase: sl<UpdateProfilePrivacyUseCase>(),
       logoutUseCase: sl<LogoutUseCase>(),
+      alertsCubit: sl<AlertsCubit>(),
     ),
   );
   sl.registerFactory<SupportTicketsCubit>(
@@ -209,6 +213,19 @@ Future<void> configureDependencies() async {
   sl.registerFactory<CreateTicketCubit>(
     () => CreateTicketCubit(
       createSupportTicketUseCase: sl<CreateSupportTicketUseCase>(),
+    ),
+  );
+  sl.registerLazySingleton<GetChatHistoryUseCase>(
+    () => GetChatHistoryUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<SendChatMessageUseCase>(
+    () => SendChatMessageUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerFactory<SupportChatCubit>(
+    () => SupportChatCubit(
+      getChatHistoryUseCase: sl<GetChatHistoryUseCase>(),
+      sendChatMessageUseCase: sl<SendChatMessageUseCase>(),
+      tokenStorage: sl<AuthTokenStorage>(),
     ),
   );
 
@@ -321,7 +338,9 @@ Future<void> configureDependencies() async {
     () => GetProgramsProgressUseCase(sl<TasksRepository>()),
   );
   sl.registerFactory<TasksCubit>(
-    () => TasksCubit(getProgramsProgressUseCase: sl<GetProgramsProgressUseCase>()),
+    () => TasksCubit(
+      getProgramsProgressUseCase: sl<GetProgramsProgressUseCase>(),
+    ),
   );
 
   // Home Feature
@@ -356,11 +375,17 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<MarkAllNotificationsAsReadUseCase>(
     () => MarkAllNotificationsAsReadUseCase(sl<AlertsRepository>()),
   );
-  sl.registerFactory<AlertsCubit>(
+  sl.registerLazySingleton<NotificationsRealtimeService>(
+    () => NotificationsRealtimeServiceImpl(sl<AuthTokenStorage>()),
+  );
+  sl.registerLazySingleton<AlertsCubit>(
     () => AlertsCubit(
       getNotificationsUseCase: sl<GetNotificationsUseCase>(),
       markNotificationAsReadUseCase: sl<MarkNotificationAsReadUseCase>(),
-      markAllNotificationsAsReadUseCase: sl<MarkAllNotificationsAsReadUseCase>(),
+      markAllNotificationsAsReadUseCase:
+          sl<MarkAllNotificationsAsReadUseCase>(),
+      realtimeService: sl<NotificationsRealtimeService>(),
+      tokenStorage: sl<AuthTokenStorage>(),
     ),
   );
 }

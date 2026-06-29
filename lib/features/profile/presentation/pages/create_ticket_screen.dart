@@ -373,6 +373,8 @@ class CreateTicketScreen extends StatelessWidget {
                     ),
                     SuccessOverlayPopup(
                       show: state.status == CreateTicketStatus.success,
+                      title: S.of(context).ticketSentSuccessTitle,
+                      subtitle: S.of(context).ticketSentSuccessSubtitle,
                     ),
                   ],
                 ),

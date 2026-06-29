@@ -52,4 +52,15 @@ abstract class ProfileApiService {
     @Part(name: 'Description') required String description,
     @Part(name: 'Attachment') MultipartFile? attachment,
   });
+
+  @GET('/api/support/livechat/{roomId}/history')
+  Future<HttpResponse<dynamic>> getChatHistory(
+    @Path('roomId') String roomId,
+  );
+
+  @POST('/api/support/livechat/{roomId}/send')
+  Future<HttpResponse<dynamic>> sendChatMessage(
+    @Path('roomId') String roomId,
+    @Body() Map<String, dynamic> body,
+  );
 }

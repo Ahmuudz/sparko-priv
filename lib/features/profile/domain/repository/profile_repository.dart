@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:sparko/features/profile/data/models/chat_message_model.dart';
 import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 
@@ -27,4 +28,8 @@ abstract class ProfileRepository {
     required String description,
     PlatformFile? attachment,
   });
+
+  Future<List<ChatMessageModel>> getChatHistory(String roomId);
+
+  Future<void> sendChatMessage(String roomId, String messageText);
 }

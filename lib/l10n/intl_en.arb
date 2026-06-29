@@ -358,6 +358,8 @@
   "pleaseSelectFileFirst": "Please select a task file first to upload.",
   "cannotSubmitFileError": "Cannot submit task! Please correct the error and upload a supported format.",
   "submittedSuccessfully": "Submitted Successfully",
+  "ticketSentSuccessTitle": "Ticket Sent Successfully,",
+  "ticketSentSuccessSubtitle": "Processing by the designated agent",
   "submissionSentToSupervisor": "Task submission sent to supervisor successfully.",
   "uploadTaskFileTitle": "Upload Task File",
   "simulatedFilePickerSubtitle": "Please choose a file to simulate and test the required states:",

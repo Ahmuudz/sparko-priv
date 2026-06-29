@@ -7,6 +7,7 @@ import 'package:sparko/core/error/exceptions.dart';
 import 'package:sparko/features/auth/data/models/api_response_model.dart';
 import 'package:sparko/features/profile/data/datasource/profile_api_service.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:sparko/features/profile/data/models/chat_message_model.dart';
 import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/data/models/user_profile_model.dart';
 
@@ -35,6 +36,10 @@ abstract class ProfileRemoteDataSource {
     required String description,
     PlatformFile? attachment,
   });
+
+  Future<List<ChatMessageModel>> getChatHistory(String roomId);
+
+  Future<void> sendChatMessage(String roomId, String messageText);
 }
 
 class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
@@ -127,6 +132,26 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
         description: description,
         attachment: attachment == null ? null : _multipartFile(attachment),
       ),
+    );
+  }
+
+  @override
+  Future<List<ChatMessageModel>> getChatHistory(String roomId) async {
+    final response = await _requestList(
+      () => _apiService.getChatHistory(roomId),
+    );
+    return response
+        .whereType<Map<String, dynamic>>()
+        .map(ChatMessageModel.fromJson)
+        .toList(growable: false);
+  }
+
+  @override
+  Future<void> sendChatMessage(String roomId, String messageText) async {
+    await _request(
+      () => _apiService.sendChatMessage(roomId, <String, dynamic>{
+        'messageText': messageText,
+      }),
     );
   }
 
@@ -253,7 +278,9 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     if (name.endsWith('.png')) {
       return MediaType('image', 'png');
     }
-    if (name.endsWith('.jpg') || name.endsWith('.jpeg') || name.endsWith('.heic')) {
+    if (name.endsWith('.jpg') ||
+        name.endsWith('.jpeg') ||
+        name.endsWith('.heic')) {
       return MediaType('image', 'jpeg');
     }
     if (name.endsWith('.gif')) {
@@ -266,7 +293,10 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
       return MediaType('application', 'msword');
     }
     if (name.endsWith('.docx')) {
-      return MediaType('application', 'vnd.openxmlformats-officedocument.wordprocessingml.document');
+      return MediaType(
+        'application',
+        'vnd.openxmlformats-officedocument.wordprocessingml.document',
+      );
     }
     return null;
   }
