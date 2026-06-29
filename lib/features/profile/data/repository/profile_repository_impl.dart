@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:sparko/features/profile/data/datasource/profile_remote_data_source.dart';
+import 'package:sparko/features/profile/data/models/chat_message_model.dart';
 import 'package:sparko/features/profile/data/models/support_ticket_models.dart';
 import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 import 'package:sparko/features/profile/domain/repository/profile_repository.dart';
@@ -66,5 +67,15 @@ class ProfileRepositoryImpl implements ProfileRepository {
       description: description,
       attachment: attachment,
     );
+  }
+
+  @override
+  Future<List<ChatMessageModel>> getChatHistory(String roomId) {
+    return _remoteDataSource.getChatHistory(roomId);
+  }
+
+  @override
+  Future<void> sendChatMessage(String roomId, String messageText) {
+    return _remoteDataSource.sendChatMessage(roomId, messageText);
   }
 }

@@ -48,6 +48,7 @@ import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/task_details_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/support_chat_cubit.dart';
 import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
 import 'package:sparko/features/select_training_flow/presentation/cubit/virtual_card_cubit.dart';
 
@@ -259,7 +260,12 @@ class AppRoutes {
           ),
         );
       case support:
-        return MaterialPageRoute<void>(builder: (_) => const SupportScreen());
+        return MaterialPageRoute<void>(
+          builder: (_) => BlocProvider<SupportChatCubit>(
+            create: (_) => sl<SupportChatCubit>(),
+            child: const SupportScreen(),
+          ),
+        );
       case privacyAndSecurity:
         return MaterialPageRoute<void>(
           builder: (_) => BlocProvider<ProfileCubit>(
@@ -269,7 +275,10 @@ class AppRoutes {
         );
       case supportChat:
         return MaterialPageRoute<void>(
-          builder: (_) => const SupportChatScreen(),
+          builder: (_) => BlocProvider<SupportChatCubit>(
+            create: (_) => sl<SupportChatCubit>(),
+            child: const SupportChatScreen(),
+          ),
         );
       case createTicket:
         return MaterialPageRoute<void>(

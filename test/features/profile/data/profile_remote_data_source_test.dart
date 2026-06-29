@@ -285,4 +285,23 @@ class _ProfileApiServiceFake implements ProfileApiService {
     );
     return HttpResponse<dynamic>(body, response);
   }
+
+  @override
+  Future<HttpResponse<dynamic>> getChatHistory(String roomId) async {
+    return _response(<String, dynamic>{
+      'isSuccess': true,
+      'message': 'Success',
+      'data': const <Map<String, dynamic>>[],
+      'errors': null,
+      'statusCode': 200,
+    });
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> sendChatMessage(
+    String roomId,
+    Map<String, dynamic> body,
+  ) async {
+    return _boolResponse();
+  }
 }

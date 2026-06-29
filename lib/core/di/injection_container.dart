@@ -32,6 +32,7 @@ import 'package:sparko/features/profile/presentation/cubit/create_ticket_cubit.d
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/support_tickets_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/ticket_details_cubit.dart';
+import 'package:sparko/features/profile/presentation/cubit/support_chat_cubit.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_remote_data_source.dart';
 import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
@@ -209,6 +210,19 @@ Future<void> configureDependencies() async {
   sl.registerFactory<CreateTicketCubit>(
     () => CreateTicketCubit(
       createSupportTicketUseCase: sl<CreateSupportTicketUseCase>(),
+    ),
+  );
+  sl.registerLazySingleton<GetChatHistoryUseCase>(
+    () => GetChatHistoryUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerLazySingleton<SendChatMessageUseCase>(
+    () => SendChatMessageUseCase(sl<ProfileRepository>()),
+  );
+  sl.registerFactory<SupportChatCubit>(
+    () => SupportChatCubit(
+      getChatHistoryUseCase: sl<GetChatHistoryUseCase>(),
+      sendChatMessageUseCase: sl<SendChatMessageUseCase>(),
+      tokenStorage: sl<AuthTokenStorage>(),
     ),
   );
 
