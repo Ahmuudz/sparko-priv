@@ -4,6 +4,7 @@ import 'package:retrofit/dio.dart';
 import 'package:sparko/core/error/exceptions.dart';
 import 'package:sparko/features/auth/data/models/api_response_model.dart';
 import 'package:sparko/features/select_training_flow/data/datasource/training_applications_api_service.dart';
+import 'package:sparko/features/select_training_flow/data/models/digital_card_models.dart';
 import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
@@ -49,6 +50,12 @@ abstract class TrainingApplicationsRemoteDataSource {
   Future<TrainingAcceptanceDetails> getAcceptanceDetails(String applicationId);
 
   Future<void> cancelAcceptance(String applicationId);
+
+  Future<DigitalCard> getDigitalCard();
+
+  Future<String> uploadDigitalCardPhoto(PlatformFile photo);
+
+  Future<DigitalCardVerification> verifyDigitalCard(String spkId);
 }
 
 class TrainingApplicationsRemoteDataSourceImpl
@@ -194,6 +201,37 @@ class TrainingApplicationsRemoteDataSourceImpl
   @override
   Future<void> cancelAcceptance(String applicationId) async {
     await _requestString(() => _apiService.cancelAcceptance(applicationId));
+  }
+
+  @override
+  Future<DigitalCard> getDigitalCard() async {
+    final response = await _request(_apiService.getDigitalCard);
+    return DigitalCard.fromJson(
+      _requireData(response, 'Empty digital card payload'),
+    );
+  }
+
+  @override
+  Future<String> uploadDigitalCardPhoto(PlatformFile photo) async {
+    final multipartFile = await _multipartFile(photo);
+    final response = await _requestString(
+      () => _apiService.uploadDigitalCardPhoto(photo: multipartFile),
+    );
+    final url = response.data;
+    if (url == null || url.isEmpty) {
+      throw const ServerException('Missing uploaded photo url');
+    }
+    return url;
+  }
+
+  @override
+  Future<DigitalCardVerification> verifyDigitalCard(String spkId) async {
+    final response = await _request(
+      () => _apiService.verifyDigitalCard(spkId),
+    );
+    return DigitalCardVerification.fromJson(
+      _requireData(response, 'Empty digital card verification payload'),
+    );
   }
 
   Future<ApiResponseModel<Map<String, dynamic>>> _request(

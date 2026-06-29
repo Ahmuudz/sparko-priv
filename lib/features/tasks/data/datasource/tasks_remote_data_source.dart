@@ -41,6 +41,10 @@ class TasksRemoteDataSourceImpl implements TasksRemoteDataSource {
         throw const ServerException('Empty tasks history payload');
       }
       return data;
+    } on DioException catch (error) {
+      final mappedError = error.error;
+      if (mappedError is AppException) throw mappedError;
+      rethrow;
     } on Exception catch (error) {
       if (error is AppException) rethrow;
       throw ServerException(error.toString());
@@ -64,6 +68,10 @@ class TasksRemoteDataSourceImpl implements TasksRemoteDataSource {
         throw const ServerException('Empty timeline payload');
       }
       return TimelineResponse.fromJson(data);
+    } on DioException catch (error) {
+      final mappedError = error.error;
+      if (mappedError is AppException) throw mappedError;
+      rethrow;
     } on Exception catch (error) {
       if (error is AppException) rethrow;
       throw ServerException(error.toString());
@@ -240,6 +248,10 @@ class TasksRemoteDataSourceImpl implements TasksRemoteDataSource {
           .whereType<Map<String, dynamic>>()
           .map(ProgramProgressModel.fromJson)
           .toList(growable: false);
+    } on DioException catch (error) {
+      final mappedError = error.error;
+      if (mappedError is AppException) throw mappedError;
+      rethrow;
     } on Exception catch (error) {
       if (error is AppException) rethrow;
       throw ServerException(error.toString());

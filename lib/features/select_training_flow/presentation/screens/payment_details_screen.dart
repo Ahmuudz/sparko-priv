@@ -65,66 +65,7 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
     await cubit.verifyPayment(tapId);
   }
 
-  Future<void> _showSuccessAndGoDashboard(
-    BuildContext context,
-    PaymentDetailsState state,
-  ) async {
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return Dialog(
-          backgroundColor: AppColors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24.r),
-          ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 28.h),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(
-                  AppAssets.success,
-                  width: 160.w,
-                  height: 128.h,
-                  fit: BoxFit.contain,
-                ),
-                SizedBox(height: 16.h),
-                Text(
-                  'تم الدفع بنجاح',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.semiBold20(context).copyWith(
-                    color: AppColors.darkBlack,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                if ((state.invoiceNumber ?? '').isNotEmpty) ...[
-                  SizedBox(height: 8.h),
-                  Text(
-                    state.invoiceNumber!,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.medium14(
-                      context,
-                    ).copyWith(color: AppColors.gray4),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        );
-      },
-    );
-    await Future<void>.delayed(const Duration(seconds: 2));
-    if (!context.mounted) {
-      return;
-    }
-    if (Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
-    }
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(AppRoutes.dashboard, (route) => false);
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +88,7 @@ class _PaymentDetailsScreenState extends State<PaymentDetailsScreen> {
             return;
           }
           if (state.status == PaymentDetailsStatus.paid) {
-            await _showSuccessAndGoDashboard(context, state);
+            Navigator.of(context).pushReplacementNamed(AppRoutes.paymentSuccesfull);
             return;
           }
           if ((state.message ?? '').isNotEmpty &&

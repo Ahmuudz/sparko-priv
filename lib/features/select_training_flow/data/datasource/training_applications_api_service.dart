@@ -63,4 +63,18 @@ abstract class TrainingApplicationsApiService {
   Future<HttpResponse<dynamic>> cancelAcceptance(
     @Path('applicationId') String applicationId,
   );
+
+  @GET('/api/digital-cards/me')
+  Future<HttpResponse<dynamic>> getDigitalCard();
+
+  @POST('/api/digital-cards/me/photo')
+  @MultiPart()
+  Future<HttpResponse<dynamic>> uploadDigitalCardPhoto({
+    @Part(name: 'photo') required MultipartFile photo,
+  });
+
+  @GET('/api/digital-cards/{spkId}/verify')
+  Future<HttpResponse<dynamic>> verifyDigitalCard(
+    @Path('spkId') String spkId,
+  );
 }

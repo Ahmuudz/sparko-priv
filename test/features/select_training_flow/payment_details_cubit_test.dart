@@ -1,6 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sparko/core/error/exceptions.dart';
+import 'package:sparko/features/select_training_flow/data/models/digital_card_models.dart';
 import 'package:sparko/features/select_training_flow/data/models/training_application_models.dart';
 import 'package:sparko/features/select_training_flow/domain/entities/training_application_enums.dart';
 import 'package:sparko/features/select_training_flow/domain/repository/training_applications_repository.dart';
@@ -216,6 +217,21 @@ class _PaymentRepositoryFake implements TrainingApplicationsRepository {
     required String specialization,
     required ProgramDuration requestedDuration,
   }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<DigitalCard> getDigitalCard() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<String> uploadDigitalCardPhoto(PlatformFile photo) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<DigitalCardVerification> verifyDigitalCard(String spkId) {
     throw UnimplementedError();
   }
 }

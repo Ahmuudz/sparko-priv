@@ -15,17 +15,30 @@ class TasksCubit extends Cubit<TasksState> {
     emit(state.copyWith(status: TasksStatus.loading));
     try {
       final programsProgress = await _getProgramsProgressUseCase();
-      emit(state.copyWith(
+      emit(TasksState(
         status: TasksStatus.success,
         programsProgress: programsProgress,
       ));
     } on AppException catch (error) {
-      emit(state.copyWith(
-        status: TasksStatus.error,
-        errorMessage: error.message,
-      ));
+      final msg = error.message;
+      final isEmptyState = msg.contains('لم تنضم') ||
+          msg.contains('أي برنامج تدريبي') ||
+          msg.toLowerCase().contains('no training program') ||
+          msg.toLowerCase().contains('not join');
+      if (isEmptyState) {
+        emit(TasksState(
+          status: TasksStatus.success,
+          programsProgress: const [],
+          errorMessage: error.message,
+        ));
+      } else {
+        emit(TasksState(
+          status: TasksStatus.error,
+          errorMessage: error.message,
+        ));
+      }
     } catch (_) {
-      emit(state.copyWith(
+      emit(const TasksState(
         status: TasksStatus.error,
         errorMessage: 'حدث خطأ غير متوقع أثناء تحميل تقدم البرامج.',
       ));

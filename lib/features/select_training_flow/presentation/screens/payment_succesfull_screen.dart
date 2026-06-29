@@ -29,7 +29,7 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
         children: [
           // Overlay shadow backdrop
           Positioned.fill(
-            child: Container(color: AppColors.darkBlack.withOpacity(0.25)),
+            child: Container(color: AppColors.darkBlack.withValues(alpha: 0.25)),
           ),
           // Centered Popup Card
           Center(
@@ -41,7 +41,7 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
                 borderRadius: BorderRadius.circular(32.r),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.08),
+                    color: Colors.black.withValues(alpha: 0.08),
                     blurRadius: 24,
                     offset: const Offset(0, 8),
                   ),
@@ -80,7 +80,7 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
           textAlign: TextAlign.center,
           style: AppTextStyles.regular12(
             context,
-          ).copyWith(color: AppColors.darkBlack.withOpacity(0.5), height: 1.5),
+          ).copyWith(color: AppColors.darkBlack.withValues(alpha: 0.5), height: 1.5),
         ),
         SizedBox(height: 24.h),
         Container(
@@ -99,7 +99,7 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
                     'رقم المرجع',
                     style: AppTextStyles.regular16(
                       context,
-                    ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
+                    ).copyWith(color: AppColors.darkBlack.withValues(alpha: 0.5)),
                   ),
                   Text(
                     '#INV-2024-001',
@@ -117,7 +117,7 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
                     'التاريخ',
                     style: AppTextStyles.regular16(
                       context,
-                    ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
+                    ).copyWith(color: AppColors.darkBlack.withValues(alpha: 0.5)),
                   ),
                   Text(
                     'Feb 08, 2026',
@@ -135,7 +135,7 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
           padding: EdgeInsets.all(8.h),
           width: double.infinity,
           decoration: BoxDecoration(
-            color: AppColors.secondary.withOpacity(0.08),
+            color: AppColors.secondary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Column(
@@ -214,7 +214,7 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
                         _pickedFileName ?? 'رفع',
                         style: AppTextStyles.medium12(
                           context,
-                        ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
+                        ).copyWith(color: AppColors.darkBlack.withValues(alpha: 0.5)),
                       ),
                     ],
                   ),
@@ -228,6 +228,14 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
           onPressed: () {
             setState(() {
               _isIssuing = true;
+            });
+            final navigator = Navigator.of(context);
+            Future.delayed(const Duration(seconds: 2), () {
+              if (mounted) {
+                navigator.pushReplacementNamed(
+                  AppRoutes.virtualCard,
+                );
+              }
             });
           },
           text: 'اصدر البطاقة الآن',
@@ -260,11 +268,12 @@ class _PaymentSuccesfullScreenState extends State<PaymentSuccesfullScreen> {
           SizedBox(height: 44.h),
           CustomButton(
             onPressed: () {
-              Navigator.of(context).pushReplacementNamed(
-                AppRoutes.virtualCard,
+              Navigator.of(context).pushNamedAndRemoveUntil(
+                AppRoutes.dashboard,
+                (route) => false,
               );
             },
-            text: 'عرض بطاقة الطالب',
+            text: 'الذهاب للرئيسية',
             backgroundColor: AppColors.primary,
             borderRadius: 12.r,
             height: 48.h,

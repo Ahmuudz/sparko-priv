@@ -37,6 +37,7 @@ import 'package:sparko/features/select_training_flow/data/datasource/training_ap
 import 'package:sparko/features/select_training_flow/data/repository/training_applications_repository_impl.dart';
 import 'package:sparko/features/select_training_flow/domain/repository/training_applications_repository.dart';
 import 'package:sparko/features/select_training_flow/domain/usecases/training_application_usecases.dart';
+import 'package:sparko/features/select_training_flow/presentation/cubit/virtual_card_cubit.dart';
 import 'package:sparko/features/tasks/data/datasource/tasks_api_service.dart';
 import 'package:sparko/features/tasks/data/datasource/tasks_remote_data_source.dart';
 import 'package:sparko/features/tasks/data/repository/tasks_repository_impl.dart';
@@ -257,6 +258,21 @@ Future<void> configureDependencies() async {
   );
   sl.registerLazySingleton<CancelTrainingAcceptanceUseCase>(
     () => CancelTrainingAcceptanceUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<GetDigitalCardUseCase>(
+    () => GetDigitalCardUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<UploadDigitalCardPhotoUseCase>(
+    () => UploadDigitalCardPhotoUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerLazySingleton<VerifyDigitalCardUseCase>(
+    () => VerifyDigitalCardUseCase(sl<TrainingApplicationsRepository>()),
+  );
+  sl.registerFactory<VirtualCardCubit>(
+    () => VirtualCardCubit(
+      getDigitalCardUseCase: sl<GetDigitalCardUseCase>(),
+      uploadPhotoUseCase: sl<UploadDigitalCardPhotoUseCase>(),
+    ),
   );
 
   // Tasks Feature

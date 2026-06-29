@@ -22,6 +22,19 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   int _selectedIndex = 0;
+  late final TasksCubit _tasksCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _tasksCubit = sl<TasksCubit>()..loadProgramsProgress();
+  }
+
+  @override
+  void dispose() {
+    _tasksCubit.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,13 +50,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ],
         child: const HomePage(),
       ),
-      BlocProvider<TasksCubit>(
-        create: (_) => sl<TasksCubit>()..loadProgramsProgress(),
+      BlocProvider<TasksCubit>.value(
+        value: _tasksCubit,
         child: TasksScreen(
           onTabChanged: (index) {
             setState(() {
               _selectedIndex = index;
             });
+            if (index == 1) {
+              _tasksCubit.loadProgramsProgress();
+            }
           },
         ),
       ),
@@ -74,6 +90,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   setState(() {
                     _selectedIndex = index;
                   });
+                  if (index == 1) {
+                    _tasksCubit.loadProgramsProgress();
+                  }
                 },
               ),
             ),

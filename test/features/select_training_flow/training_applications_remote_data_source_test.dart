@@ -311,6 +311,23 @@ class _TrainingApplicationsApiServiceFake
     throw UnimplementedError();
   }
 
+  @override
+  Future<HttpResponse<dynamic>> getDigitalCard() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> uploadDigitalCardPhoto({
+    required MultipartFile photo,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HttpResponse<dynamic>> verifyDigitalCard(String spkId) {
+    throw UnimplementedError();
+  }
+
   HttpResponse<dynamic> _response(Map<String, dynamic> body) {
     final response = Response<dynamic>(
       data: body,
