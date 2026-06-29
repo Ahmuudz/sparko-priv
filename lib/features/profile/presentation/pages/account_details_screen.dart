@@ -16,9 +16,7 @@ import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_state.dart';
 import 'package:sparko/features/profile/presentation/widgets/training_focus_card.dart';
-import 'package:sparko/core/utils/constants.dart';
-import 'package:sparko/core/di/injection_container.dart';
-import 'package:sparko/core/network/auth_token_storage.dart';
+import 'package:sparko/core/utils/avatar_url_resolver.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class AccountDetailsScreen extends StatefulWidget {
@@ -281,17 +279,11 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
   }
 
   Widget _buildAvatarImage(String? avatarUrl) {
-    final url = avatarUrl?.trim();
-    if (url != null && url.isNotEmpty) {
-      final String fullUrl = url.startsWith('http')
-          ? url
-          : '${AppConstants.baseUrl}${url.startsWith('/') ? '' : '/'}$url';
-      final token = sl<AuthTokenStorage>().accessToken;
+    final fullUrl = resolveAvatarUrl(avatarUrl);
+    if (fullUrl != null) {
       return Image.network(
         fullUrl,
-        headers: token != null && token.isNotEmpty
-            ? {'Authorization': 'Bearer $token'}
-            : null,
+        headers: buildAvatarHeaders(avatarUrl),
         fit: BoxFit.cover,
         errorBuilder: (_, error, _) {
           if (kDebugMode) {
@@ -309,11 +301,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
     return Container(
       color: AppColors.gray2,
       child: Center(
-        child: Icon(
-          Icons.person,
-          color: AppColors.gray4,
-          size: 50.w,
-        ),
+        child: Icon(Icons.person, color: AppColors.gray4, size: 50.w),
       ),
     );
   }

@@ -148,11 +148,10 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
 
   @override
   Future<void> sendChatMessage(String roomId, String messageText) async {
-    await _requestBool(
-      () => _apiService.sendChatMessage(
-        roomId,
-        <String, dynamic>{'messageText': messageText},
-      ),
+    await _request(
+      () => _apiService.sendChatMessage(roomId, <String, dynamic>{
+        'messageText': messageText,
+      }),
     );
   }
 
@@ -279,7 +278,9 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     if (name.endsWith('.png')) {
       return MediaType('image', 'png');
     }
-    if (name.endsWith('.jpg') || name.endsWith('.jpeg') || name.endsWith('.heic')) {
+    if (name.endsWith('.jpg') ||
+        name.endsWith('.jpeg') ||
+        name.endsWith('.heic')) {
       return MediaType('image', 'jpeg');
     }
     if (name.endsWith('.gif')) {
@@ -292,7 +293,10 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
       return MediaType('application', 'msword');
     }
     if (name.endsWith('.docx')) {
-      return MediaType('application', 'vnd.openxmlformats-officedocument.wordprocessingml.document');
+      return MediaType(
+        'application',
+        'vnd.openxmlformats-officedocument.wordprocessingml.document',
+      );
     }
     return null;
   }

@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
 import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/error/exceptions.dart';
 import 'package:sparko/features/auth/domain/usecases/logout_usecase.dart';
@@ -16,6 +17,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     required UpdateProfileNotificationsUseCase updateNotificationsUseCase,
     required UpdateProfilePrivacyUseCase updatePrivacyUseCase,
     required LogoutUseCase logoutUseCase,
+    required AlertsCubit alertsCubit,
   }) : _getCurrentProfileUseCase = getCurrentProfileUseCase,
        _updateLanguageUseCase = updateLanguageUseCase,
        _uploadAvatarUseCase = uploadAvatarUseCase,
@@ -23,6 +25,7 @@ class ProfileCubit extends Cubit<ProfileState> {
        _updateNotificationsUseCase = updateNotificationsUseCase,
        _updatePrivacyUseCase = updatePrivacyUseCase,
        _logoutUseCase = logoutUseCase,
+       _alertsCubit = alertsCubit,
        super(const ProfileState());
 
   final GetCurrentProfileUseCase _getCurrentProfileUseCase;
@@ -32,6 +35,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   final UpdateProfileNotificationsUseCase _updateNotificationsUseCase;
   final UpdateProfilePrivacyUseCase _updatePrivacyUseCase;
   final LogoutUseCase _logoutUseCase;
+  final AlertsCubit _alertsCubit;
 
   Future<void> loadProfile() async {
     emit(state.copyWith(status: ProfileStatus.loading, clearMessage: true));
@@ -68,10 +72,20 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<bool> uploadAvatar(PlatformFile file) async {
     return _save(() async {
-      final avatarUrl = await _uploadAvatarUseCase(file);
-      final profile = (state.profile ?? const UserProfile()).copyWith(
-        avatarUrl: avatarUrl,
-      );
+      final uploadedAvatarUrl = await _uploadAvatarUseCase(file);
+      UserProfile profile;
+
+      try {
+        final refreshedProfile = await _getCurrentProfileUseCase();
+        profile = refreshedProfile.avatarUrl?.trim().isNotEmpty == true
+            ? refreshedProfile
+            : refreshedProfile.copyWith(avatarUrl: uploadedAvatarUrl);
+      } catch (_) {
+        profile = (state.profile ?? const UserProfile()).copyWith(
+          avatarUrl: uploadedAvatarUrl,
+        );
+      }
+
       emit(state.copyWith(status: ProfileStatus.success, profile: profile));
     });
   }
@@ -192,6 +206,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> logout() async {
     emit(state.copyWith(isLoggingOut: true, clearMessage: true));
     try {
+      await _alertsCubit.shutdownSession();
       await _logoutUseCase();
     } catch (_) {
       // Local auth cleanup happens in the data source even if the server fails.

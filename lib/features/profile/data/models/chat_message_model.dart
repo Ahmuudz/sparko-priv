@@ -19,7 +19,11 @@ class ChatMessageModel extends Equatable {
   final bool isRead;
 
   /// Whether this message was sent by the user (as opposed to an admin).
-  bool get isUser => senderType == 'User';
+  bool get isUser => senderType.toLowerCase() == 'user';
+
+  bool isSentBy(String userId) {
+    return senderId.isNotEmpty && senderId == userId;
+  }
 
   factory ChatMessageModel.fromJson(Map<String, dynamic> json) {
     return ChatMessageModel(
@@ -27,12 +31,19 @@ class ChatMessageModel extends Equatable {
       senderId: json['senderId']?.toString() ?? '',
       senderType: json['senderType']?.toString() ?? 'User',
       messageText: json['messageText']?.toString() ?? '',
-      sentAt: DateTime.tryParse(json['sentAt']?.toString() ?? '') ??
-          DateTime.now(),
+      sentAt:
+          DateTime.tryParse(json['sentAt']?.toString() ?? '') ?? DateTime.now(),
       isRead: json['isRead'] as bool? ?? false,
     );
   }
 
   @override
-  List<Object?> get props => [id, senderId, senderType, messageText, sentAt, isRead];
+  List<Object?> get props => [
+    id,
+    senderId,
+    senderType,
+    messageText,
+    sentAt,
+    isRead,
+  ];
 }

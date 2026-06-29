@@ -9,9 +9,13 @@ class SuccessOverlayPopup extends StatelessWidget {
   const SuccessOverlayPopup({
     super.key,
     required this.show,
+    this.title,
+    this.subtitle,
   });
 
   final bool show;
+  final String? title;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -37,12 +41,24 @@ class SuccessOverlayPopup extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
               Text(
-                S.of(context).submittedSuccessfully,
+                title ?? S.of(context).submittedSuccessfully,
+                textAlign: TextAlign.center,
                 style: AppTextStyles.semiBold20(context).copyWith(
                   color: AppColors.darkBlack,
                   fontWeight: FontWeight.bold,
                 ),
               ),
+              if (subtitle != null) ...[
+                SizedBox(height: 8.h),
+                Text(
+                  subtitle!,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.medium16(context).copyWith(
+                    color: AppColors.darkBlack.withOpacity(0.7),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
             ],
           ),
         ),

@@ -20,11 +20,12 @@ class AlertsState extends Equatable {
     AlertsStatus? status,
     List<NotificationEntity>? notifications,
     String? errorMessage,
+    bool clearError = false,
   }) {
     return AlertsState(
       status: status ?? this.status,
       notifications: notifications ?? this.notifications,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
     );
   }
 

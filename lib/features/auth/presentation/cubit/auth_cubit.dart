@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sparko/core/constants/app_strings.dart';
 import 'package:sparko/core/error/exceptions.dart';
+import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
 import '../../domain/entities/trainee_registration_params.dart';
 import '../../domain/usecases/forget_password_usecase.dart';
 import '../../domain/usecases/get_is_first_time_login_usecase.dart';
@@ -23,6 +24,7 @@ class AuthCubit extends Cubit<AuthState> {
     required ResetPasswordUseCase resetPasswordUseCase,
     required LogoutUseCase logoutUseCase,
     required GetIsFirstTimeLoginUseCase getIsFirstTimeLoginUseCase,
+    required AlertsCubit alertsCubit,
   }) : _loginUseCase = loginUseCase,
        _registerUseCase = registerUseCase,
        _verifyOtpUseCase = verifyOtpUseCase,
@@ -31,6 +33,7 @@ class AuthCubit extends Cubit<AuthState> {
        _resetPasswordUseCase = resetPasswordUseCase,
        _logoutUseCase = logoutUseCase,
        _getIsFirstTimeLoginUseCase = getIsFirstTimeLoginUseCase,
+       _alertsCubit = alertsCubit,
        super(const AuthState());
 
   final LoginUseCase _loginUseCase;
@@ -41,6 +44,7 @@ class AuthCubit extends Cubit<AuthState> {
   final ResetPasswordUseCase _resetPasswordUseCase;
   final LogoutUseCase _logoutUseCase;
   final GetIsFirstTimeLoginUseCase _getIsFirstTimeLoginUseCase;
+  final AlertsCubit _alertsCubit;
 
   Future<void> login({
     required String nationalId,
@@ -61,6 +65,7 @@ class AuthCubit extends Cubit<AuthState> {
       final authProfile = await _getIsFirstTimeLoginUseCase(
         accessToken: accessToken,
       );
+      await _alertsCubit.initializeForSession();
       emit(
         AuthState(
           status: AuthStatus.success,
@@ -183,6 +188,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> logout({String? accessToken}) async {
     emit(state.copyWith(status: AuthStatus.loading, message: null));
     try {
+      await _alertsCubit.shutdownSession();
       await _logoutUseCase(accessToken: accessToken);
       emit(const AuthState(status: AuthStatus.initial));
     } on AppException catch (error) {

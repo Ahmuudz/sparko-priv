@@ -46,13 +46,14 @@ class HomePage extends StatelessWidget {
                       Text(
                         state.errorMessage ?? 'حدث خطأ أثناء تحميل البيانات.',
                         textAlign: TextAlign.center,
-                        style: AppTextStyles.medium14(context).copyWith(
-                          color: AppColors.gray4,
-                        ),
+                        style: AppTextStyles.medium14(
+                          context,
+                        ).copyWith(color: AppColors.gray4),
                       ),
                       SizedBox(height: 12.h),
                       CustomButton(
-                        onPressed: () => context.read<HomeCubit>().loadHomeSummary(),
+                        onPressed: () =>
+                            context.read<HomeCubit>().loadHomeSummary(),
                         text: 'إعادة المحاولة',
                         height: 40.h,
                         borderRadius: 10.r,
@@ -81,7 +82,9 @@ class HomePage extends StatelessWidget {
                         photoUrl: summary.photoUrl,
                         notificationCount: alertsState.unreadCount,
                         onNotificationPressed: () async {
-                          await Navigator.of(context).pushNamed(AppRoutes.alerts);
+                          await Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.alerts);
                           if (context.mounted) {
                             context.read<AlertsCubit>().loadNotifications();
                           }
@@ -89,7 +92,7 @@ class HomePage extends StatelessWidget {
                       );
                     },
                   ),
-                  
+
                   SizedBox(height: 24.h),
 
                   // 2. Today's Tasks Blue Card
@@ -113,7 +116,8 @@ class HomePage extends StatelessWidget {
 
                   // 3. Green Student ID Card
                   StudentIdCard(
-                    hasActiveTraining: summary.cardStatus == 'Active' ||
+                    hasActiveTraining:
+                        summary.cardStatus == 'Active' ||
                         summary.cardStatus == 'Expired',
                     studentName: summary.traineeName,
                     studentId: summary.spkId,
@@ -146,11 +150,16 @@ class HomePage extends StatelessWidget {
                               width: 80.w,
                               height: 80.h,
                             ),
-                            message: 'لا يمكنك عرض الفرص، أنت الآن في رحلة تدريب ميداني',
+                            message:
+                                'لا يمكنك عرض الفرص، أنت الآن في رحلة تدريب ميداني',
                             actions: [
                               CustomButton(
                                 onPressed: () => Navigator.pop(context),
-                                text: Localizations.localeOf(context).languageCode == 'ar'
+                                text:
+                                    Localizations.localeOf(
+                                          context,
+                                        ).languageCode ==
+                                        'ar'
                                     ? 'حسناً'
                                     : 'OK',
                                 backgroundColor: AppColors.primary,
@@ -161,10 +170,16 @@ class HomePage extends StatelessWidget {
                           );
                           break;
                         case 'TrackApplications':
-                          Navigator.pushNamed(context, AppRoutes.ordersTracking);
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.ordersTracking,
+                          );
                           break;
                         case 'SetupFlow':
-                          Navigator.pushNamed(context, AppRoutes.selectTrainingProgram);
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.selectTrainingProgram,
+                          );
                           break;
                         default:
                           AppSnackBar.show(
@@ -203,7 +218,7 @@ class HomePage extends StatelessWidget {
                       );
                     },
                   ),
-                  
+
                   // Extra space to prevent bottom navigation bar overlay overlap
                   SizedBox(height: 110.h),
                 ],
@@ -215,4 +230,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-

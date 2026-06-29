@@ -358,6 +358,8 @@
   "pleaseSelectFileFirst": "برجاء اختيار ملف تسليم المهمة أولاً للرفع.",
   "cannotSubmitFileError": "لا يمكن تسليم المهمة! يرجى تصحيح الخطأ ورفع صيغة مدعومة.",
   "submittedSuccessfully": "تم التسليم بنجاح",
+  "ticketSentSuccessTitle": "تم ارسال تذكرة ،",
+  "ticketSentSuccessSubtitle": "جاري المعالجة من قبل الموظف المختص",
   "submissionSentToSupervisor": "تم إرسال تسليم المهمة للمشرف بنجاح.",
   "uploadTaskFileTitle": "رفع ملف المهمة",
   "simulatedFilePickerSubtitle": "يرجى اختيار ملف للمحاكاة وتجربة الحالات المطلوبة:",

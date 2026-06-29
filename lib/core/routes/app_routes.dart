@@ -49,7 +49,6 @@ import 'package:sparko/features/tasks/presentation/cubit/daily_tasks_list_cubit.
 import 'package:sparko/features/tasks/presentation/cubit/day_timeline_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/task_details_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/support_chat_cubit.dart';
-import 'package:sparko/features/alerts/presentation/cubit/alerts_cubit.dart';
 import 'package:sparko/features/select_training_flow/presentation/cubit/virtual_card_cubit.dart';
 
 /// Centralized route names and route generation.
@@ -178,12 +177,7 @@ class AppRoutes {
       case dashboard:
         return MaterialPageRoute<void>(builder: (_) => const DashboardScreen());
       case alerts:
-        return MaterialPageRoute<void>(
-          builder: (_) => BlocProvider<AlertsCubit>(
-            create: (_) => sl<AlertsCubit>()..loadNotifications(),
-            child: const AlertsPage(),
-          ),
-        );
+        return MaterialPageRoute<void>(builder: (_) => const AlertsPage());
       case taskDetails:
         final task = settings.arguments as TaskItem;
         return MaterialPageRoute<void>(
