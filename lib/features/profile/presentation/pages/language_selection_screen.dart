@@ -204,10 +204,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 20.h),
-
-                  // Warning Informative Yellow Alert Box
-                  CustomWarningCard(title: S.of(context).languageWarning),
                 ],
               ),
             ),

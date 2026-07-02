@@ -90,6 +90,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "clickToUploadOrDrag": MessageLookupByLibrary.simpleMessage(
       "اضغط للرفع أو السحب",
     ),
+    "comingSoonIn": MessageLookupByLibrary.simpleMessage("قريباً في "),
     "communityAndPhotos": MessageLookupByLibrary.simpleMessage(
       "المجتمع والصور",
     ),
@@ -366,7 +367,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "navHome": MessageLookupByLibrary.simpleMessage("الرئيسية"),
     "navProfile": MessageLookupByLibrary.simpleMessage("حسابي"),
-    "navRequests": MessageLookupByLibrary.simpleMessage("طلباتي"),
+    "navRequests": MessageLookupByLibrary.simpleMessage("انجازاتي"),
     "navTasks": MessageLookupByLibrary.simpleMessage("مهامي"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "no": MessageLookupByLibrary.simpleMessage("لا، شكرا"),
@@ -543,6 +544,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم التحقق من كل البيانات بنجاح!",
     ),
     "registrationSuccessTitle": MessageLookupByLibrary.simpleMessage("نجاح"),
+    "returnToHome": MessageLookupByLibrary.simpleMessage("العودة للرئيسية"),
     "saturdayTasks": MessageLookupByLibrary.simpleMessage("مهام يوم السبت"),
     "secondMockMessage": MessageLookupByLibrary.simpleMessage(
       "الرجاء حل المشكلة",

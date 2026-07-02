@@ -108,7 +108,18 @@ class AppDialogHelper {
       actions: [
         Row(
           children: [
-            // Cancel Button (renders on the left in RTL)
+            // Confirm Button
+            Expanded(
+              child: CustomButton(
+                onPressed: onConfirm,
+                text: S.of(context).yes,
+                backgroundColor: AppColors.primary,
+                borderRadius: 16.r,
+                height: 48.h,
+              ),
+            ),
+            SizedBox(width: 12.w),
+            // Cancel Button
             Expanded(
               child: CustomButton(
                 onPressed: () => Navigator.pop(context),
@@ -117,17 +128,6 @@ class AppDialogHelper {
                 textColor: AppColors.slateBlack,
                 borderColor: AppColors.gray3,
                 borderWidth: 1.w,
-                borderRadius: 16.r,
-                height: 48.h,
-              ),
-            ),
-            SizedBox(width: 12.w),
-            // Confirm Button (renders on the right in RTL)
-            Expanded(
-              child: CustomButton(
-                onPressed: onConfirm,
-                text: S.of(context).yes,
-                backgroundColor: AppColors.primary,
                 borderRadius: 16.r,
                 height: 48.h,
               ),

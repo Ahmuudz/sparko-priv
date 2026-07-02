@@ -219,10 +219,67 @@ class HomePage extends StatelessWidget {
                       );
                     },
                     onDevelopmentProgramsPressed: () {
-                      AppSnackBar.show(
-                        context,
-                        S.of(context).quickActionDevelopmentProgramsMessage,
-                        type: AppSnackBarType.success,
+                      showDialog(
+                        context: context,
+                        barrierColor: Colors.black.withValues(alpha: 0.4),
+                        builder: (BuildContext context) {
+                          return Dialog(
+                            backgroundColor: Colors.transparent,
+                            insetPadding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                            ),
+                            elevation: 0,
+                            child: Container(
+                              width: 398.w,
+                              height: 254.h,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 20.w,
+                                vertical: 24.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(32.r),
+                              ),
+                              child: Column(
+                                children: [
+                                  const Spacer(),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        S.of(context).comingSoonIn,
+                                        style: AppTextStyles.semiBold20(context)
+                                            .copyWith(
+                                              color: AppColors.darkBlack,
+                                              fontSize: 20.sp,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                      ),
+                                      SizedBox(width: 4.w),
+                                      SvgIcon(
+                                        asset: AppAssets.logo,
+                                        width: 80.sp,
+                                        height: 36.94.sp,
+                                        color: AppColors.primary,
+                                      ),
+                                    ],
+                                  ),
+                                  const Spacer(),
+                                  CustomButton(
+                                    onPressed: () => Navigator.pop(context),
+                                    text: S.of(context).returnToHome,
+                                    backgroundColor: AppColors.primary,
+                                    textColor: AppColors.white,
+                                    borderRadius: 12.r,
+                                    height: 48.h,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
                       );
                     },
                   ),

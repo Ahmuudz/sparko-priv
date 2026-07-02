@@ -21,7 +21,7 @@ class CustomFloatingNavBar extends StatelessWidget {
     // Navigation items from right to left (RTL)
     // 0: الرئيسية (Home)
     // 1: مهامي (Tasks list)
-    // 2: طلباتي (Star/Favorite)
+    // 2: انجازاتي (Star/Favorite)
     // 3: حسابي (Profile)
     
     return Container(
@@ -62,7 +62,7 @@ class CustomFloatingNavBar extends StatelessWidget {
             asset: AppAssets.tasks,
           ),
           
-          // Index 2: طلباتي (Star)
+          // Index 2: انجازاتي (Star)
           _buildNavItem(
             context: context,
             index: 2,

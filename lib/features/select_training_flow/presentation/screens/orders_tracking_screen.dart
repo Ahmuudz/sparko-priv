@@ -36,9 +36,7 @@ class OrdersTrackingScreen extends StatelessWidget {
                   Center(
                     child: Text(
                       'متابعة الطلبات',
-                      style: AppTextStyles.semiBold20(
-                        context,
-                      ).copyWith(
+                      style: AppTextStyles.semiBold20(context).copyWith(
                         color: AppColors.darkBlack,
                         fontWeight: FontWeight.bold,
                       ),
@@ -47,9 +45,7 @@ class OrdersTrackingScreen extends StatelessWidget {
                   SizedBox(height: 24.h),
                   Text(
                     'حالة طلباتك',
-                    style: AppTextStyles.semiBold16(
-                      context,
-                    ).copyWith(
+                    style: AppTextStyles.semiBold16(context).copyWith(
                       color: AppColors.darkBlack,
                       fontWeight: FontWeight.bold,
                     ),
@@ -59,7 +55,9 @@ class OrdersTrackingScreen extends StatelessWidget {
                     child: BlocBuilder<OrdersTrackingCubit, OrdersTrackingState>(
                       builder: (context, state) {
                         if (state.status == OrdersTrackingStatus.loading) {
-                          return const Center(child: CircularProgressIndicator());
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
                         }
                         if (state.status == OrdersTrackingStatus.error) {
                           return Center(
@@ -80,15 +78,19 @@ class OrdersTrackingScreen extends StatelessWidget {
 
                         // Split preferences into accepted and other
                         final acceptedPreferences = preferences
-                            .where((p) =>
-                                p.status == PreferenceStatus.approved ||
-                                p.status == PreferenceStatus.pendingPayment)
+                            .where(
+                              (p) =>
+                                  p.status == PreferenceStatus.approved ||
+                                  p.status == PreferenceStatus.pendingPayment,
+                            )
                             .toList();
 
                         final otherPreferences = preferences
-                            .where((p) =>
-                                p.status == PreferenceStatus.pending ||
-                                p.status == PreferenceStatus.rejected)
+                            .where(
+                              (p) =>
+                                  p.status == PreferenceStatus.pending ||
+                                  p.status == PreferenceStatus.rejected,
+                            )
                             .toList();
 
                         return SingleChildScrollView(
@@ -140,23 +142,25 @@ class OrdersTrackingScreen extends StatelessWidget {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      ...otherPreferences
-                                          .asMap()
-                                          .entries
-                                          .map((entry) {
+                                      ...otherPreferences.asMap().entries.map((
+                                        entry,
+                                      ) {
                                         final index = entry.key;
                                         final pref = entry.value;
                                         return Padding(
                                           padding: EdgeInsets.only(
-                                            bottom: index ==
+                                            bottom:
+                                                index ==
                                                     otherPreferences.length - 1
                                                 ? 0
                                                 : 12.h,
                                           ),
                                           child: _PreferenceCard(
                                             applicationId:
-                                                state.dashboard?.applicationId ??
-                                                    '',
+                                                state
+                                                    .dashboard
+                                                    ?.applicationId ??
+                                                '',
                                             preference: pref,
                                             isGrouped: true,
                                           ),
