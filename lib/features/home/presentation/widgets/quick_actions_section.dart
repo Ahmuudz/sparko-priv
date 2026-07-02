@@ -30,10 +30,7 @@ class QuickActionsSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: AppColors.offWhite,
-          width: 1.w,
-        ),
+        border: Border.all(color: AppColors.offWhite, width: 1.w),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,17 +49,18 @@ class QuickActionsSection extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 4.w),
-              Text(
-                "Sparko.",
-                style: TextStyle(
+              Transform.translate(
+                offset: Offset(0, -3.sp),
+                child: SvgIcon(
+                  asset: AppAssets.logo,
+                  width: 60.sp,
+                  height: 28.sp,
                   color: AppColors.primary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14.sp,
                 ),
               ),
             ],
           ),
-          
+
           SizedBox(height: 12.h),
 
           // Action Item 1 (Full Width Top Card): Opportunities
@@ -139,10 +137,7 @@ class QuickActionsSection extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: AppColors.offWhite,
-            width: 1.w,
-          ),
+          border: Border.all(color: AppColors.offWhite, width: 1.w),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -164,16 +159,15 @@ class QuickActionsSection extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             SizedBox(height: 8.h),
-            
+
             // Text Label
             Text(
               label,
-              style: AppTextStyles.medium12(context).copyWith(
-                color: AppColors.darkBlack,
-                fontSize: 12.sp,
-              ),
+              style: AppTextStyles.medium12(
+                context,
+              ).copyWith(color: AppColors.darkBlack, fontSize: 12.sp),
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

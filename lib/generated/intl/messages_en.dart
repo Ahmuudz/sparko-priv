@@ -88,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "clickToUploadOrDrag": MessageLookupByLibrary.simpleMessage(
       "Click to upload or drag",
     ),
+    "comingSoonIn": MessageLookupByLibrary.simpleMessage("Soon in "),
     "communityAndPhotos": MessageLookupByLibrary.simpleMessage(
       "Community & Photos",
     ),
@@ -374,7 +375,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "navHome": MessageLookupByLibrary.simpleMessage("Home"),
     "navProfile": MessageLookupByLibrary.simpleMessage("My Profile"),
-    "navRequests": MessageLookupByLibrary.simpleMessage("My Requests"),
+    "navRequests": MessageLookupByLibrary.simpleMessage("My Achievements"),
     "navTasks": MessageLookupByLibrary.simpleMessage("My Tasks"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "no": MessageLookupByLibrary.simpleMessage("No, thanks"),
@@ -551,6 +552,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "All details verified successfully!",
     ),
     "registrationSuccessTitle": MessageLookupByLibrary.simpleMessage("Success"),
+    "returnToHome": MessageLookupByLibrary.simpleMessage("Return to Home"),
     "saturdayTasks": MessageLookupByLibrary.simpleMessage("Saturday Tasks"),
     "secondMockMessage": MessageLookupByLibrary.simpleMessage(
       "Please resolve the issue",

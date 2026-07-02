@@ -60,20 +60,7 @@ class StudentIdCard extends StatelessWidget {
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              "SPK ID",
-                              style: AppTextStyles.regular12(context).copyWith(
-                                color: AppColors.white,
-                                fontSize: 12.sp,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                      children: [],
                     ),
                     SizedBox(height: 28.h),
                     Text(

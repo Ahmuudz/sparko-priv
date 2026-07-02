@@ -51,65 +51,71 @@ class CustomDropdownField extends StatelessWidget {
             ).copyWith(color: AppColors.darkBlack),
           ),
         if (label.isNotEmpty) const SizedBox(height: AppSpacing.xs),
-        PopupMenuButton<String>(
-          offset: Offset(0, height + 8),
-          color: enabledBackgroundColor,
-          elevation: 4,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius),
-          ),
-          onSelected: onSelected,
-          itemBuilder: (context) => items
-              .map(
-                (item) => PopupMenuItem<String>(
-                  value: item,
-                  child: SizedBox(
-                    width: MediaQuery.of(context).size.width - 48,
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        item,
-                        style: AppTextStyles.regular14(
-                          context,
-                        ).copyWith(color: AppColors.darkBlack),
-                        overflow: TextOverflow.ellipsis,
+        LayoutBuilder(
+          builder: (context, boxConstraints) {
+            final double buttonWidth = boxConstraints.maxWidth;
+            return PopupMenuButton<String>(
+              offset: Offset(0, height + 8),
+              constraints: BoxConstraints(
+                minWidth: buttonWidth,
+                maxWidth: buttonWidth,
+              ),
+              color: enabledBackgroundColor,
+              elevation: 4,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(borderRadius),
+              ),
+              onSelected: onSelected,
+              itemBuilder: (context) => items
+                  .map(
+                    (item) => PopupMenuItem<String>(
+                      value: item,
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          item,
+                          style: AppTextStyles.regular14(
+                            context,
+                          ).copyWith(color: AppColors.darkBlack),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ),
-                  ),
+                  )
+                  .toList(),
+              child: Container(
+                height: height,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                decoration: BoxDecoration(
+                  color: enabledBackgroundColor,
+                  border: Border.all(color: effectiveBorder),
+                  borderRadius: BorderRadius.circular(borderRadius),
                 ),
-              )
-              .toList(),
-          child: Container(
-            height: height,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            decoration: BoxDecoration(
-              color: enabledBackgroundColor,
-              border: Border.all(color: effectiveBorder),
-              borderRadius: BorderRadius.circular(borderRadius),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    value == null || value!.isEmpty ? hint : value!,
-                    style: AppTextStyles.medium14(context).copyWith(
-                      color: value == null || value!.isEmpty
-                          ? AppColors.darkBlack.withOpacity(0.5)
-                          : AppColors.darkBlack,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        value == null || value!.isEmpty ? hint : value!,
+                        style: AppTextStyles.medium14(context).copyWith(
+                          color: value == null || value!.isEmpty
+                              ? AppColors.darkBlack.withOpacity(0.5)
+                              : AppColors.darkBlack,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
                     ),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  ),
+                    const SizedBox(width: AppSpacing.xs),
+                    const Icon(
+                      Icons.keyboard_arrow_down,
+                      color: AppColors.gray4,
+                      size: 20,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: AppSpacing.xs),
-                const Icon(
-                  Icons.keyboard_arrow_down,
-                  color: AppColors.gray4,
-                  size: 20,
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
         if (hasError) ...[
           const SizedBox(height: AppSpacing.xs),

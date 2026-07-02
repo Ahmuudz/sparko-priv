@@ -275,7 +275,7 @@
   "notesHint": "Add any notes for the supervisor here.....",
   "navHome": "Home",
   "navTasks": "My Tasks",
-  "navRequests": "My Requests",
+  "navRequests": "My Achievements",
   "navProfile": "My Profile",
   "navComingSoon": "Coming soon in the next update",
   "homeTodayTasks": "Today's Tasks",
@@ -458,5 +458,7 @@
   "mockEditDataDesc": "Please modify the full name in the personal account to 'Majed Baqshan' and update the verified mobile number.",
   "mockEditDataReply": "Your request has been received and reviewed by technical support, and the required account details are being updated.",
   "mockNeedHelpDesc": "I am facing an issue with daily tasks not showing up on my dashboard.",
-  "mockNeedHelpReply": "The issue has been resolved and the account status updated. Please log out and log back in to the app."
+  "mockNeedHelpReply": "The issue has been resolved and the account status updated. Please log out and log back in to the app.",
+  "comingSoonIn": "Soon in ",
+  "returnToHome": "Return to Home"
 }

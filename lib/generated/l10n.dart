@@ -2354,9 +2354,9 @@ class S {
     return Intl.message('مهامي', name: 'navTasks', desc: '', args: []);
   }
 
-  /// `طلباتي`
+  /// `انجازاتي`
   String get navRequests {
-    return Intl.message('طلباتي', name: 'navRequests', desc: '', args: []);
+    return Intl.message('انجازاتي', name: 'navRequests', desc: '', args: []);
   }
 
   /// `حسابي`
@@ -4029,6 +4029,21 @@ class S {
     return Intl.message(
       'تم حل المشكلة وتحديث حالة الحساب. يرجى تسجيل الخروج وإعادة الدخول للتطبيق.',
       name: 'mockNeedHelpReply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `قريباً في `
+  String get comingSoonIn {
+    return Intl.message('قريباً في ', name: 'comingSoonIn', desc: '', args: []);
+  }
+
+  /// `العودة للرئيسية`
+  String get returnToHome {
+    return Intl.message(
+      'العودة للرئيسية',
+      name: 'returnToHome',
       desc: '',
       args: [],
     );

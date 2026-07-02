@@ -10,7 +10,7 @@ import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:sparko/features/tasks/presentation/pages/tasks_screen.dart';
 import 'package:sparko/features/profile/presentation/pages/profile_screen.dart';
-import 'package:sparko/features/select_training_flow/presentation/screens/orders_tracking_screen.dart';
+import 'package:sparko/features/dashboard/presentation/screens/achievements_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -55,7 +55,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           },
         ),
       ),
-      const OrdersTrackingScreen(),
+      const AchievementsScreen(),
       BlocProvider<ProfileCubit>(
         create: (_) => sl<ProfileCubit>()..loadProfile(),
         child: const ProfileScreen(),
