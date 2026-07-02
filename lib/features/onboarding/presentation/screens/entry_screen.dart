@@ -1,0 +1,158 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:sparko/core/routes/app_routes.dart';
+import 'package:sparko/core/theme/app_colors.dart';
+import 'package:sparko/core/theme/app_text_style.dart';
+import 'package:sparko/core/widgets/custom_app_bar.dart';
+import 'package:sparko/core/widgets/custom_button.dart';
+import 'package:sparko/generated/l10n.dart';
+
+class EntryPage extends StatelessWidget {
+  const EntryPage({super.key, this.onBack});
+
+  final VoidCallback? onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 16.sp),
+          child: Column(
+            children: [
+              CustomAppBar(
+                showBackButton: true,
+                rightArrow: true,
+                showLogo: false,
+                onBack: onBack,
+              ),
+
+              const Spacer(),
+
+              SvgPicture.asset(
+                'assets/images/Group.svg',
+                width: 200.sp,
+                height: 94.61.sp,
+                color: AppColors.primary,
+              ),
+              SizedBox(height: 36.sp),
+              Text(
+                S.of(context).readyToJoin,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.semiBold20(
+                  context,
+                ).copyWith(color: AppColors.darkBlack, height: 1.7),
+              ),
+              SizedBox(height: 14.sp),
+              Text(
+                S.of(context).entryDescription,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.regular12(context).copyWith(
+                  color: AppColors.darkBlack.withOpacity(0.5),
+                  fontSize: 12.sp,
+                ),
+              ),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(4, (index) {
+                  final isActive = index == 3;
+                  return Container(
+                    margin: EdgeInsets.symmetric(horizontal: 4.sp),
+                    width: isActive ? 28.sp : 8.sp,
+                    height: 8.sp,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(100),
+                      color: isActive
+                          ? AppColors.primary
+                          : AppColors.primary.withOpacity(0.35),
+                    ),
+                  );
+                }),
+              ),
+              SizedBox(height: 36.sp),
+              Row(
+                children: [
+                  Expanded(
+                    child: CustomButton(
+                      height: 58.sp,
+                      borderRadius: 18,
+                      onPressed: () {
+                        Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.termsAndConditions);
+                      },
+                      text: S.of(context).startNow,
+                      textStyle: AppTextStyles.semiBold16(
+                        context,
+                      ).copyWith(color: AppColors.white),
+                    ),
+                  ),
+                  SizedBox(width: 14.sp),
+                  Expanded(
+                    child: CustomButton(
+                      height: 58.sp,
+                      borderRadius: 18,
+                      backgroundColor: AppColors.gray2,
+                      textColor: AppColors.gray4,
+                      onPressed: () {
+                        Navigator.of(
+                          context,
+                        ).pushNamed(AppRoutes.login, arguments: true);
+                      },
+                      text: S.of(context).login,
+                      textStyle: AppTextStyles.semiBold16(
+                        context,
+                      ).copyWith(color: AppColors.gray4),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20.sp),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: S.of(context).byContinuingAgree,
+                      style: AppTextStyles.regular12(
+                        context,
+                      ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
+                    ),
+                    TextSpan(
+                      text: S.of(context).termsOfUse,
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.termsAndConditions);
+                        },
+                      style: AppTextStyles.medium12(
+                        context,
+                      ).copyWith(color: AppColors.primary),
+                    ),
+                    TextSpan(
+                      text: S.of(context).andWord,
+                      style: AppTextStyles.regular12(
+                        context,
+                      ).copyWith(color: AppColors.darkBlack.withOpacity(0.5)),
+                    ),
+                    TextSpan(
+                      text: S.of(context).privacyPolicy,
+                      style: AppTextStyles.medium12(
+                        context,
+                      ).copyWith(color: AppColors.primary),
+                    ),
+                  ],
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
