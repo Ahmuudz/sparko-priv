@@ -207,7 +207,10 @@ class TasksScreen extends StatelessWidget {
                             final result = await Navigator.pushNamed(
                               context,
                               AppRoutes.dailyTasksList,
-                              arguments: item.programName,
+                              arguments: <String, String>{
+                                'programId': item.programId,
+                                'programName': item.programName,
+                              },
                             );
                             if (result is int &&
                                 onTabChanged != null &&

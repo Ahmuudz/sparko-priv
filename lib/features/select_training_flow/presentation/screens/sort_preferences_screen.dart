@@ -110,15 +110,21 @@ class SortPreferencesScreen extends StatelessWidget {
                             ),
                           );
                         },
+                        footer: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            SizedBox(height: 12.h),
+                            const CustomNoteContainer(
+                              text:
+                                  'رتب رغباتك حسب الاولوية، ويعتمد القبول النهائي علي قرار الجهة المستضيفة.',
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    const CustomNoteContainer(
-                      text:
-                          'رتب رغباتك حسب الاولوية، ويعتمد القبول النهائي علي قرار الجهة المستضيفة.',
-                    ),
-                    const Spacer(),
                     Padding(
-                      padding: EdgeInsets.only(bottom: 16.h),
+                      padding: EdgeInsets.only(bottom: 16.h, top: 12.h),
                       child: CustomButton(
                         text: state.status == SortPreferencesStatus.submitting
                             ? 'جاري الإرسال...'

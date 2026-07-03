@@ -394,9 +394,15 @@ class TrainingAcceptanceDetails {
 }
 
 class TrainingAcceptanceDetailsArgs {
-  const TrainingAcceptanceDetailsArgs({required this.applicationId});
+  const TrainingAcceptanceDetailsArgs({
+    required this.applicationId,
+    this.hasPaid = false,
+    this.preferenceData,
+  });
 
   final String applicationId;
+  final bool hasPaid;
+  final TrainingPreference? preferenceData;
 }
 
 class PaymentDetailsArgs {

@@ -17,6 +17,7 @@ class SectionHeaderWidget extends StatelessWidget {
     this.subtitleColor = const Color(0xFF667085),
     this.bottomPadding = AppSpacing.xxl,
     this.showSubtitle = true,
+    this.logoColor = AppColors.primary,
   });
 
   final String title;
@@ -26,6 +27,7 @@ class SectionHeaderWidget extends StatelessWidget {
   final double bottomPadding;
   final bool showLogo;
   final bool showSubtitle;
+  final Color? logoColor;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +44,12 @@ class SectionHeaderWidget extends StatelessWidget {
               ).copyWith(color: titleColor),
             ),
             if (showLogo) ...[
-              SvgIcon(asset: AppAssets.logo, width: 85.9.sp, height: 40.sp),
+              SvgIcon(
+                asset: AppAssets.logo,
+                width: 85.9.sp,
+                height: 40.sp,
+                color: logoColor,
+              ),
             ],
           ],
         ),

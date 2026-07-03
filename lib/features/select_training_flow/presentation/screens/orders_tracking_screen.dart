@@ -222,7 +222,11 @@ class _PreferenceCard extends StatelessWidget {
     }
     Navigator.of(context).pushNamed(
       AppRoutes.trainingdetails,
-      arguments: TrainingAcceptanceDetailsArgs(applicationId: applicationId),
+      arguments: TrainingAcceptanceDetailsArgs(
+        applicationId: applicationId,
+        hasPaid: preference.status == PreferenceStatus.approved,
+        preferenceData: preference,
+      ),
     );
   }
 

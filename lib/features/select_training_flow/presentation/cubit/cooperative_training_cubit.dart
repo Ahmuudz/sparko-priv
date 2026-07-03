@@ -79,6 +79,8 @@ class CooperativeTrainingCubit extends Cubit<CooperativeTrainingState> {
     emit(
       state.copyWith(
         status: CooperativeTrainingStatus.uploadingDocument,
+        uploadingDocumentType: documentType,
+        clearFailedDocumentType: true,
         clearMessage: true,
       ),
     );
@@ -95,12 +97,15 @@ class CooperativeTrainingCubit extends Cubit<CooperativeTrainingState> {
         state.copyWith(
           status: CooperativeTrainingStatus.initial,
           documents: documents,
+          clearUploadingDocumentType: true,
         ),
       );
     } on AppException catch (error) {
       emit(
         state.copyWith(
           status: CooperativeTrainingStatus.error,
+          failedDocumentType: documentType,
+          clearUploadingDocumentType: true,
           message: error.message,
         ),
       );
@@ -108,6 +113,8 @@ class CooperativeTrainingCubit extends Cubit<CooperativeTrainingState> {
       emit(
         state.copyWith(
           status: CooperativeTrainingStatus.error,
+          failedDocumentType: documentType,
+          clearUploadingDocumentType: true,
           message: 'تعذر رفع الملف، يرجى المحاولة مرة أخرى.',
         ),
       );

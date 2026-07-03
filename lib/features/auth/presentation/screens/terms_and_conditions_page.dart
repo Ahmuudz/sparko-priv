@@ -33,7 +33,7 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
               CustomAppBar(
                 showBackButton: true,
                 rightArrow: true,
-                showLogo: false,
+                showLogo: true,
               ),
               SizedBox(height: 24.sp),
               Expanded(

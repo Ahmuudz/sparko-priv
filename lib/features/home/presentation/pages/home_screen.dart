@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:sparko/core/constants/app_assets.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/theme/app_colors.dart';
@@ -24,6 +25,13 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).languageCode;
+    final datePattern = locale == 'ar' ? 'EEEE، d MMMM y' : 'EEEE, d MMMM y';
+    final formattedDate = DateFormat(
+      datePattern,
+      locale,
+    ).format(DateTime.now());
+
     return Scaffold(
       backgroundColor: AppColors.gray1,
       body: SafeArea(
@@ -97,7 +105,7 @@ class HomePage extends StatelessWidget {
 
                   // 2. Today's Tasks Blue Card
                   TodayTasksCard(
-                    date: S.of(context).mockDate,
+                    date: formattedDate,
                     hasActiveTraining: hasActiveTraining,
                     completionPercentage: summary.progressPercentage,
                     totalTasks: summary.totalTasks,

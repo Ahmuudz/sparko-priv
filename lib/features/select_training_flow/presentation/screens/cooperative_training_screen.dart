@@ -315,11 +315,23 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
 
                           CooperativeTrainingUploadTile(
                             title: AppStrings.cooperativeTrainingDocumentOne,
-                            subtitle:
-                                state.documentName(
-                                  TrainingDocumentType.nationalId,
-                                ) ??
-                                S.of(context).clickToUploadOrDrag,
+                            subtitle: state.uploadingDocumentType ==
+                                    TrainingDocumentType.nationalId
+                                ? 'جار الرفع...'
+                                : state.failedDocumentType ==
+                                        TrainingDocumentType.nationalId
+                                    ? 'تعذر رفع الملف، يرجى المحاولة مرة أخرى.'
+                                    : state.documents.containsKey(
+                                            TrainingDocumentType.nationalId)
+                                        ? 'تم الرفع بنجاح'
+                                        : S.of(context).clickToUploadOrDrag,
+                            isLoading: state.uploadingDocumentType ==
+                                TrainingDocumentType.nationalId,
+                            isSuccess: state.documents.containsKey(
+                              TrainingDocumentType.nationalId,
+                            ),
+                            isError: state.failedDocumentType ==
+                                TrainingDocumentType.nationalId,
                             onTap: () =>
                                 _pickDocument(TrainingDocumentType.nationalId),
                             icon: 'assets/icons/export.svg',
@@ -329,11 +341,24 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
 
                           CooperativeTrainingUploadTile(
                             title: AppStrings.cooperativeTrainingDocumentTwo,
-                            subtitle:
-                                state.documentName(
-                                  TrainingDocumentType.recommendationLetter,
-                                ) ??
-                                S.of(context).clickToUploadOrDrag,
+                            subtitle: state.uploadingDocumentType ==
+                                    TrainingDocumentType.recommendationLetter
+                                ? 'جار الرفع...'
+                                : state.failedDocumentType ==
+                                        TrainingDocumentType.recommendationLetter
+                                    ? 'تعذر رفع الملف، يرجى المحاولة مرة أخرى.'
+                                    : state.documents.containsKey(
+                                            TrainingDocumentType
+                                                .recommendationLetter)
+                                        ? 'تم الرفع بنجاح'
+                                        : S.of(context).clickToUploadOrDrag,
+                            isLoading: state.uploadingDocumentType ==
+                                TrainingDocumentType.recommendationLetter,
+                            isSuccess: state.documents.containsKey(
+                              TrainingDocumentType.recommendationLetter,
+                            ),
+                            isError: state.failedDocumentType ==
+                                TrainingDocumentType.recommendationLetter,
                             onTap: () => _pickDocument(
                               TrainingDocumentType.recommendationLetter,
                             ),
@@ -344,9 +369,23 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
 
                           CooperativeTrainingUploadTile(
                             title: AppStrings.cooperativeTrainingDocumentThree,
-                            subtitle:
-                                state.documentName(TrainingDocumentType.cv) ??
-                                S.of(context).clickToUploadOrDrag,
+                            subtitle: state.uploadingDocumentType ==
+                                    TrainingDocumentType.cv
+                                ? 'جار الرفع...'
+                                : state.failedDocumentType ==
+                                        TrainingDocumentType.cv
+                                    ? 'تعذر رفع الملف، يرجى المحاولة مرة أخرى.'
+                                    : state.documents.containsKey(
+                                            TrainingDocumentType.cv)
+                                        ? 'تم الرفع بنجاح'
+                                        : S.of(context).clickToUploadOrDrag,
+                            isLoading: state.uploadingDocumentType ==
+                                TrainingDocumentType.cv,
+                            isSuccess: state.documents.containsKey(
+                              TrainingDocumentType.cv,
+                            ),
+                            isError: state.failedDocumentType ==
+                                TrainingDocumentType.cv,
                             onTap: () => _pickDocument(TrainingDocumentType.cv),
                             icon: 'assets/icons/export.svg',
                           ),

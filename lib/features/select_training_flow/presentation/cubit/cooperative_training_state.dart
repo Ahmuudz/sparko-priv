@@ -22,6 +22,8 @@ class CooperativeTrainingState extends Equatable {
     this.availablePrograms = const <AvailableTrainingProgram>[],
     this.durationAlternative,
     this.message,
+    this.uploadingDocumentType,
+    this.failedDocumentType,
   });
 
   final CooperativeTrainingStatus status;
@@ -33,6 +35,8 @@ class CooperativeTrainingState extends Equatable {
   final List<AvailableTrainingProgram> availablePrograms;
   final DurationValidationResult? durationAlternative;
   final String? message;
+  final TrainingDocumentType? uploadingDocumentType;
+  final TrainingDocumentType? failedDocumentType;
 
   bool get hasRequiredDocuments {
     return TrainingDocumentType.values.every(documents.containsKey);
@@ -58,6 +62,10 @@ class CooperativeTrainingState extends Equatable {
     String? message,
     bool clearDurationAlternative = false,
     bool clearMessage = false,
+    TrainingDocumentType? uploadingDocumentType,
+    TrainingDocumentType? failedDocumentType,
+    bool clearUploadingDocumentType = false,
+    bool clearFailedDocumentType = false,
   }) {
     return CooperativeTrainingState(
       status: status ?? this.status,
@@ -72,6 +80,12 @@ class CooperativeTrainingState extends Equatable {
           ? null
           : durationAlternative ?? this.durationAlternative,
       message: clearMessage ? null : message ?? this.message,
+      uploadingDocumentType: clearUploadingDocumentType
+          ? null
+          : uploadingDocumentType ?? this.uploadingDocumentType,
+      failedDocumentType: clearFailedDocumentType
+          ? null
+          : failedDocumentType ?? this.failedDocumentType,
     );
   }
 
@@ -86,5 +100,7 @@ class CooperativeTrainingState extends Equatable {
     availablePrograms,
     durationAlternative,
     message,
+    uploadingDocumentType,
+    failedDocumentType,
   ];
 }

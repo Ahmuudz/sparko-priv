@@ -1804,10 +1804,10 @@ class S {
     );
   }
 
-  /// `إختر برنامجك التدريبي`
+  /// `إختر مسارك التدريبي`
   String get buttonSelectTraining {
     return Intl.message(
-      'إختر برنامجك التدريبي',
+      'إختر مسارك التدريبي',
       name: 'buttonSelectTraining',
       desc: '',
       args: [],

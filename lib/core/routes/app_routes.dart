@@ -192,11 +192,20 @@ class AppRoutes {
               TaskSubmissionScreen(task: settings.arguments as TaskItem),
         );
       case dailyTasksList:
-        final initialProgramName = settings.arguments as String?;
+        final args = settings.arguments;
+        String? initialProgramName;
+        String? initialProgramId;
+        if (args is Map<String, String>) {
+          initialProgramId = args['programId'];
+          initialProgramName = args['programName'];
+        } else if (args is String?) {
+          initialProgramName = args;
+        }
         return MaterialPageRoute<void>(
           builder: (_) => BlocProvider<DailyTasksListCubit>(
             create: (_) =>
-                sl<DailyTasksListCubit>(param1: initialProgramName)..load(),
+                sl<DailyTasksListCubit>(param1: initialProgramName)
+                  ..load(programId: initialProgramId),
             child: DailyTasksListScreen(programName: initialProgramName),
           ),
         );

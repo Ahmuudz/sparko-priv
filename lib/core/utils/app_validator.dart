@@ -185,56 +185,10 @@ class AppValidator {
   }
 
   static String? validateSaudiId(String? value) {
-    if (value == null || value.isEmpty) {
-      return AppStrings.validationSaudiIdRequired;
-    }
-
-    final String normalized = value.trim();
-
-    if (!RegExp(r'^\d{10}$').hasMatch(normalized)) {
-      return AppStrings.validationSaudiIdTenDigits;
-    }
-
-    final String? idType = _getSaudiIdType(normalized);
-    if (idType == null) {
-      return AppStrings.validationSaudiIdInvalid;
-    }
-
-    int sum = 0;
-    for (int i = 0; i < 9; i++) {
-      int digit = int.parse(normalized[i]);
-
-      if (i % 2 == 0) {
-        digit *= 2;
-        if (digit > 9) {
-          digit -= 9;
-        }
-      }
-
-      sum += digit;
-    }
-
-    final int checkDigit = int.parse(normalized[9]);
-    final int calculatedCheckDigit = (10 - (sum % 10)) % 10;
-
-    if (calculatedCheckDigit != checkDigit) {
-      return AppStrings.validationSaudiIdInvalid;
-    }
-
+    // Disabled app validation for National ID
     return null;
   }
 
-  static String? _getSaudiIdType(String id) {
-    if (id.startsWith('1')) {
-      return 'هوية وطنية';
-    }
-
-    if (id.startsWith('2')) {
-      return 'إقامة';
-    }
-
-    return null;
-  }
 
   static bool isValidEmail(String email) => validateEmail(email) == null;
 

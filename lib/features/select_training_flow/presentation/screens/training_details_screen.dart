@@ -37,6 +37,7 @@ class TrainingDetailsScreen extends StatelessWidget {
         applicationId: args.applicationId,
         getDetailsUseCase: sl<GetTrainingAcceptanceDetailsUseCase>(),
         cancelAcceptanceUseCase: sl<CancelTrainingAcceptanceUseCase>(),
+        preferenceData: args.preferenceData,
       )..load(),
       child: BlocConsumer<TrainingDetailsCubit, TrainingDetailsState>(
         listener: (context, state) {
@@ -75,6 +76,7 @@ class TrainingDetailsScreen extends StatelessWidget {
                     if (state.details != null)
                       _TrainingDetailsActions(
                         details: state.details!,
+                        hasPaid: args.hasPaid,
                         isCancelling:
                             state.status == TrainingDetailsStatus.cancelling,
                         onCancel: context
@@ -276,61 +278,74 @@ class _TrainingDetailsHeader extends StatelessWidget {
 class _TrainingDetailsActions extends StatelessWidget {
   const _TrainingDetailsActions({
     required this.details,
+    required this.hasPaid,
     required this.isCancelling,
     required this.onCancel,
   });
 
   final TrainingAcceptanceDetails details;
+  final bool hasPaid;
   final bool isCancelling;
   final VoidCallback onCancel;
 
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
+
+    // Cancel button
+    final cancelButton = Expanded(
+      child: CustomButton(
+        onPressed: isCancelling ? () {} : onCancel,
+        text: isCancelling
+            ? 'جاري الإلغاء...'
+            : l10n.trainingDetailsCancelAcceptance,
+        textStyle: AppTextStyles.semiBold16(context).copyWith(
+          color: hasPaid ? AppColors.white : AppColors.gray4,
+          fontSize: 16.sp,
+          fontWeight: FontWeight.w700,
+        ),
+        backgroundColor: hasPaid ? AppColors.primary : AppColors.gray2,
+        textColor: hasPaid ? AppColors.white : AppColors.neutralBlack,
+        borderRadius: 12.sp,
+        height: 52.sp,
+      ),
+    );
+
+    // Payment button
+    final paymentButton = Expanded(
+      child: CustomButton(
+        onPressed: hasPaid
+            ? () {}
+            : () {
+                Navigator.of(context).pushNamed(
+                  AppRoutes.paymentDetails,
+                  arguments: PaymentDetailsArgs(
+                    applicationId: details.applicationId,
+                    programType: details.programType,
+                    duration: details.duration,
+                  ),
+                );
+              },
+        text: l10n.trainingDetailsContinuePayment,
+        textStyle: AppTextStyles.medium14(context).copyWith(
+          color: hasPaid
+              ? AppColors.darkBlack.withValues(alpha: 0.5)
+              : AppColors.white,
+          fontSize: hasPaid ? 14.sp : 16.sp,
+          fontWeight: hasPaid ? FontWeight.w500 : FontWeight.w700,
+        ),
+        backgroundColor: hasPaid ? AppColors.gray2 : AppColors.primary,
+        textColor: hasPaid ? AppColors.neutralBlack : AppColors.white,
+        borderRadius: 12.sp,
+        height: 52.sp,
+      ),
+    );
+
     return Row(
       children: [
-        Expanded(
-          child: CustomButton(
-            onPressed: () {
-              Navigator.of(context).pushNamed(
-                AppRoutes.paymentDetails,
-                arguments: PaymentDetailsArgs(
-                  applicationId: details.applicationId,
-                  programType: details.programType,
-                  duration: details.duration,
-                ),
-              );
-            },
-            text: l10n.trainingDetailsContinuePayment,
-            textStyle: AppTextStyles.semiBold16(context).copyWith(
-              color: AppColors.white,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-            ),
-            backgroundColor: AppColors.primary,
-            textColor: AppColors.white,
-            borderRadius: 12.sp,
-            height: 52.sp,
-          ),
-        ),
+        paymentButton,
         SizedBox(width: 12.sp),
-        Expanded(
-          child: CustomButton(
-            onPressed: isCancelling ? () {} : onCancel,
-            text: isCancelling
-                ? 'جاري الإلغاء...'
-                : l10n.trainingDetailsCancelAcceptance,
-            textStyle: AppTextStyles.medium14(context).copyWith(
-              color: AppColors.gray4,
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w700,
-            ),
-            backgroundColor: AppColors.gray2,
-            textColor: AppColors.neutralBlack,
-            borderRadius: 12.sp,
-            height: 52.sp,
-          ),
-        ),
+        cancelButton,
       ],
     );
   }

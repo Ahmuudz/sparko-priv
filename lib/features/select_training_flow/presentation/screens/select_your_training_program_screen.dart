@@ -68,7 +68,7 @@ class _SelectYourTrainingProgramScreenState
               child: const CustomAppBar(
                 showBackButton: true,
                 showLogo: false,
-                title: 'اختر مسارك التدريبي',
+                title: 'اختر مسار التدريب الميداني',
                 centerTitle: true,
               ),
             ),

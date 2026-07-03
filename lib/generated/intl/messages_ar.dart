@@ -66,7 +66,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "حفظ و متابعة",
     ),
     "buttonSelectTraining": MessageLookupByLibrary.simpleMessage(
-      "إختر برنامجك التدريبي",
+      "إختر مسارك التدريبي",
     ),
     "byContinuingAgree": MessageLookupByLibrary.simpleMessage(
       "بالمتابعة، أنت توافق على ",

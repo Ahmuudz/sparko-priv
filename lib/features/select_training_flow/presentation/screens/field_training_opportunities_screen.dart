@@ -86,126 +86,152 @@ class _FieldTrainingOpportunitiesScreenState
                         FieldTrainingOpportunitiesState
                       >(
                         builder: (context, state) {
-                          return SingleChildScrollView(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSpacing.xxl.sp,
-                            ),
-                            child: Center(
-                              child: SizedBox(
-                                width: 398.sp,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    SizedBox(height: 16.sp),
-                                    FieldTrainingOpportunitySearch(
-                                      controller: _searchController,
-                                      onChanged: _cubit.search,
-                                    ),
-                                    SizedBox(height: 16.sp),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        Text(
-                                          '${state.selectedProgramIds.length} / ${FieldTrainingOpportunitiesCubit.maxSelectedPrograms}',
-                                          style:
-                                              AppTextStyles.semiBold16(
-                                                context,
-                                              ).copyWith(
-                                                color: AppColors.primary,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                        ),
-                                        SizedBox(width: 4.sp),
-                                        Text(
-                                          'تم اختيار :',
-                                          style: AppTextStyles.medium16(context)
-                                              .copyWith(
-                                                color: AppColors.darkBlack,
-                                              ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 12.sp),
-                                    if (state.status ==
-                                        FieldTrainingOpportunitiesStatus
-                                            .loading)
-                                      const Center(
-                                        child: CircularProgressIndicator(),
-                                      )
-                                    else if (state.programs.isEmpty)
-                                      Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: 32.sp,
-                                        ),
-                                        child: Text(
-                                          'لا توجد برامج متاحة حالياً.',
-                                          textAlign: TextAlign.center,
-                                          style: AppTextStyles.medium14(
-                                            context,
-                                          ),
-                                        ),
-                                      )
-                                    else
-                                      Column(
+                          return Column(
+                            children: [
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.xxl.sp,
+                                  ),
+                                  child: Center(
+                                    child: SizedBox(
+                                      width: 398.sp,
+                                      child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.stretch,
                                         children: [
-                                          for (final program
-                                              in state.programs) ...[
-                                            FieldTrainingOpportunityCard(
-                                              opportunity:
-                                                  FieldTrainingOpportunity.fromProgram(
-                                                    program,
+                                          SizedBox(height: 16.sp),
+                                          FieldTrainingOpportunitySearch(
+                                            controller: _searchController,
+                                            onChanged: _cubit.search,
+                                          ),
+                                          SizedBox(height: 16.sp),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                'تم اختيار :',
+                                                style:
+                                                    AppTextStyles.medium16(
+                                                      context,
+                                                    ).copyWith(
+                                                      color:
+                                                          AppColors.darkBlack,
+                                                    ),
+                                              ),
+                                              SizedBox(width: 4.sp),
+                                              Text(
+                                                '${state.programs.length < FieldTrainingOpportunitiesCubit.maxSelectedPrograms ? state.programs.length : FieldTrainingOpportunitiesCubit.maxSelectedPrograms} / ${state.selectedProgramIds.length}',
+                                                style: AppTextStyles.semiBold16(
+                                                  context,
+                                                ).copyWith(
+                                                  color: AppColors.primary,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(height: 12.sp),
+                                          if (state.status ==
+                                              FieldTrainingOpportunitiesStatus
+                                                  .loading)
+                                            const Center(
+                                              child:
+                                                  CircularProgressIndicator(),
+                                            )
+                                          else if (state.programs.isEmpty)
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: 32.sp,
+                                              ),
+                                              child: Text(
+                                                'لا توجد برامج متاحة حالياً.',
+                                                textAlign: TextAlign.center,
+                                                style: AppTextStyles.medium14(
+                                                  context,
+                                                ),
+                                              ),
+                                            )
+                                          else
+                                            Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.stretch,
+                                              children: [
+                                                for (final program
+                                                    in state.programs) ...[
+                                                  FieldTrainingOpportunityCard(
+                                                    opportunity:
+                                                        FieldTrainingOpportunity.fromProgram(
+                                                          program,
+                                                        ),
+                                                    isSelected: state
+                                                        .selectedProgramIds
+                                                        .contains(program.id),
+                                                    onTap: () => _cubit
+                                                        .toggleSelection(
+                                                          program.id,
+                                                        ),
                                                   ),
-                                              isSelected: state
-                                                  .selectedProgramIds
-                                                  .contains(program.id),
-                                              onTap: () => _cubit
-                                                  .toggleSelection(program.id),
+                                                  SizedBox(height: 12.sp),
+                                                ],
+                                              ],
                                             ),
-                                            SizedBox(height: 12.sp),
-                                          ],
                                         ],
                                       ),
-                                    SizedBox(height: 4.sp),
-                                    const FieldTrainingOpportunityAlert(),
-                                    SizedBox(height: 20.sp),
-                                    CustomButton(
-                                      height: 48.sp,
-                                      backgroundColor: AppColors.primary,
-                                      borderRadius: 12.sp,
-                                      onPressed:
-                                          state.selectedProgramIds.isEmpty
-                                          ? () {
-                                              _showMessage(
-                                                'يرجى اختيار برنامج واحد على الأقل.',
-                                              );
-                                            }
-                                          : () {
-                                              Navigator.of(context).pushNamed(
-                                                AppRoutes.sortPreferences,
-                                                arguments: SortPreferencesArgs(
-                                                  draft: state.draft,
-                                                  selectedPrograms:
-                                                      state.selectedPrograms,
-                                                ),
-                                              );
-                                            },
-                                      text: 'حفظ و متابعة',
-                                      textStyle:
-                                          AppTextStyles.semiBold16(
-                                            context,
-                                          ).copyWith(
-                                            color: AppColors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
                                     ),
-                                    SizedBox(height: 20.sp),
-                                  ],
+                                  ),
                                 ),
                               ),
-                            ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.xxl.sp,
+                                  vertical: 16.sp,
+                                ),
+                                child: SizedBox(
+                                  width: 398.sp,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      const FieldTrainingOpportunityAlert(),
+                                      SizedBox(height: 16.sp),
+                                      CustomButton(
+                                        height: 48.sp,
+                                        backgroundColor: AppColors.primary,
+                                        borderRadius: 12.sp,
+                                        onPressed:
+                                            state.selectedProgramIds.isEmpty
+                                            ? () {
+                                                _showMessage(
+                                                  'يرجى اختيار برنامج واحد على الأقل.',
+                                                );
+                                              }
+                                            : () {
+                                                Navigator.of(context).pushNamed(
+                                                  AppRoutes.sortPreferences,
+                                                  arguments:
+                                                      SortPreferencesArgs(
+                                                        draft: state.draft,
+                                                        selectedPrograms: state
+                                                            .selectedPrograms,
+                                                      ),
+                                                );
+                                              },
+                                        text: 'حفظ و متابعة',
+                                        textStyle: AppTextStyles.semiBold16(
+                                          context,
+                                        ).copyWith(
+                                          color: AppColors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           );
                         },
                       ),
