@@ -122,7 +122,9 @@ class IntroScreen extends StatelessWidget {
                 CustomButton(
                   height: 56.sp,
                   backgroundColor: AppColors.primary,
-                  onPressed: () {
+                  onPressed: () async {
+                    await Future.delayed(const Duration(seconds: 5));
+                    if (!context.mounted) return;
                     Navigator.of(
                       context,
                     ).pushNamed(AppRoutes.selectTrainingProgram);

@@ -58,4 +58,6 @@ class AppAssets {
   static const String paper = 'assets/icons/paper.svg';
   static const String file = 'assets/icons/file.svg';
   static const String downloadIcon = 'assets/icons/download_icon.svg';
+  static const String open = 'assets/icons/open.svg';
+  static const String infoOutlineRounded = 'assets/icons/info-outline-rounded.svg';
 }

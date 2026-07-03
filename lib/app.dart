@@ -70,7 +70,7 @@ class _SparkoAppState extends State<SparkoApp> with WidgetsBindingObserver {
               ],
               supportedLocales: S.delegate.supportedLocales,
               locale: localeState,
-              initialRoute: AppRoutes.cooperativeTrainingRoute,
+              initialRoute: AppRoutes.splash,
               onGenerateRoute: AppRoutes.onGenerateRoute,
             );
           },
