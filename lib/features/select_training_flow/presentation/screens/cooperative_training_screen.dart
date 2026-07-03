@@ -55,99 +55,6 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
     );
   }
 
-  Future<void> _pickSpecialization() async {
-    final String? selectedValue = await _openChoiceSheet(
-      title: AppStrings.cooperativeTrainingSpecializationLabel,
-      options: CooperativeTrainingCubit.specializationOptions,
-      selectedValue: _cubit.state.selectedSpecialization,
-    );
-
-    if (selectedValue == null) return;
-
-    _cubit.selectSpecialization(selectedValue);
-  }
-
-  Future<void> _pickScope() async {
-    final String? selectedValue = await _openChoiceSheet(
-      title: AppStrings.cooperativeTrainingScopeLabel,
-      options: CooperativeTrainingCubit.scopeOptions,
-      selectedValue: _cubit.state.selectedScope,
-    );
-
-    if (selectedValue == null) return;
-
-    _cubit.selectScope(selectedValue);
-  }
-
-  Future<String?> _openChoiceSheet({
-    required String title,
-    required List<String> options,
-    String? selectedValue,
-  }) {
-    return showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: AppColors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-      ),
-      builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: EdgeInsets.all(AppSpacing.xxl.sp),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  title,
-                  textAlign: TextAlign.start,
-                  style: AppTextStyles.semiBold18(
-                    context,
-                  ).copyWith(color: AppColors.darkBlack),
-                ),
-                SizedBox(height: AppSpacing.lg.sp),
-                ...options.map(
-                  (option) => Padding(
-                    padding: EdgeInsets.only(bottom: AppSpacing.sm.sp),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(16.r),
-                      onTap: () => Navigator.of(context).pop(option),
-                      child: Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg.sp,
-                          vertical: AppSpacing.md.sp,
-                        ),
-                        decoration: BoxDecoration(
-                          color: option == selectedValue
-                              ? AppColors.primary.withOpacity(0.08)
-                              : AppColors.white,
-                          borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(
-                            color: option == selectedValue
-                                ? AppColors.primary
-                                : AppColors.gray3,
-                          ),
-                        ),
-                        child: Text(
-                          option,
-                          textAlign: TextAlign.start,
-                          style: AppTextStyles.medium14(
-                            context,
-                          ).copyWith(color: AppColors.darkBlack),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   Future<void> _pickDocument(TrainingDocumentType documentType) async {
     await _cubit.pickDocument(documentType: documentType);
   }
@@ -268,8 +175,8 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                             hint: AppStrings
                                 .cooperativeTrainingSpecializationHint,
                             value: state.selectedSpecialization,
-                            onTap: _pickSpecialization,
-                            icon: Icons.arrow_drop_down_sharp,
+                            items: CooperativeTrainingCubit.specializationOptions,
+                            onChanged: (v) => _cubit.selectSpecialization(v ?? ''),
                           ),
 
                           SizedBox(height: 16.sp),
@@ -278,8 +185,8 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                             label: AppStrings.cooperativeTrainingScopeLabel,
                             hint: AppStrings.cooperativeTrainingScopeHint,
                             value: state.selectedScope,
-                            onTap: _pickScope,
-                            icon: Icons.arrow_drop_down_sharp,
+                            items: CooperativeTrainingCubit.scopeOptions,
+                            onChanged: (v) => _cubit.selectScope(v ?? ''),
                           ),
 
                           SizedBox(height: 16.sp),
@@ -390,7 +297,7 @@ class _CooperativeTrainingScreenState extends State<CooperativeTrainingScreen> {
                             icon: 'assets/icons/export.svg',
                           ),
 
-                          SizedBox(height: 185.sp),
+                       SizedBox(height: 148.sp),
 
                           CustomButton(
                             height: 48.sp,

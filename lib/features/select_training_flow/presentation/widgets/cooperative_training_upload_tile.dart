@@ -34,14 +34,11 @@ class CooperativeTrainingUploadTile extends StatelessWidget {
     Widget iconWidget;
 
     if (isLoading) {
-      tileBgColor = AppColors.secondary.withOpacity(0.08);
-      borderColor = AppColors.secondary.withOpacity(0.4);
+      tileBgColor = const Color(0XFFEFF6FF);
+      borderColor = const Color(0XFF8EC5FF);
       titleColor = AppColors.secondary;
-      iconBgColor = AppColors.secondary.withOpacity(0.12);
-      iconWidget = _GradientSpinner(
-        color: AppColors.secondary,
-        size: 24.sp,
-      );
+      iconBgColor = const Color(0XFFDBEAFE);
+      iconWidget = _GradientSpinner(color: AppColors.secondary, size: 24.sp);
     } else if (isSuccess) {
       tileBgColor = AppColors.successGreenBg;
       borderColor = const Color(0xFF5EE9B5);
@@ -96,9 +93,7 @@ class CooperativeTrainingUploadTile extends StatelessWidget {
                   color: iconBgColor,
                   shape: BoxShape.circle,
                 ),
-                child: Center(
-                  child: iconWidget,
-                ),
+                child: Center(child: iconWidget),
               ),
               SizedBox(width: 12.sp),
               Expanded(
@@ -116,16 +111,14 @@ class CooperativeTrainingUploadTile extends StatelessWidget {
                     Text(
                       effectiveSubtitle,
                       textAlign: TextAlign.start,
-                      style: AppTextStyles.regular12(
-                        context,
-                      ).copyWith(
+                      style: AppTextStyles.regular12(context).copyWith(
                         color: isLoading
                             ? AppColors.darkBlack.withOpacity(0.5)
                             : isSuccess
-                                ? const Color(0xFF007A55).withOpacity(0.6)
-                                : isError
-                                    ? AppColors.error.withOpacity(0.6)
-                                    : AppColors.darkBlack.withOpacity(0.5),
+                            ? const Color(0xFF007A55).withOpacity(0.6)
+                            : isError
+                            ? AppColors.error.withOpacity(0.6)
+                            : AppColors.darkBlack.withOpacity(0.5),
                       ),
                     ),
                   ],
@@ -140,10 +133,7 @@ class CooperativeTrainingUploadTile extends StatelessWidget {
 }
 
 class _GradientSpinner extends StatefulWidget {
-  const _GradientSpinner({
-    required this.color,
-    required this.size,
-  });
+  const _GradientSpinner({required this.color, required this.size});
 
   final Color color;
   final double size;
@@ -178,10 +168,7 @@ class _GradientSpinnerState extends State<_GradientSpinner>
       child: ShaderMask(
         shaderCallback: (bounds) {
           return SweepGradient(
-            colors: [
-              widget.color.withOpacity(0.0),
-              widget.color,
-            ],
+            colors: [widget.color.withOpacity(0.0), widget.color],
             stops: const [0.0, 1.0],
           ).createShader(bounds);
         },
@@ -191,10 +178,7 @@ class _GradientSpinnerState extends State<_GradientSpinner>
           height: widget.size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(
-              color: Colors.white,
-              width: 2.5.sp,
-            ),
+            border: Border.all(color: Colors.white, width: 2.5.sp),
           ),
         ),
       ),

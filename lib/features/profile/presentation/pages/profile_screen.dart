@@ -12,6 +12,8 @@ import 'package:sparko/core/widgets/app_dialog_helper.dart';
 import 'package:sparko/generated/l10n.dart';
 import 'package:sparko/core/routes/app_routes.dart';
 import 'package:sparko/core/utils/avatar_url_resolver.dart';
+import 'package:sparko/features/home/presentation/cubit/home_cubit.dart';
+import 'package:sparko/features/home/presentation/cubit/home_state.dart';
 import 'package:sparko/features/profile/domain/entities/user_profile.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:sparko/features/profile/presentation/cubit/profile_state.dart';
@@ -86,7 +88,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       builder: (context, state) {
         final profile = state.profile ?? const UserProfile();
         final notificationEnabled = profile.isNotificationEnabled;
-        final spkId = profile.spkId ?? profile.nationalId;
 
         return Scaffold(
           backgroundColor: AppColors.gray1,
@@ -112,133 +113,158 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       if (!context.mounted) return;
                       context.read<ProfileCubit>().loadProfile();
                     },
-                    child: Container(
-                      padding: EdgeInsets.all(16.w),
-                      decoration: BoxDecoration(
-                        color: AppColors.white,
-                        borderRadius: BorderRadius.circular(24.r),
-                        border: Border.all(
-                          color: const Color(0xFFE2E8F0),
-                          width: 1.w,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          // User profile card avatar (rendered on far-right under RTL)
-                          Container(
-                            width: 44.w,
-                            height: 44.h,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.primary.withOpacity(0.15),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: ClipOval(
-                              child: _buildAvatarImage(profile.avatarUrl),
+                    child: BlocBuilder<HomeCubit, HomeState>(
+                      builder: (context, homeState) {
+                        final summary = homeState.summary;
+                        final summaryName = summary?.traineeName.trim() ?? '';
+                        final summaryPhotoUrl = summary?.photoUrl.trim() ?? '';
+                        final summarySpkId = summary?.spkId.trim() ?? '';
+                        final fallbackSpkId =
+                            profile.spkId?.trim().isNotEmpty == true
+                            ? profile.spkId!.trim()
+                            : profile.nationalId.trim();
+                        final displayName = summaryName.isNotEmpty
+                            ? summaryName
+                            : profile.fullName.trim().isEmpty
+                            ? S.of(context).mockStudentName
+                            : profile.displayName;
+                        final avatarUrl = summaryPhotoUrl.isNotEmpty
+                            ? summaryPhotoUrl
+                            : profile.avatarUrl;
+                        final displaySpkId = summarySpkId.isNotEmpty
+                            ? summarySpkId
+                            : fallbackSpkId;
+
+                        return Container(
+                          padding: EdgeInsets.all(16.w),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(24.r),
+                            border: Border.all(
+                              color: const Color(0xFFE2E8F0),
+                              width: 1.w,
                             ),
                           ),
-                          SizedBox(width: 12.w),
-
-                          // User Info details
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  profile.fullName.trim().isEmpty
-                                      ? S.of(context).mockStudentName
-                                      : profile.displayName,
-                                  style: AppTextStyles.semiBold16(context)
-                                      .copyWith(
-                                        color: AppColors.darkBlack,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16.sp,
+                          child: Row(
+                            children: [
+                              // User profile card avatar (rendered on far-right under RTL)
+                              Container(
+                                width: 44.w,
+                                height: 44.h,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.15,
                                       ),
-                                ),
-                                SizedBox(height: 4.h),
-                                Row(
-                                  children: [
-                                    // ID Number Label
-                                    Text(
-                                      spkId.trim().isEmpty
-                                          ? "SPK-U-2026-01"
-                                          : spkId,
-                                      style: AppTextStyles.regular14(context)
-                                          .copyWith(
-                                            color: AppColors.primary,
-                                            fontSize: 14.sp,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                    ),
-                                    SizedBox(width: 12.w),
-                                    // Active Badge
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 10.w,
-                                        vertical: 4.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: const Color(
-                                          0xFF34DEA7,
-                                        ).withOpacity(0.08),
-                                        borderRadius: BorderRadius.circular(
-                                          100.r,
-                                        ),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Text(
-                                            S.of(context).active,
-                                            style:
-                                                AppTextStyles.semiBold10(
-                                                  context,
-                                                ).copyWith(
-                                                  color: const Color(
-                                                    0xFF34DEA7,
-                                                  ),
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                          ),
-                                          SizedBox(width: 4.w),
-                                          Icon(
-                                            Icons.check_circle_outline_rounded,
-                                            color: const Color(0xFF34DEA7),
-                                            size: 12.sp,
-                                          ),
-                                        ],
-                                      ),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 4),
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(width: 12.w),
+                                child: ClipOval(
+                                  child: _buildAvatarImage(avatarUrl),
+                                ),
+                              ),
+                              SizedBox(width: 12.w),
 
-                          // Navigation edit indicator arrow on far-left
-                          Opacity(
-                            opacity: 0.3,
-                            child: SvgIcon(
-                              asset: AppAssets.arrowLeft,
-                              width: 16.w,
-                              height: 16.h,
-                            ),
+                              // User Info details
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      displayName,
+                                      style: AppTextStyles.semiBold16(context)
+                                          .copyWith(
+                                            color: AppColors.darkBlack,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16.sp,
+                                          ),
+                                    ),
+                                    SizedBox(height: 4.h),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          displaySpkId,
+                                          style:
+                                              AppTextStyles.regular14(
+                                                context,
+                                              ).copyWith(
+                                                color: AppColors.primary,
+                                                fontSize: 14.sp,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                        ),
+                                        SizedBox(width: 12.w),
+                                        // Active Badge
+                                        Container(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 10.w,
+                                            vertical: 4.h,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: const Color(
+                                              0xFF34DEA7,
+                                            ).withValues(alpha: 0.08),
+                                            borderRadius: BorderRadius.circular(
+                                              100.r,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                S.of(context).active,
+                                                style:
+                                                    AppTextStyles.semiBold10(
+                                                      context,
+                                                    ).copyWith(
+                                                      color: const Color(
+                                                        0xFF34DEA7,
+                                                      ),
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                              ),
+                                              SizedBox(width: 4.w),
+                                              Icon(
+                                                Icons
+                                                    .check_circle_outline_rounded,
+                                                color: const Color(0xFF34DEA7),
+                                                size: 12.sp,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(width: 12.w),
+
+                              // Navigation edit indicator arrow on far-left
+                              Opacity(
+                                opacity: 0.3,
+                                child: SvgIcon(
+                                  asset: AppAssets.arrowLeft,
+                                  width: 16.w,
+                                  height: 16.h,
+                                ),
+                              ),
+                              Icon(
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? Icons.arrow_forward_ios_rounded
+                                    : Icons.arrow_back_ios_new_rounded,
+                                size: 14.sp,
+                                color: AppColors.gray4.withValues(alpha: 0.5),
+                              ),
+                            ],
                           ),
-                          Icon(
-                            Directionality.of(context) == TextDirection.rtl
-                                ? Icons.arrow_forward_ios_rounded
-                                : Icons.arrow_back_ios_new_rounded,
-                            size: 14.sp,
-                            color: AppColors.gray4.withOpacity(0.5),
-                          ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
                   ),
 
@@ -271,7 +297,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           textDirection: TextDirection.ltr,
                           child: CupertinoSwitch(
                             value: notificationEnabled,
-                            activeColor: AppColors.accent,
+                            activeTrackColor: AppColors.accent,
                             onChanged: state.isSaving
                                 ? null
                                 : (value) async {

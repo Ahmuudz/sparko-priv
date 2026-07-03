@@ -152,24 +152,28 @@ class HomePage extends StatelessWidget {
                         case 'RestrictionModal':
                           AppDialogHelper.showCustom(
                             context: context,
-                            icon: SvgIcon(
-                              asset: AppAssets.danger,
-                              color: AppColors.primary,
-                              width: 80.w,
-                              height: 80.h,
+                            icon: Container(
+                              width: 100.w,
+                              height: 100.h,
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withValues(alpha: 0.08),
+                                shape: BoxShape.circle,
+                              ),
+                              alignment: Alignment.center,
+                              child: SvgIcon(
+                                asset: AppAssets.infoOutlineRounded,
+                                color: AppColors.primary,
+                                width: 44.w,
+                                height: 44.h,
+                              ),
                             ),
-                            message:
-                                'لا يمكنك عرض الفرص، أنت الآن في رحلة تدريب ميداني',
+                            message: Localizations.localeOf(context).languageCode == 'ar'
+                                ? 'لايمكنك عرض الفرص،\nانت الآن في رحلة تدريب ميداني'
+                                : 'You cannot view opportunities,\nyou are currently in a field training journey',
                             actions: [
                               CustomButton(
                                 onPressed: () => Navigator.pop(context),
-                                text:
-                                    Localizations.localeOf(
-                                          context,
-                                        ).languageCode ==
-                                        'ar'
-                                    ? 'حسناً'
-                                    : 'OK',
+                                text: S.of(context).trainingDetailsBackToHome,
                                 backgroundColor: AppColors.primary,
                                 borderRadius: 16.r,
                                 height: 48.h,

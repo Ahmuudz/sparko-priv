@@ -21,16 +21,22 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   int _selectedIndex = 0;
+  late final HomeCubit _homeCubit;
+  late final ProfileCubit _profileCubit;
   late final TasksCubit _tasksCubit;
 
   @override
   void initState() {
     super.initState();
+    _homeCubit = sl<HomeCubit>()..loadHomeSummary();
+    _profileCubit = sl<ProfileCubit>()..loadProfile();
     _tasksCubit = sl<TasksCubit>()..loadProgramsProgress();
   }
 
   @override
   void dispose() {
+    _homeCubit.close();
+    _profileCubit.close();
     _tasksCubit.close();
     super.dispose();
   }
@@ -38,10 +44,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> pages = [
-      BlocProvider<HomeCubit>(
-        create: (_) => sl<HomeCubit>()..loadHomeSummary(),
-        child: const HomePage(),
-      ),
+      BlocProvider<HomeCubit>.value(value: _homeCubit, child: const HomePage()),
       BlocProvider<TasksCubit>.value(
         value: _tasksCubit,
         child: TasksScreen(
@@ -56,8 +59,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
       ),
       const AchievementsScreen(),
-      BlocProvider<ProfileCubit>(
-        create: (_) => sl<ProfileCubit>()..loadProfile(),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<ProfileCubit>.value(value: _profileCubit),
+          BlocProvider<HomeCubit>.value(value: _homeCubit),
+        ],
         child: const ProfileScreen(),
       ),
     ];

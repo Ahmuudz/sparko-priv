@@ -13,6 +13,8 @@ import 'package:sparko/features/select_training_flow/presentation/cubit/training
 import 'package:sparko/features/select_training_flow/presentation/cubit/training_details_state.dart';
 import 'package:sparko/features/select_training_flow/presentation/widgets/training_details_cancellation_dialog.dart';
 import 'package:sparko/features/select_training_flow/presentation/widgets/training_details_info_card.dart';
+import 'package:sparko/features/select_training_flow/presentation/widgets/training_details_info_row.dart';
+import 'package:sparko/features/select_training_flow/presentation/widgets/training_details_link_row.dart';
 import 'package:sparko/generated/l10n.dart';
 
 class TrainingDetailsScreen extends StatelessWidget {
@@ -144,23 +146,57 @@ class TrainingDetailsScreen extends StatelessWidget {
               MapEntry(l10n.trainingDetailsDuration, details.duration),
             ],
           ),
-          TrainingDetailsInfoCard(
-            header: l10n.trainingDetailsLocationSupervisor,
-            rows: [
-              MapEntry(l10n.trainingDetailsCountryCity, details.countryCity),
-              MapEntry(
-                l10n.trainingDetailsAddress,
-                details.trainingLocationLink,
-              ),
-              MapEntry(
-                l10n.trainingDetailsLocation,
-                details.trainingLocationLink,
-              ),
-              MapEntry(l10n.trainingDetailsSupervisor, details.supervisorName),
-              MapEntry('المقيّم', details.evaluatorName),
-            ],
-          ),
+          _buildLocationCard(context, details, l10n),
           SizedBox(height: 80.sp),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLocationCard(
+    BuildContext context,
+    TrainingAcceptanceDetails details,
+    S l10n,
+  ) {
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(bottom: 16.sp),
+      padding: EdgeInsets.all(16.sp),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(24.sp),
+        border: Border.all(color: AppColors.gray3),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              l10n.trainingDetailsLocationSupervisor,
+              style: AppTextStyles.semiBold16(
+                context,
+              ).copyWith(fontWeight: FontWeight.w700),
+            ),
+          ),
+          const SizedBox(height: 8),
+          TrainingDetailsInfoRow(
+            title: l10n.trainingDetailsCountryCity,
+            value: details.countryCity,
+          ),
+          TrainingDetailsLinkRow(
+            title: l10n.trainingDetailsLocation,
+            linkLabel: 'اضغط للوصول',
+            url: details.trainingLocationLink,
+          ),
+          TrainingDetailsInfoRow(
+            title: l10n.trainingDetailsSupervisor,
+            value: details.supervisorName,
+          ),
+          TrainingDetailsInfoRow(
+            title: 'المقيّم',
+            value: details.evaluatorName,
+          ),
         ],
       ),
     );
